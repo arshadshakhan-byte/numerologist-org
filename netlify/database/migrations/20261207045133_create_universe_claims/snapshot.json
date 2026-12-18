@@ -1,0 +1,119 @@
+{
+  "version": "8",
+  "dialect": "postgres",
+  "id": "51f7cceb-0005-4f9b-b5f7-f60cee1d0848",
+  "prevIds": [
+    "26877020-b351-4ada-acb4-7be18b1525eb"
+  ],
+  "ddl": [
+    {
+      "isRlsEnabled": false,
+      "name": "country_visits",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "universe_claims",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "type": "varchar(2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "country",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "country_visits"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "visits",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "country_visits"
+    },
+    {
+      "type": "varchar(8)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "plot",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "universe_claims"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "reference",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "universe_claims"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "issued_at",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "universe_claims"
+    },
+    {
+      "columns": [
+        "country"
+      ],
+      "nameExplicit": false,
+      "name": "country_visits_pkey",
+      "schema": "public",
+      "table": "country_visits",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "plot"
+      ],
+      "nameExplicit": false,
+      "name": "universe_claims_pkey",
+      "schema": "public",
+      "table": "universe_claims",
+      "entityType": "pks"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "reference"
+      ],
+      "nullsNotDistinct": false,
+      "name": "universe_claims_reference_key",
+      "schema": "public",
+      "table": "universe_claims",
+      "entityType": "uniques"
+    }
+  ],
+  "renames": []
+}

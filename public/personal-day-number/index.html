@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N3NGHT6G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Day Number Calculator &amp; Calendar | Numerologist.org</title>
+<meta name="description" content="Calculate your Personal Day for any date and see a full month of numerology reflection prompts. Check the math and download an optional calendar. No birth year or account needed.">
+<link rel="canonical" href="https://numerologist.org/personal-day-number/">
+<link rel="icon" type="image/svg+xml" href="/nine-point-star.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Numerologist.org">
+<meta property="og:title" content="Personal Day Number Calculator &amp; Calendar">
+<meta property="og:description" content="See your Personal Day number, how it was calculated, and reflection prompts for the whole month.">
+<meta property="og:url" content="https://numerologist.org/personal-day-number/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/editorial.css">
+<link rel="stylesheet" href="/cycle-calendar.css">
+<script type="module" src="/cycle-calendar.js"></script>
+</head>
+<body class="guide-page cycle-page">
+<a class="skip" href="#cycle-main">Skip to calendar calculator</a>
+<header class="guide-header"><div class="wrap">
+<a class="logo" href="/"><img src="/nine-point-star.svg" width="36" height="36" alt=""><span>NUMEROLOGIST<i>.ORG</i></span></a>
+<a class="header-link" href="/#tools">All calculators <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap cycle-main" id="cycle-main" tabindex="-1">
+<header class="cycle-opening">
+<p class="eyebrow">The personal almanac / Daily cycles</p>
+<h1>Personal Day <em>calculator.</em></h1>
+<p class="guide-lede">Find the number for a date, then explore a whole month of reflection prompts. You only need your birth month and day.</p>
+</header>
+<div class="cycle-workspace">
+<form class="cycle-form" id="cycle-form" autocomplete="off">
+<p class="eyebrow">01 / Set your dates</p>
+<fieldset><legend>Birthday</legend>
+<div class="cycle-fields">
+<div><label for="birth-month">Month</label><select id="birth-month" required>
+<option value="">Select</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option>
+</select></div>
+<div><label for="birth-day">Day</label><input type="number" id="birth-day" min="1" max="31" step="1" inputmode="numeric" required></div>
+</div></fieldset>
+<label for="cycle-date">Date to explore</label>
+<input id="cycle-date" type="date" min="1900-01-01" max="9999-12-31" required>
+<div class="cycle-actions">
+<button class="btn" id="cycle-submit" disabled>Calculate <span aria-hidden="true">↗</span></button>
+<button class="cycle-text-button" id="cycle-example" type="button" disabled>Try July 14 example</button>
+</div>
+<p class="cycle-small">Your birthday stays in this browser. No sign-up or birth year required.</p>
+<noscript><p>Enable JavaScript to use the calendar, or try the worked example below by hand.</p></noscript>
+</form>
+<div class="cycle-reading">
+<p class="eyebrow">02 / The daily reading</p>
+<div id="cycle-empty"><h2>Pick a date to begin.</h2><p>See the selected day’s number, a written prompt, and the full calculation.</p></div>
+<div id="cycle-reading" hidden>
+<p class="cycle-selected" id="cycle-selected"></p>
+<h2 id="cycle-theme" tabindex="-1"></h2>
+<p id="cycle-prompt"></p>
+<div class="cycle-equation" id="cycle-equation"></div>
+</div>
+</div>
+</div>
+<p id="cycle-status" class="cycle-status" role="status"></p>
+<section class="cycle-calendar" id="cycle-calendar" aria-labelledby="cycle-calendar-title" hidden>
+<div class="cycle-calendar-head">
+<div><p class="eyebrow">03 / The month at a glance</p><h2 id="cycle-calendar-title"></h2></div>
+<div class="cycle-nav" aria-label="Change calendar month" role="group">
+<button type="button" id="cycle-prev" aria-label="Previous month">←</button><button type="button" id="cycle-next" aria-label="Next month">→</button>
+</div>
+</div>
+<p class="cycle-calendar-help">Choose a date to see its reflection below. The smaller numeral is its Personal Day.</p>
+<div class="cycle-grid cycle-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+<div class="cycle-grid" id="cycle-days"></div>
+<div class="cycle-day-detail" id="cycle-day-detail" aria-live="polite" aria-atomic="true"></div>
+<div class="cycle-export">
+<button type="button" class="btn" id="cycle-download">Download month (.ics)</button>
+<p class="cycle-small">Includes one all-day, non-blocking reflection per date. Your birthday isn’t in the file. Importing it into a calendar app may sync the entries to that service.</p>
+</div>
+</section>
+<article class="guide-article cycle-method">
+<p class="eyebrow">The method / A worked example</p>
+<h2>How do you calculate a Personal Day number?</h2>
+<p>Add together the digits of the birth month, birth day and calendar year, then reduce to a single digit for the Personal Year. Add the calendar month and reduce for the Personal Month. Finally, add the day of the month and reduce again for the Personal Day.</p>
+<ol class="guide-steps">
+<li><strong>Personal Year:</strong> For a July 14 birthday and a target date in 2026, the reduced birth month, birth day and year are 7, 5 and 1. Then 7 + 5 + 1 = 13, which reduces to <strong>4</strong>.</li>
+<li><strong>Personal Month:</strong> For November, add 11 to the Personal Year: 4 + 11 = 15, which reduces to <strong>6</strong>.</li>
+<li><strong>Personal Day:</strong> For November 26, add 26 to the Personal Month: 6 + 26 = 32, which reduces to <strong>5</strong>.</li>
+</ol>
+<p>On this site the Personal Year changes on January 1. The calendar uses single digits 1–9 at each stage rather than keeping master numbers. Other numerology traditions may count cycles differently. A Personal Day is a symbolic prompt, not a scientific measurement or prediction.</p>
+<p>Explore the <a href="/personal-year-number/">Personal Year method</a>, or build a <a href="/personal-numerology-chart/">printable chart with twelve Personal Months</a>.</p>
+<p>Browse the full <a href="/numerology-guides/">numerology guide library</a> for number meanings, angel numbers, and cycles.</p>
+</article>
+</main>
+<footer class="guide-footer"><div class="wrap"><div class="footer-meta">
+<div class="footer-notice">
+<p class="footer-kicker">Independent &amp; reader-funded</p>
+<p class="footer-mission">Exploring the meaning of numbers, one insight at a time.</p>
+<p><a href="/">Numerologist.org</a> is an independent platform sharing numerology insights for education, inspiration, and entertainment. Our readings are not predictions or a substitute for professional advice.</p>
+</div>
+<div class="footer-notice">
+<p class="footer-kicker">Reader support</p>
+<p>Your support helps keep our platform growing. Contributions are voluntary and not tax-deductible.</p>
+</div>
+<p class="footer-copyright"><small>© 2027 Numerologist.org. All rights reserved.</small></p>
+</div></div></footer>
+</body>
+</html>

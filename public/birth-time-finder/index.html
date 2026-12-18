@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N3NGHT6G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birth Time Finder: Compare Clues | Numerologist.org</title>
+<meta name="description" content="Compare family memories, hospital records, and other clues to narrow your birth time. See where sources agree and explore clock numerology separately.">
+<link rel="canonical" href="https://numerologist.org/birth-time-finder/">
+<link rel="icon" type="image/svg+xml" href="/nine-point-star.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&amp;family=Instrument+Sans:wght@400;600&amp;display=swap">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/editorial.css">
+<link rel="stylesheet" href="/birth-time-finder/finder.css">
+<script type="module" src="/birth-time-finder/finder.js"></script>
+</head>
+<body class="guide-page birth-finder">
+<a class="skip" href="#main-content">Skip to main content</a>
+<header class="guide-header"><div class="wrap">
+<a class="logo" href="/"><img src="/nine-point-star.svg" width="36" height="36" alt=""><span>NUMEROLOGIST<i>.ORG</i></span></a>
+<a class="header-link" href="/numerology-guides/">Guide library <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main-content" tabindex="-1">
+<div class="finder-hero band"><div class="wrap finder-hero-grid">
+<div>
+<p class="eyebrow">A Numerologist.org field tool / Local clock time</p>
+<h1>Birth Time <em>Finder.</em></h1>
+<p class="finder-lede">Was it just before sunrise? Around lunchtime? Compare what people remember with what the records say, and see which parts of the day still fit.</p>
+<p class="finder-limit">A date or name can’t tell you what the clock read. This tool narrows the clues you enter; it does not invent or verify a birth time.</p>
+</div>
+<figure class="finder-dial" aria-hidden="true">
+<svg viewBox="0 0 240 240" fill="none">
+<circle cx="120" cy="120" r="113" stroke="currentColor" stroke-opacity=".35"/>
+<circle cx="120" cy="120" r="89" stroke="currentColor" stroke-dasharray="1 10.65" stroke-width="6"/>
+<circle cx="120" cy="120" r="74" stroke="currentColor" stroke-opacity=".35"/>
+<path d="M120 36V204M36 120H204M60 60l120 120m0-120L60 180" stroke="currentColor" stroke-opacity=".22"/>
+<path d="M120 46a74 74 0 0 1 65 38l-13 7a59 59 0 0 0-52-30z" fill="currentColor" fill-opacity=".36"/>
+<path d="M120 120L152 66M120 120L91 142" stroke="currentColor" stroke-width="2"/>
+<circle cx="120" cy="120" r="4" fill="currentColor"/>
+<g fill="currentColor" font-family="Georgia, serif" font-size="11" text-anchor="middle"><text x="120" y="25">00</text><text x="221" y="124">06</text><text x="120" y="221">12</text><text x="19" y="124">18</text></g>
+</svg>
+<figcaption>Twenty-four hours / One local clock</figcaption>
+</figure>
+</div></div>
+
+<div class="wrap finder-workspace" id="workspace" hidden>
+<form id="clue-form" autocomplete="off" novalidate aria-labelledby="clue-title">
+<p class="eyebrow">01 / The evidence log</p>
+<h2 id="clue-title">What do you know?</h2>
+<p>Enter only times at the place of birth. For a rough memory, use a range or choose how far either side of an approximate time it could be.</p>
+<p class="finder-small">Use independent sources where you can. If two people are repeating the same story, enter it once. A range like 23:30 to 01:00 crosses midnight.</p>
+<div id="clue-list"></div>
+<div class="finder-actions">
+<button type="button" id="add-clue">+ Add a clue</button>
+<button type="button" id="load-example">Load example</button>
+<button type="button" id="clear-clues">Clear clues</button>
+</div>
+<p class="finder-small" id="clue-limit" hidden>Maximum of 12 clues. Remove one to add another.</p>
+<p id="clue-error" class="finder-error" role="alert" hidden></p>
+<button type="submit" class="finder-primary">Compare clues <span aria-hidden="true">↗</span></button>
+<p class="finder-small">No names, birth dates, or uploads. Your entries are not sent or saved by this tool.</p>
+</form>
+
+<div class="finder-results" aria-labelledby="result-title">
+<p class="eyebrow">02 / The 24-hour map</p>
+<h2 id="result-title" tabindex="-1">Ready for your clues</h2>
+<p id="result-summary">Compare at least one clue to see what part of the day it covers. No clues yet? Start with the records checklist below.</p>
+<p class="finder-small" id="example-note" hidden>Sample data only. Clear the clues to start your own comparison.</p>
+<div id="result-data" hidden>
+<div class="finder-axis" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+<div class="finder-track" id="result-track" aria-hidden="true"></div>
+<p class="finder-small finder-key" id="result-key" aria-hidden="true"></p>
+<h3 id="window-title">Time windows</h3>
+<ul class="finder-windows" id="result-windows"></ul>
+<details id="source-details"><summary>See each clue and what changes without it</summary><ul id="result-sources"></ul></details>
+</div>
+</div>
+
+<div class="finder-symbol" aria-labelledby="symbol-title">
+<div><p class="eyebrow">03 / Just for reflection</p>
+<h2 id="symbol-title">Clock numerology</h2>
+<p>Choose a number to find clock readings with that digit sum reduced to 1–9. For example, 08:14 gives 0 + 8 + 1 + 4 = 13, then 1 + 3 = 4. Midnight’s sum is 0, so it is not a match for 1–9.</p>
+<p class="finder-small">This is a symbolic exercise, not a birth-time method. Matches never change your evidence result.</p></div>
+<div>
+<label for="symbol-number">Explore a number</label>
+<select id="symbol-number"><option value="">Choose 1–9</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select>
+<p class="finder-symbol-result" id="symbol-result" role="status">Choose a number to see examples across the clock.</p>
+</div>
+</div>
+</div>
+
+<article class="wrap guide-article finder-guide" aria-labelledby="record-title">
+<noscript><p>The interactive comparison requires JavaScript. You can still use the checklist below.</p></noscript>
+<p class="eyebrow">The records checklist</p>
+<h2 id="record-title">Where to look for the actual time</h2>
+<ol class="guide-steps">
+<li><strong>Ask the vital records office what it can provide.</strong> The <a href="https://www.cdc.gov/nchs/data/dvs/birth11-03final-acc.pdf">U.S. standard birth certificate</a> has a time-of-birth field. Ask whether the full record includes it; a shorter copy may omit it. The <a href="https://www.cdc.gov/nchs/w2w/">CDC’s directory</a> lists U.S. offices. Elsewhere, start with the civil registry for the place of birth.</li>
+<li><strong>Ask the hospital or birth attendant.</strong> If the certificate doesn’t show the time, ask whether a delivery or newborn record is available and how you can request it.</li>
+<li><strong>Check family records and ask witnesses separately.</strong> Look for baby books, announcements, or contemporaneous notes. Ask whether someone read the time or remembers an event that puts it in a broader window.</li>
+</ol>
+<div class="guide-faq">
+<details><summary>How is the window calculated?</summary><p>Every clue covers one or more local clock minutes, including both endpoints of a range. An approximate time uses the number of minutes you select on either side. The tool finds minutes shared by all your clues. If none are shared, it shows the windows with the most clues in common and what changes when you leave each clue out. Agreement is a count, not a probability or an assessment of source quality.</p></details>
+<details><summary>What about astrological birth-time rectification?</summary><p><a href="https://www.astro.com/astrowiki/en/Rectification">Astrological rectification</a> interprets life events against candidate charts; it does not independently verify when you were born. This finder does not calculate charts or infer a time from life events. Without a reliable record, it’s okay to leave the time unknown.</p></details>
+</div>
+</article>
+</main>
+<footer class="guide-footer"><div class="wrap"><p><a href="/">Numerologist.org</a> / <a href="/numerology-guides/">Guide library</a> / <a href="/life-path-number/">Life Path calculator</a></p></div></footer>
+
+<template id="clue-template">
+<fieldset class="finder-clue">
+<legend></legend>
+<div class="finder-fields">
+<label>Source<select data-field="source"><option>Family memory</option><option>Birth certificate</option><option>Hospital record</option><option>Baby book or announcement</option><option>Other clue</option></select></label>
+<label>Time format<select data-field="mode"><option value="range">Time range</option><option value="approximate">Approximate time</option><option value="exact">Single stated time</option></select></label>
+<label><span data-start-label>From</span><input type="time" data-field="start" required></label>
+<label data-end-label>Through<input type="time" data-field="end" required></label>
+<label data-spread-label hidden>Give or take<select data-field="spread" disabled><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option></select></label>
+</div>
+<button class="finder-remove" type="button" data-remove>Remove</button>
+</fieldset>
+</template>
+</body>
+</html>

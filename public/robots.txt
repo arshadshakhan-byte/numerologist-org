@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://numerologist.org/sitemap.xml

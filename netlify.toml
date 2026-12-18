@@ -1,0 +1,13 @@
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "https://numerologist-org.netlify.app/*"
+  to = "https://numerologist.org/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/message-sent"
+  to = "/message-sent.html"
+  status = 200

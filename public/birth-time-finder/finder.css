@@ -1,0 +1,55 @@
+.birth-finder .wrap { margin-inline: auto; }
+.birth-finder .finder-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 295px); align-items: center; gap: clamp(20px, 6vw, 85px); padding-block: clamp(36px, 7vw, 88px); }
+.birth-finder h1, .birth-finder .finder-workspace :is(h2, h3) { font: 600 clamp(39px, 5vw, 63px)/.98 "Cormorant Garamond", Georgia, serif; margin: 0; }
+.birth-finder h1 { font-size: clamp(53px, 9vw, 112px); letter-spacing: -.045em; }
+.finder-lede { max-width: 48ch; font-size: clamp(17px, 2vw, 21px); }
+.finder-limit { max-width: 56ch; margin-bottom: 0; padding-inline-start: 15px; border-inline-start: 1px solid var(--gold); color: var(--muted); font-size: .92em; }
+.finder-dial { margin: 0; color: var(--gold); text-align: center; }
+.finder-dial svg { display: block; width: 100%; max-width: 235px; margin: auto; }
+.finder-dial figcaption { margin-top: 12px; font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; }
+.finder-workspace { display: grid; grid-template-columns: 1.1fr .9fr; align-items: start; gap: clamp(16px, 3vw, 34px); padding-block: clamp(24px, 5vw, 56px) 0; }
+.finder-workspace > * { min-width: 0; padding: clamp(17px, 3vw, 32px); border: 1px solid var(--line); background: var(--surface); }
+.birth-finder .finder-workspace h3 { margin: 23px 0 8px; font-size: 26px; }
+.finder-workspace p { margin-block: 10px; }
+.finder-workspace .eyebrow { margin-block: 0 10px; }
+.finder-small { color: var(--muted); font-size: .85rem; }
+.finder-clue { min-width: 0; margin: 18px 0 0; padding: 13px; border: 1px solid #bfa585; background: #f7ecda; }
+.finder-clue legend { padding-inline: 5px; color: var(--brass); font-size: .76rem; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; }
+.finder-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.finder-workspace label { display: block; font-size: .83rem; font-weight: 600; }
+.finder-workspace :is(select, input, button) { box-sizing: border-box; min-height: 44px; color: var(--ink); border: 1px solid #a88866; border-radius: 3px; background: #fffaf1; font: inherit; }
+.finder-workspace :is(select, input) { display: block; width: 100%; min-width: 0; margin-top: 4px; padding: 6px; font-size: 1rem; }
+.finder-workspace button { padding: 7px 12px; cursor: pointer; font-size: .86rem; font-weight: 600; }
+.finder-workspace button:not(:disabled):hover { background: #eedbc0; }
+.finder-workspace button:disabled { opacity: .55; cursor: default; }
+.finder-workspace .finder-remove { display: block; margin: 5px 0 -7px auto; padding-inline: 6px; border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.finder-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-block: 15px; }
+.finder-workspace .finder-primary { width: 100%; color: var(--on-dark); background: var(--brass-bg); text-align: start; }
+.finder-workspace .finder-primary span { float: inline-end; }
+.finder-workspace .finder-primary:not(:disabled):hover { background: #57371f; }
+.finder-error { color: #8b2e24; font-weight: 600; }
+.finder-results { border-top: 3px solid var(--brass); }
+.finder-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
+.finder-track { position: relative; box-sizing: border-box; height: 26px; border-block: 1px solid #a88866; background: repeating-linear-gradient(90deg, #ad9273 0 1px, transparent 1px 25%), #f1e2cd; }
+.finder-track span { position: absolute; inset-block: 2px; background: #c0976a; }
+.finder-track .finder-top { background: #69401e; }
+.finder-windows { margin: 0 0 20px; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.finder-windows li { padding: 5px 10px; border-inline-start: 2px solid var(--brass); background: #f1e2cd; }
+.finder-windows li + li { margin-top: 5px; }
+.finder-results details { border-top: 1px solid var(--line); padding-top: 12px; }
+.finder-results summary { cursor: pointer; font-weight: 600; }
+.finder-results details li + li { margin-top: 7px; }
+.finder-symbol { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(14px, 4vw, 46px); background: #f1e2cd; }
+.finder-symbol-result { font-variant-numeric: tabular-nums; }
+.finder-guide { padding-block: clamp(36px, 6vw, 72px); }
+.finder-guide h2:first-of-type { margin-top: 0; }
+@media (max-width: 760px) {
+  .finder-workspace, .finder-symbol { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .birth-finder .finder-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .finder-dial svg { max-width: 130px; }
+  .finder-dial { justify-self: start; }
+  .finder-dial figcaption { display: none; }
+  .finder-fields { grid-template-columns: minmax(0, 1fr); }
+}

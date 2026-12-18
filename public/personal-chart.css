@@ -1,0 +1,86 @@
+.chart-page .wrap { margin-inline: auto; }
+.chart-main { padding-block: clamp(36px, 7vw, 92px); }
+.chart-main :is(h1, h2, h3) { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; line-height: 1; }
+.chart-main h1 { font-size: clamp(36px, 6.9vw, 96px); letter-spacing: -.035em; }
+.chart-main h2 { font-size: clamp(33px, 4vw, 52px); }
+.chart-main .eyebrow { margin: 0 0 8px; color: var(--brass); font-size: 11px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+.chart-main a { color: inherit; text-underline-offset: .2em; }
+.chart-opening { display: grid; grid-template: "title dial" auto "intro dial" auto / minmax(0, 1fr) auto; align-items: center; gap: 16px clamp(20px, 5vw, 72px); padding-bottom: clamp(24px, 5vw, 47px); border-bottom: 1px solid #c4a77e; }
+.chart-opening-title { grid-area: title; align-self: end; }
+.chart-intro { grid-area: intro; align-self: start; max-width: 52ch; margin: 0; color: var(--muted); }
+.chart-dial { grid-area: dial; width: clamp(150px, 24vw, 288px); margin: 0; }
+.chart-dial svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 13px #4b2a1726); }
+.chart-dial-labels { font: 600 10px "Instrument Sans", sans-serif; letter-spacing: .09em; }
+.chart-dial figcaption { display: flex; align-items: center; gap: 9px; margin-top: 9px; color: var(--brass); font-size: 10px; font-weight: 600; letter-spacing: .13em; text-align: center; text-transform: uppercase; }
+.chart-dial figcaption::before, .chart-dial figcaption::after { content: ""; flex: 1; border-top: 1px solid #c4a77e; }
+@media (prefers-reduced-motion: no-preference) {
+  .chart-dial-orbit { transform-origin: 144px 144px; animation: chart-dial-align 1.8s cubic-bezier(.2,.75,.25,1) both; }
+  @keyframes chart-dial-align { from { transform: rotate(-42deg); opacity: .45; } to { transform: rotate(0); opacity: 1; } }
+}
+.chart-workspace { display: grid; grid-template-columns: minmax(250px, .7fr) minmax(0, 1.3fr); align-items: start; gap: clamp(16px, 3vw, 36px); margin-top: 24px; }
+.chart-form { display: grid; min-width: 0; gap: 7px; padding: clamp(17px, 3vw, 29px); border-radius: 5px; color: #faead4; background: radial-gradient(ellipse at 100% 0%, #553925, transparent 80%), #2e2118; }
+.chart-form h2 { font-size: clamp(33px, 3.6vw, 44px); margin-bottom: 8px; }
+.chart-form label, .chart-form legend { font-size: 14px; font-weight: 600; }
+.chart-form label small { margin-inline-start: 5px; }
+.chart-form small, .chart-privacy { color: #e1c5a2; font-size: 12px; }
+.chart-privacy { margin: 2px 0 0; }
+.chart-form :is(input, select) { display: block; width: 100%; min-width: 0; min-height: 44px; margin: 0 0 4px; padding: 8px 9px; border: 1px solid #bb996e; border-radius: 3px; background: #fff7e8; color: #2e2118; font: inherit; font-size: 16px; }
+.chart-form fieldset { min-width: 0; padding: 9px 0 0; margin: 5px 0; border: 0; }
+.chart-date-fields { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 8px; }
+.chart-date-fields label { display: block; margin-bottom: 3px; color: #e1c5a2; font-size: 12px; }
+.chart-button { min-height: 44px; padding: 8px 13px; border: 1px solid #b9915d; border-radius: 3px; background: #f2d6aa; color: #2e2118; cursor: pointer; font: 600 14px/1.2 "Instrument Sans", sans-serif; text-align: left; }
+.chart-button span { margin-inline-start: 5px; }
+.chart-button:hover { background: #fae9cd; }
+.chart-button:disabled { opacity: .75; cursor: default; }
+.chart-form :focus-visible { outline-color: #edba7a; }
+.chart-status { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.chart-status:empty { display: none; }
+.chart-empty, .chart-report { padding: clamp(18px, 3.5vw, 38px); border: 1px solid #c4a77e; border-radius: 5px; background: #fdf5e6; }
+.chart-empty { min-height: 220px; background: radial-gradient(ellipse at 90% 0%, #efdbb8, transparent 75%), #fdf5e6; }
+.chart-empty > p:last-child { margin-bottom: 0; max-width: 50ch; }
+.chart-report-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 14px; }
+.chart-period { margin: 10px 0; color: var(--muted); font-size: 14px; }
+.chart-numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 16px 0; border-top: 1px solid var(--line); }
+.chart-numbers > div { padding: 10px 12px 12px 0; border-bottom: 1px solid var(--line); }
+.chart-numbers dt { font-size: 14px; font-weight: 600; }
+.chart-numbers dd { margin: 0; }
+.chart-number { color: var(--brass); font: 600 clamp(38px, 5vw, 56px)/1 "Cormorant Garamond", Georgia, serif; }
+.chart-number-note, .chart-name-status, .chart-report-note { color: var(--muted); font-size: 13px; }
+.chart-name-status:empty { display: none; }
+.chart-calendar-link { font-size: 14px; font-weight: 600; }
+.chart-calendar { margin-top: clamp(36px, 6vw, 78px); }
+.chart-calendar header > p:last-child { margin: 8px 0 18px; color: var(--muted); }
+.chart-months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0; margin: 0; list-style: none; }
+.chart-months li { padding: 15px; border: 1px solid #cfb58e; border-top: 2px solid #b88b56; border-radius: 3px; background: #fdf5e6; }
+.chart-months time { color: var(--brass); font-size: 13px; font-weight: 600; }
+.chart-main .chart-months h3 { margin-top: 5px; font-size: clamp(25px, 3.8vw, 37px); }
+.chart-months p { margin: 8px 0 11px; font-size: 14px; }
+.chart-months small { color: var(--muted); font-size: 12px; }
+.chart-months .chart-current-month { border-color: #8e6943; background: #f2e2c6; }
+.chart-current-label { display: inline-block; margin-inline-start: 7px; padding: 1px 5px; border-radius: 2px; color: #fff5e2; background: #614329; font-size: 11px; }
+.chart-method { max-width: 70ch; margin-top: clamp(36px, 6vw, 78px); padding-top: 24px; border-top: 1px solid #c4a77e; }
+.chart-method p:not(.eyebrow) { color: var(--muted); }
+
+@media (max-width: 730px) {
+  .chart-workspace { grid-template-columns: 1fr; }
+  .chart-months { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .chart-opening { grid-template-areas: "title title" "intro dial"; gap: 14px; }
+  .chart-main h1 { font-size: clamp(32px, 9vw, 46px); }
+  .chart-intro { align-self: center; font-size: 15px; }
+  .chart-dial { width: clamp(84px, 24vw, 116px); }
+  .chart-dial figcaption { display: none; }
+}
+@media (max-width: 480px) {
+  .chart-months { grid-template-columns: 1fr; }
+}
+@media print {
+  .chart-page { --ink: #171717; --muted: #333; --brass: #333; --line: #999; background: #fff; color: var(--ink); }
+  .chart-page > :is(header, footer, .skip), .chart-main > :not(.chart-workspace), .chart-workspace > .chart-form, .chart-output > :not(.chart-report), .chart-print, .chart-calendar-link { display: none !important; }
+  .chart-main, .chart-workspace, .chart-report { display: block; margin: 0; padding: 0; border: 0; background: transparent; }
+  .chart-report[hidden] { display: none; }
+  .chart-main h2 { font-size: 32pt; }
+  .chart-number { font-size: 29pt; }
+  .chart-numbers > div { break-inside: avoid; }
+}

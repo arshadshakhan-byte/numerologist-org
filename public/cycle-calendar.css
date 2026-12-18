@@ -1,0 +1,53 @@
+.cycle-main { margin-inline: auto; }
+.cycle-opening { padding-block: clamp(40px, 7vw, 84px) clamp(24px, 4vw, 50px); }
+.cycle-opening h1, .cycle-main h2 { margin: 0; font: 600 clamp(32px, 5vw, 54px)/1 "Cormorant Garamond", Georgia, serif; }
+.cycle-opening h1 { font-size: clamp(48px, 8vw, 90px); }
+.cycle-opening em { color: var(--brass); }
+.cycle-opening .guide-lede { max-width: 57ch; margin-bottom: 0; }
+.cycle-workspace { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); border: 1px solid var(--line); }
+.cycle-form, .cycle-reading, .cycle-calendar { padding: clamp(14px, 3.5vw, 40px); }
+.cycle-form, .cycle-calendar { background: var(--surface); }
+.cycle-form fieldset { border: 0; padding: 0; margin: 0 0 14px; min-inline-size: 0; }
+.cycle-form legend { font-weight: 600; margin-bottom: 5px; padding: 0; }
+.cycle-fields { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 10px; }
+.cycle-form label { display: block; color: var(--muted); font-size: 14px; }
+.cycle-form input, .cycle-form select { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #bd9f7e; border-radius: 3px; background: #fffaf0; color: var(--ink); padding: 6px 8px; font: inherit; font-size: 16px; }
+.cycle-actions, .cycle-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.cycle-actions { margin-top: 16px; }
+.cycle-page button { cursor: pointer; }
+.cycle-page button:disabled, .cycle-page button[aria-disabled="true"] { opacity: .65; cursor: default; }
+.cycle-page .btn, .cycle-text-button, .cycle-nav button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--brass); border-radius: 3px; font: 600 14px/1.25 "Instrument Sans", sans-serif; }
+.cycle-page .btn { background: var(--brass-bg); color: var(--on-dark); }
+.cycle-page .btn:hover:not(:disabled) { background: #503322; }
+.cycle-text-button, .cycle-nav button { background: transparent; color: var(--ink); }
+.cycle-text-button:hover:not(:disabled), .cycle-nav button:hover:not([aria-disabled="true"]) { background: #eedfc6; }
+.cycle-small { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+.cycle-reading { color: var(--on-dark); background: radial-gradient(ellipse at 100% 0%, #583b28, #2d2018 75%); }
+.cycle-reading .eyebrow, .cycle-selected { color: var(--gold-light); }
+.cycle-selected { margin: 0 0 6px; }
+.cycle-equation { display: grid; gap: 2px; border-block-start: 1px solid #9b7655; padding-top: 10px; font-size: 14px; color: #f0d9b9; }
+.cycle-status { font-size: 14px; color: var(--muted); margin: 8px 0; }
+.cycle-status:empty { margin: 0; }
+.cycle-calendar { border: 1px solid var(--line); margin-top: 16px; }
+.cycle-calendar-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+.cycle-calendar-help { color: var(--muted); font-size: 15px; }
+.cycle-nav button { min-width: 44px; font-size: 20px; }
+.cycle-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(3px, 1vw, 8px); }
+.cycle-weekdays { text-align: center; font-size: clamp(11px, 2vw, 14px); color: var(--muted); margin-bottom: 4px; }
+.cycle-grid button { display: grid; gap: 0; place-content: center; min-height: 50px; padding: 2px; border: 1px solid #c7ad89; border-radius: 3px; color: var(--ink); background: #fffaf0; font: 600 clamp(15px, 3vw, 23px)/1 "Cormorant Garamond", Georgia, serif; }
+.cycle-grid button small { margin-top: 4px; color: var(--brass); font: 600 11px/1 "Instrument Sans", sans-serif; }
+.cycle-day-context { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cycle-grid button:hover { background: #f1e0c5; }
+.cycle-grid button[aria-current="date"] { border: 2px solid var(--brass); }
+.cycle-grid button[aria-pressed="true"] { color: var(--on-dark); background: var(--brass-bg); }
+.cycle-grid button[aria-pressed="true"] small { color: var(--gold-light); }
+.cycle-day-detail { margin-top: 18px; padding: 10px 14px; border-inline-start: 2px solid var(--brass); background: #f3e6d1; }
+.cycle-day-detail h3 { font: 600 clamp(21px, 3vw, 30px)/1.15 "Cormorant Garamond", Georgia, serif; margin: 0; }
+.cycle-day-detail p { margin: 4px 0 0; }
+.cycle-export { margin-top: 18px; }
+.cycle-export p { max-width: 66ch; }
+.cycle-method { padding-block: clamp(40px, 6vw, 80px); }
+.cycle-method h2 { margin: 0; }
+@media (max-width: 700px) {
+  .cycle-workspace { grid-template-columns: minmax(0, 1fr); }
+}

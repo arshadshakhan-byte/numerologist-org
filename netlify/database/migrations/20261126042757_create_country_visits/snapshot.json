@@ -1,0 +1,53 @@
+{
+  "version": "8",
+  "dialect": "postgres",
+  "id": "26877020-b351-4ada-acb4-7be18b1525eb",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "ddl": [
+    {
+      "isRlsEnabled": false,
+      "name": "country_visits",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "type": "varchar(2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "country",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "country_visits"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "visits",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "country_visits"
+    },
+    {
+      "columns": [
+        "country"
+      ],
+      "nameExplicit": false,
+      "name": "country_visits_pkey",
+      "schema": "public",
+      "table": "country_visits",
+      "entityType": "pks"
+    }
+  ],
+  "renames": []
+}
