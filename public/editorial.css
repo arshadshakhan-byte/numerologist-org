@@ -41,7 +41,7 @@ header.masthead { min-height: 84px; padding-block: 15px; }
 .logo img { display: block; flex: none; width: 35px; height: 35px; }
 header .logo img { width: 40px; height: 40px; }
 .logo i { color: var(--gold); font-style: normal; }
-.masthead-nav { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2.5vw, 36px); }
+.masthead-nav { display: flex; align-items: center; justify-content: center; gap: clamp(11px, 1.8vw, 30px); padding-inline: 10px; }
 .masthead-nav a, .header-link { font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
 .masthead-nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: #e8d5bc; }
 .masthead-nav a::after { content: ""; position: absolute; inset: auto 0 6px; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform .2s; }
@@ -120,7 +120,10 @@ input[type=date], input[type=text] { border-radius: 4px; }
 .index-link:hover .index-arrow { transform: translate(2px, -2px); background: #dfb47725; }
 
 section { padding: clamp(55px, 8vw, 112px) 0; }
-section h2 { font-size: clamp(47px, 6vw, 78px); line-height: .95; letter-spacing: -.032em; }
+/* Lining figures everywhere: Cormorant’s old-style 1 and 11 read as I and II. Every font shorthand resets
+   this property, so it has to be important. */
+*:not(.np-time), *::before, *::after { font-variant-numeric: lining-nums !important; }
+section h2 { max-width: 18ch; text-wrap: balance; font-size: clamp(47px, 6vw, 78px); line-height: .95; letter-spacing: -.032em; }
 .life-layout { display: grid; grid-template-columns: .78fr 1.22fr; align-items: center; gap: clamp(25px, 5vw, 72px); }
 .life-intro h2, .name-calc h2 { max-width: none; }
 .privacy-note { font-size: 13px; color: var(--brass); margin: 25px 0 0; }
@@ -203,8 +206,9 @@ section h2 { font-size: clamp(47px, 6vw, 78px); line-height: .95; letter-spacing
 .studio-place:hover { background: #fff0d5; }
 
 /* Page rhythm: paper (--bg) and parchment (--parchment) alternate from the Life Path down to Contact,
-   with the dark hero, Number Atlas and footer as the three chapter breaks. */
-#names, #tools, #history, #faq { background: var(--parchment); }
+   with the dark hero, Number Atlas and footer as the three chapter breaks. The numbered eyebrows (01–15) follow
+   this order, so renumber them when a section moves. */
+#names, #tools, #faq { background: var(--parchment); }
 .card, .plan { border-radius: 5px; box-shadow: 0 10px 25px #61381c0a; }
 .out { gap: 12px; }
 .out div { min-width: 87px; }
@@ -244,14 +248,12 @@ section h2 { font-size: clamp(47px, 6vw, 78px); line-height: .95; letter-spacing
 @media (max-width: 400px) { .pair-rings .ring { width: 128px; height: 128px; } .ring-num { font-size: 44px; } .rhythms li { grid-template-columns: 1fr; gap: 2px; } }
 @media (prefers-reduced-motion: reduce) { .pair-rings.lit .ring-a, .pair-rings.lit .ring-b, .pair-rings.lit .ring-meet { animation: none; } }
 .meter i { width: 100%; transform: scaleX(0); transform-origin: left; transition: transform .65s cubic-bezier(.2,.7,.2,1); }
-.tools { grid-template-columns: repeat(2,1fr); border-radius: 5px; margin-top: 34px; }
-.tool { text-decoration: none; border: 0; border-bottom: 1px solid var(--line); }
-.tool:nth-child(odd) { border-right: 1px solid var(--line); }
-.tool:last-child, .tool:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
-.tool:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
+.tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; border-radius: 5px; margin-top: 34px; background: var(--line); }
+.tool { display: flex; flex-direction: column; align-items: flex-start; text-decoration: none; border: 0; }
+.tool-link { margin-top: auto; padding-top: 18px; }
 .tool:focus-visible { outline-offset: -5px; }
 .rv:focus-within { opacity: 1; transform: none; transition-delay: 0s !important; }
-.tool-link { display: inline-block; position: relative; margin-top: 18px; color: var(--brass); font-size: 13px; font-weight: 600; }
+.tool-link { display: inline-block; position: relative; color: var(--brass); font-size: 13px; font-weight: 600; }
 .tool:hover .tool-link { text-decoration: underline; text-underline-offset: 4px; }
 
 .atlas { background-image: radial-gradient(ellipse at 75% 65%, #493021, transparent 60%); }
@@ -270,11 +272,13 @@ section h2 { font-size: clamp(47px, 6vw, 78px); line-height: .95; letter-spacing
 .atlas-reading.is-new > :not(.atlas-number) { animation: editorial-enter .4s both; }
 
 #articles { background: var(--parchment); }
-.arts { max-width: 900px; }
-.journal-topic { margin-block: 24px 12px; }
-.journal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 10px; margin-bottom: 12px; }
+.arts { max-width: none; }
+.journal-topic { margin-block: 38px 14px; font-size: clamp(26px, 2.6vw, 34px); }
+.journal-topic:first-child { margin-top: 30px; }
+.journal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; margin-bottom: 12px; }
+.journal-grid + p { margin-top: 26px; }
 .journal-feature { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; padding: 20px; background: #f9edd8; border: 1px solid var(--line); text-decoration: none; }
-.journal-feature strong { font: 600 clamp(24px, 3vw, 34px)/1.1 "Cormorant Garamond", Georgia, serif; }
+.journal-feature strong { text-wrap: balance; font: 600 clamp(24px, 2.2vw, 28px)/1.12 "Cormorant Garamond", Georgia, serif; }
 .journal-feature span { color: var(--brass); font-size: 12px; }
 .journal-feature .eyebrow { margin: 0; }
 .journal-feature:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
@@ -350,14 +354,15 @@ section h2 { font-size: clamp(47px, 6vw, 78px); line-height: .95; letter-spacing
 .founder-title::before { content: ""; position: absolute; inset: 9px; border: 1px solid #d6aa7048; z-index: -1; pointer-events: none; }
 .founder-title h2 { max-width: 10ch; font-size: clamp(44px, 5.4vw, 76px); }
 .founder-seal { display: block; margin-top: clamp(18px, 3vw, 32px); }
-.founder-portrait { position: relative; width: min(100%, 280px); margin: 0 14px clamp(30px, 4vw, 44px) 0; }
+.founder-portrait { position: relative; width: min(100%, 280px); margin: clamp(26px, 3vw, 38px) 14px 14px 0; }
 .founder-portrait::before { content: ""; position: absolute; inset: 0; transform: translate(14px, 14px); border: 1px solid #d6aa70; border-radius: 3px; pointer-events: none; }
 .founder-portrait picture { position: relative; display: block; padding: 6px; border-radius: 3px; background: #f3e3c6; box-shadow: 0 18px 34px #00000059; }
 .founder-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 1px; }
 .founder-letter { display: flex; flex-direction: column; justify-content: center; padding: clamp(26px, 5vw, 66px); background: #fdf5e6; }
 .founder-letter p { margin: 0; }
-.founder-lead { font: 600 clamp(26px, 3vw, 41px)/1.09 "Cormorant Garamond", Georgia, serif; text-wrap: pretty; }
-.founder-letter .founder-note { color: var(--muted); margin-top: 18px; max-width: 49ch; }
+.founder-lead { font: italic 500 clamp(44px, 6.5vw, 84px)/1.03 "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif; letter-spacing: -.035em; text-wrap: balance; }
+.founder-lead em { color: var(--brass); }
+.founder-letter .founder-note { color: var(--muted); margin-top: 28px; max-width: 49ch; }
 .universe-feature { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(16px, 6vw, 84px); align-items: center; margin-top: clamp(34px, 6vw, 72px); padding: clamp(25px, 4.5vw, 54px) 0 0; border-top: 1px solid #dfb47758; }
 .universe-feature-copy { min-width: 0; }
 .universe-feature-copy .eyebrow span { margin-inline-end: .45em; }
@@ -445,7 +450,7 @@ section h2 { font-size: clamp(47px, 6vw, 78px); line-height: .95; letter-spacing
 .history-timeline li { position: relative; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 8px 12px; padding: 0 0 22px 17px; border-left: 1px solid #bf9968; }
 .history-timeline li:last-child { padding-bottom: 0; }
 .history-timeline li::before { content: ""; position: absolute; top: 8px; left: -4px; width: 7px; height: 7px; background: var(--brass); transform: rotate(45deg); }
-.history-timeline h3 { font-size: clamp(25px, 2.7vw, 34px); }
+.history-timeline h3 { text-wrap: balance; font-size: clamp(25px, 2.7vw, 34px); }
 .history-timeline p { margin: 5px 0 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
 .history-timeline .history-era { margin: 3px 0 0; color: var(--brass); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .history-sources { display: flex; flex-wrap: wrap; gap: 6px 13px; margin: 19px 0 0; padding-top: 12px; border-top: 1px solid #d8bf9a; color: var(--muted); font-size: 12px; }
@@ -486,7 +491,7 @@ section h2 { font-size: clamp(47px, 6vw, 78px); line-height: .95; letter-spacing
 .support-story::before { content: ""; position: absolute; top: 18px; bottom: 18px; left: 18px; width: 1px; background: linear-gradient(#b88a55, #dfb477 60%, transparent); }
 .support-story li { position: relative; display: grid; grid-template-columns: 38px 1fr; gap: 16px; align-items: start; }
 .story-mark { display: grid; place-items: center; width: 38px; height: 38px; color: #fbefdb; background: #432c20; border: 3px solid var(--surface); border-radius: 50%; box-shadow: 0 0 0 1px #b88a55, 0 6px 14px #43281226; font-family: "Cormorant Garamond", Georgia, serif; font-size: 15px; font-weight: 600; }
-.support-story h3 { margin: 6px 0 0; font-size: 23px; }
+.support-story h4 { margin: 6px 0 0; font: 500 23px/1.05 "Cormorant Garamond", Georgia, serif; letter-spacing: -.01em; }
 .support-story p { margin: 4px 0 0; max-width: 46ch; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .support-note { display: flex; gap: 12px; align-items: flex-start; margin: 30px 0 0; padding-top: 18px; color: var(--muted); font-size: 12.5px; line-height: 1.6; border-top: 1px solid var(--line); }
 .support-note img { flex: none; margin-top: 2px; opacity: .8; }
@@ -613,23 +618,23 @@ footer .netlify-credit:is(:hover, :focus-visible) { color: var(--ink); text-deco
 @keyframes engraving-ink { from { opacity: .35; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes engraving-sweep { to { transform: translateX(1500px); } }
 
-@media (min-width: 941px) {
-  #articles .wrap { display: grid; grid-template: auto auto 1fr / .8fr 1.2fr; column-gap: clamp(40px, 7vw, 96px); }
-  #articles .arts { grid-column: 2; grid-row: 1 / 4; margin-top: 0; }
-}
 @media (max-width: 940px) {
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .index-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .life-layout { grid-template-columns: 1fr; }
   .stage { max-width: 740px; }
   .history-timeline li { grid-template-columns: 1fr; gap: 4px; }
 }
-@media (max-width: 730px) {
+/* The menu needs its own row below this width, or it pushes the theme switch and Support off screen. */
+@media (max-width: 1130px) {
   html { scroll-padding-top: calc(116px + env(safe-area-inset-top, 0px)); }
   .masthead { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; }
   header.masthead { padding-block: 10px 0; }
-  .masthead-nav { grid-area: 2 / 1 / 3 / -1; justify-content: space-between; gap: 8px; border-top: 1px solid #f2c58c30; }
+  .masthead-nav { padding-inline: 0; grid-area: 2 / 1 / 3 / -1; justify-content: space-between; gap: 8px; border-top: 1px solid #f2c58c30; }
   .masthead-nav a, .header-link { font-size: 11px; }
   .header-link { grid-area: 1 / 2; padding-inline: 9px; }
+}
+@media (max-width: 730px) {
   .topbar { padding-bottom: 0; }
   .hero { grid-template-columns: 1fr; padding: 46px 0 35px; gap: 24px; }
   .hero h1 { font-size: clamp(49px, 11vw, 76px); }
@@ -651,10 +656,10 @@ footer .netlify-credit:is(:hover, :focus-visible) { color: var(--ink); text-deco
   .stage { grid-template-columns: 1fr; }
   .stage-orb { width: min(240px, 75vw); margin-inline: auto; }
   .tools { grid-template-columns: 1fr; }
-  .tool:nth-child(n) { border-right: 0; border-bottom: 1px solid var(--line); }
-  .tool:last-child { border-bottom: 0; }
   header .logo img, .topbar .logo img { width: 30px; height: 30px; }
   .logo, .fg .logo { gap: 6px; letter-spacing: .07em; }
+  .masthead > .logo { gap: 5px; font-size: 11px; letter-spacing: 0; }
+  .masthead > .logo img { width: 26px; height: 26px; }
   .fg { gap: 25px 16px; }
   .fg > div:first-child { grid-column: 1 / -1; }
   .contact-fields { grid-template-columns: 1fr; }
@@ -872,7 +877,7 @@ html[data-theme="night"] .listen-player { box-shadow: 0 22px 48px #0007, inset 0
 .face-stage video { transform: scaleX(-1); }
 .face-placeholder { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; color: #bfa58a; text-align: center; font-size: 14px; }
 .face-placeholder img { opacity: .55; }
-.face-placeholder p { margin: 0; }
+.face-placeholder p { max-width: 17ch; margin: 0; }
 .face-oval { position: absolute; left: 22%; top: 14%; width: 56%; height: 66%; border: 1.5px dashed #f1c78dcc; border-radius: 50%; box-shadow: 0 0 0 9999px #1a120d55; pointer-events: none; }
 .face-stage[data-mode="idle"] .face-oval { box-shadow: none; opacity: .5; }
 .face-scanline { position: absolute; left: 18%; right: 18%; top: 14%; height: 2px; opacity: 0; background: linear-gradient(90deg, transparent, #f1c78d, transparent); box-shadow: 0 0 16px #f1c78d; pointer-events: none; }
@@ -1031,3 +1036,71 @@ html[data-theme="night"] .listen-player { box-shadow: 0 22px 48px #0007, inset 0
 @media (max-width: 940px) { .stone-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .stone-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .stone-shelf .stone-art { transition: none; } }
+
+/* Founder journey: a full-width timeline under the founder letter */
+.founder-journey { grid-column: 1 / -1; padding: clamp(30px, 4.5vw, 60px) clamp(26px, 5vw, 66px); border-top: 1px solid #d9c3a0; background: var(--surface); }
+.founder-journey :is(h3, h4, p) { margin: 0; }
+.founder-journey h3 { font: 600 clamp(32px, 3.8vw, 50px)/1.02 "Cormorant Garamond", Georgia, serif; text-wrap: balance; }
+.founder-journey h3 em { color: var(--brass); font-weight: 400; }
+.founder-journey h4 { font: 600 22px/1.12 "Cormorant Garamond", Georgia, serif; text-wrap: balance; }
+.journey-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: clamp(26px, 3.5vw, 42px) 0 0; padding: 0; list-style: none; }
+.journey-steps > li { position: relative; padding: 24px 22px 0 0; border-top: 1px solid var(--brass); }
+.journey-steps > li::before { content: ""; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; background: var(--brass); transform: rotate(45deg) scale(.8); }
+.journey-steps > li:nth-child(5) { padding-right: 0; }
+.journey-steps .journey-year { color: var(--brass); font: 400 clamp(38px, 3.8vw, 50px)/1 "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums; }
+.journey-steps h4 { margin-top: 12px; }
+.journey-steps h4 + p { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.journey-steps > .journey-now { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 3fr; margin-top: clamp(34px, 4vw, 50px); padding-right: 0; }
+.now-story { padding-right: clamp(22px, 3.5vw, 48px); }
+.journey-now .journey-year { font-size: clamp(54px, 6vw, 78px); font-style: italic; line-height: .9; }
+.journey-now h4 { font-size: clamp(25px, 2.4vw, 30px); }
+.now-proof ul { margin: 0; padding: 0; list-style: none; }
+.now-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.now-facts li { color: var(--muted); font-size: 15px; line-height: 1.4; }
+.now-facts strong { display: block; margin-bottom: 8px; color: var(--ink); font: 600 clamp(54px, 6vw, 78px)/.9 "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums; letter-spacing: -.03em; }
+.now-invite { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+.now-invite h5 { margin: 0; font: 600 clamp(25px, 2.4vw, 30px)/1.1 "Cormorant Garamond", Georgia, serif; }
+.now-invite h5 em { color: var(--brass); font-weight: 400; }
+.now-invite p { color: var(--muted); font-size: 15px; line-height: 1.5; }
+.now-invite p a { color: var(--brass); text-underline-offset: 4px; }
+.now-proof .now-numbers { display: grid; width: 100%; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.now-numbers a { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid var(--brass); border-radius: 50%; color: var(--brass); font: 600 23px/1 "Cormorant Garamond", Georgia, serif; text-decoration: none; transition: background-color .2s, color .2s; }
+.now-numbers a:is(:hover, :focus-visible) { background: var(--brass); color: var(--surface); }
+@media (max-width: 1180px) and (min-width: 941px), (max-width: 620px) { .now-proof .now-numbers { grid-template-columns: repeat(6, minmax(0, 52px)); } }
+@media (max-width: 440px) { .now-proof .now-numbers { grid-template-columns: repeat(4, minmax(0, 54px)); gap: 10px; } }
+.journey-name { --brass: #edbf81; display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 30px 0; margin-top: clamp(32px, 4vw, 52px); padding: clamp(28px, 4vw, 52px); border-radius: 4px; background: radial-gradient(ellipse at 0% 100%, #5a3824, transparent 70%), #2d2018; color: #fbefdb; }
+.name-year { padding-right: clamp(22px, 3.5vw, 48px); }
+.name-year .name-since { color: var(--gold-light); font: italic 400 clamp(26px, 2.6vw, 34px)/1 "Cormorant Garamond", Georgia, serif; }
+.name-year .name-big { margin-left: -.03em; color: var(--gold-light); font: 500 clamp(104px, 12.5vw, 164px)/.86 "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums; letter-spacing: -.045em; }
+.name-year .name-sum { margin-top: 22px; font: 500 25px/1.2 "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums; }
+.name-sum strong { color: var(--gold-light); font-weight: 600; }
+.name-year .name-builder { margin-top: 6px; max-width: 34ch; color: #d5bfa8; font-size: 15px; line-height: 1.55; }
+.name-builder a { color: var(--gold-light); text-underline-offset: 4px; }
+.name-story h4 { font-size: clamp(34px, 3.8vw, 50px); line-height: 1; }
+.name-story h4 em { color: var(--brass); font-weight: 400; }
+.name-story p { margin-top: 14px; max-width: 56ch; color: #e2cdb3; font-size: 16px; line-height: 1.6; }
+.name-story .name-finale { margin-top: 20px; color: #fbefdb; font: 600 clamp(24px, 2.4vw, 30px)/1.16 "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums; text-wrap: balance; }
+@media (max-width: 940px) {
+  .journey-steps { grid-template-columns: 1fr; border-inline-start: 1px solid var(--brass); }
+  .journey-steps > li { display: grid; grid-template-columns: 92px minmax(0, 1fr); padding: 0 0 26px 24px; border-top: 0; }
+  .journey-steps > li:last-child { padding-bottom: 0; }
+  .journey-steps > li::before { top: 13px; left: -6px; }
+  .journey-steps .journey-year { grid-row: span 2; font-size: 38px; }
+  .journey-steps h4 { margin-top: 8px; }
+  .journey-name { grid-template-columns: 1fr; }
+  .journey-steps > .journey-now { display: block; margin-top: 8px; }
+  .journey-steps > .journey-now::before { top: 20px; }
+  .journey-now .journey-year { font-size: 54px; }
+  .now-story { padding-right: 0; }
+  .now-proof { margin-top: 26px; }
+}
+@media (max-width: 520px) {
+  .journey-steps > li { display: block; }
+  .now-facts { grid-template-columns: 1fr; gap: 12px; }
+  .now-facts li { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; }
+  .now-facts strong { margin: 0; font-size: 48px; }
+}
+html[data-theme="night"] .founder-journey { border-top-color: var(--line); }
+html[data-theme="night"] .face-privacy { background: #1f1711; }
+@media (max-width: 520px) { html { scroll-padding-top: calc(126px + env(safe-area-inset-top, 0px)); } }
+@media (max-width: 350px) { .masthead > .logo img { display: none; } }

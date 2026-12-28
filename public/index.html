@@ -29,7 +29,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#f6eee0;--surface:#fcf6e9;--ink:#30211a;--muted:#6c5546;--line:#dfcdb3;--brass:#895724;--brass-bg:#2d2018;--on-dark:#fbefdb;--rose:#b47b52;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -71,7 +71,6 @@ section .sub{color:var(--muted);max-width:52ch;margin:18px 0 0}
 @media(max-width:860px){.tool{border-right:0;border-bottom:1px solid var(--line)}.tool:last-child{border-bottom:0}}
 .tool h3{font-size:30px}
 .tool p{color:var(--muted);font-size:15px;margin:10px 0 0}
-.tool .n{font:500 44px "Cormorant Garamond",serif;color:var(--brass);float:right;line-height:1}
 .name-calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center;margin-top:8px}
 @media(max-width:860px){.name-calc{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px}
@@ -106,7 +105,6 @@ footer p{max-width:60ch;margin:0}
 .tool{position:relative;overflow:hidden}
 .tool::before{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(143,106,34,.2),transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}
 .tool:hover::before{opacity:1}
-.tool .n{transition:transform .35s}.tool:hover .n{transform:translateY(-4px) scale(1.1)}
 .plan.top{box-shadow:0 40px 90px -35px rgba(214,178,106,.55)}
 .rv{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -152,7 +150,7 @@ footer{padding:72px 0 40px}
 <a class="skip" href="#life-path">Skip to calculator</a>
 <div class="topbar masthead" id="tb" inert>
 <a class="logo" href="#top"><img src="nine-point-star.svg" width="36" height="36" alt=""><span>NUMEROLOGIST<i>.ORG</i></span></a>
-<nav class="masthead-nav" aria-label="Quick links"><a href="#life-path">Life Path</a><a href="#atlas">Number Atlas</a><a href="#stones">Stones</a><a href="#digital-universe">Universe</a><a href="#articles">The Journal</a><a href="#listen">Listen</a></nav>
+<nav class="masthead-nav" aria-label="Quick links"><a href="#life-path">Life Path</a><a href="#atlas">Number Atlas</a><a href="#digital-universe">Universe</a><a href="#stones">Stones</a><a href="#articles">The Journal</a><a href="#listen">Listen</a></nav>
 <a class="header-link" href="#support">Support <span aria-hidden="true">↗</span></a>
 <b id="pg" aria-hidden="true"></b>
 </div>
@@ -160,7 +158,7 @@ footer{padding:72px 0 40px}
 <div class="wrap">
 <header class="masthead">
 <a class="logo" href="#top"><img src="nine-point-star.svg" width="40" height="40" alt=""><span>NUMEROLOGIST<i>.ORG</i></span></a>
-<nav class="masthead-nav" aria-label="Main navigation"><a href="#life-path">Life Path</a><a href="#atlas">Number Atlas</a><a href="#stones">Stones</a><a href="#digital-universe">Universe</a><a href="#articles">The Journal</a><a href="#listen">Listen</a></nav>
+<nav class="masthead-nav" aria-label="Main navigation"><a href="#life-path">Life Path</a><a href="#atlas">Number Atlas</a><a href="#digital-universe">Universe</a><a href="#stones">Stones</a><a href="#articles">The Journal</a><a href="#listen">Listen</a></nav>
 <a class="header-link" href="#support">Support <span aria-hidden="true">↗</span></a>
 </header>
 
@@ -220,8 +218,8 @@ footer{padding:72px 0 40px}
 <a class="index-link" href="#names"><span class="index-number" aria-hidden="true">02</span><span class="index-label">Name Numbers</span><span class="index-arrow" aria-hidden="true">↗</span></a>
 <a class="index-link" href="#match"><span class="index-number" aria-hidden="true">03</span><span class="index-label">Compatibility</span><span class="index-arrow" aria-hidden="true">↗</span></a>
 <a class="index-link" href="#atlas"><span class="index-number" aria-hidden="true">04</span><span class="index-label">Number Atlas</span><span class="index-arrow" aria-hidden="true">↗</span></a>
-<a class="index-link" href="/personal-day-number/"><span class="index-number" aria-hidden="true">05</span><span class="index-label">Personal Day</span><span class="index-arrow" aria-hidden="true">↗</span></a>
-<a class="index-link" href="/personal-numerology-chart/"><span class="index-number" aria-hidden="true">06</span><span class="index-label">Personal Chart</span><span class="index-arrow" aria-hidden="true">↗</span></a>
+<a class="index-link" href="#stones"><span class="index-number" aria-hidden="true">05</span><span class="index-label">Stones</span><span class="index-arrow" aria-hidden="true">↗</span></a>
+<a class="index-link" href="#face-score"><span class="index-number" aria-hidden="true">06</span><span class="index-label">Face Reading</span><span class="index-arrow" aria-hidden="true">↗</span></a>
 </div></div></nav>
 <section class="daily" id="today-number" aria-labelledby="daily-title" hidden><div class="wrap">
 <span class="daily-numeral" id="daily-numeral"></span>
@@ -357,80 +355,6 @@ footer{padding:72px 0 40px}
 </aside>
 </div></section>
 
-<section id="face-score" class="face-score" aria-labelledby="face-score-title"><div class="wrap face-layout">
-<div class="face-copy">
-<p class="eyebrow">Camera reading</p>
-<h2 id="face-score-title">Face scan &amp; <em>numerology score.</em></h2>
-<p class="sub">Open your camera, center your face in the oval, and turn the light, warmth, and balance of the image into a numerology-style score. It’s a playful reading. It doesn’t identify you or measure anything about you.</p>
-<ol class="face-steps">
-<li><span>i</span>Allow camera access and look straight ahead.</li>
-<li><span>ii</span>Fit your face inside the oval in even light.</li>
-<li><span>iii</span>Press scan and read your Face Number.</li>
-</ol>
-<p class="face-privacy"><strong>Stays on your device.</strong> The camera frame is analyzed in your browser. It isn’t uploaded, saved, or used to recognize anyone, and the camera turns off once the scan is done.</p>
-</div>
-<div class="face-panel">
-<div class="face-stage" id="face-stage">
-<video id="face-video" playsinline muted aria-hidden="true"></video>
-<canvas id="face-still" aria-hidden="true"></canvas>
-<div class="face-placeholder" id="face-placeholder"><img src="nine-point-star.svg" width="64" height="64" alt=""><p>Your camera preview appears here.</p></div>
-<div class="face-oval" aria-hidden="true"></div>
-<div class="face-scanline" aria-hidden="true"></div>
-</div>
-<div class="face-actions">
-<button class="btn" id="face-start" type="button">Open camera</button>
-<button class="btn dark" id="face-scan" type="button" hidden>Scan my face</button>
-<button class="face-text-btn" id="face-stop" type="button" hidden>Close camera</button>
-<label class="face-text-btn face-upload">Use a photo instead<input type="file" id="face-file" accept="image/*"></label>
-</div>
-<p class="face-status" id="face-status" role="status"></p>
-<noscript><p class="face-status">The face scan needs JavaScript.</p></noscript>
-<div class="face-result" id="face-result" hidden aria-live="polite">
-<div class="face-number"><span class="ring-label">Face Number</span><span class="face-digit" id="face-number">?</span></div>
-<div class="face-reading">
-<p class="face-score-line"><b id="face-score-value">0</b><span>/ 100 harmony score</span></p>
-<div class="meter" aria-hidden="true"><i id="face-meter"></i></div>
-<h3 id="face-title"></h3>
-<p id="face-meaning"></p>
-</div>
-<dl class="face-traits">
-<div><dt>Light</dt><dd id="face-light">–</dd></div>
-<div><dt>Warmth</dt><dd id="face-warmth">–</dd></div>
-<div><dt>Balance</dt><dd id="face-balance">–</dd></div>
-</dl>
-<p class="face-note">Light, warmth, and balance each reduce to a single digit. Their sum is reduced again to give your Face Number. A new angle or lamp gives a new reading.</p>
-</div>
-</div>
-</div></section>
-
-<form name="face-scan-usage" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
-<input type="hidden" name="form-name" value="face-scan-usage">
-<input type="hidden" name="subject" value="Someone scanned their face on %{siteName} (%{submissionId})">
-<p hidden><label>Leave this empty <input name="bot-field"></label></p>
-<label>Source <input type="text" name="source"></label>
-<label>Face Number <input type="text" name="result"></label>
-<label>Country <input type="text" name="country"></label>
-</form>
-<section id="tools"><div class="wrap">
-<p class="eyebrow">The calculator index</p>
-<h2>Explore the <em>calculators.</em></h2>
-<p class="sub">Each one is calculated instantly in your browser. Nothing you enter is stored.</p>
-<div class="tools">
-<a class="tool" href="/life-path-number/"><span class="n" aria-hidden="true">01</span><h3>Life Path calculator</h3><p>Work through your birth date, step by step.</p><span class="tool-link">Open calculator ↗</span></a>
-<a class="tool" href="/name-numerology/"><span class="n" aria-hidden="true">02</span><h3>Name numerology calculator</h3><p>Find Expression, Soul Urge, and Personality from the letters of a name.</p><span class="tool-link">Open calculator ↗</span></a>
-<a class="tool" href="#match"><span class="n" aria-hidden="true">03</span><h3>Compatibility</h3><p>Read two Life Paths side by side as a conversation starter.</p><span class="tool-link">Compare birth dates ↗</span></a>
-<a class="tool" href="/personal-numerology-chart/"><span class="n" aria-hidden="true">04</span><h3>Personal Month calendar</h3><p>Follow twelve months of numerology themes and questions for reflection.</p><span class="tool-link">Open your calendar ↗</span></a>
-<a class="tool" href="/personal-numerology-chart/"><span class="n" aria-hidden="true">05</span><h3>Printable personal chart</h3><p>Put your birth-date and optional name numbers on one sheet. Print it or save it as a PDF.</p><span class="tool-link">Build your chart ↗</span></a>
-<a class="tool" href="/personal-day-number/"><span class="n" aria-hidden="true">06</span><h3>Personal Day calendar</h3><p>Find a date’s number, read the steps, and take a month of reflection prompts into your calendar.</p><span class="tool-link">Explore daily cycles ↗</span></a>
-<a class="tool" href="/lo-shu-grid/#calculator"><span class="n" aria-hidden="true">07</span><h3>Lo Shu grid</h3><p>Place your birth date in nine squares and see which numbers repeat or go missing.</p><span class="tool-link">Build your grid ↗</span></a>
-<a class="tool" href="/phone-number-numerology/#calculator"><span class="n" aria-hidden="true">08</span><h3>Phone number numerology</h3><p>Add up a mobile or business number and read its tone.</p><span class="tool-link">Check a number ↗</span></a>
-<a class="tool" href="/karmic-debt-numbers/#calculator"><span class="n" aria-hidden="true">09</span><h3>Karmic debt numbers</h3><p>Look for 13, 14, 16, and 19 in your birth date and name.</p><span class="tool-link">Check your numbers ↗</span></a>
-<a class="tool" href="/pinnacle-and-challenge-numbers/#calculator"><span class="n" aria-hidden="true">10</span><h3>Pinnacles and challenges</h3><p>Map four phases of life, with the ages when each begins.</p><span class="tool-link">Map your phases ↗</span></a>
-<a class="tool" href="/angel-numbers/#calculator"><span class="n" aria-hidden="true">11</span><h3>Angel number decoder</h3><p>Type any number you keep seeing and take its pattern apart.</p><span class="tool-link">Decode a number ↗</span></a>
-<a class="tool" href="/numerology-stones/#calculator"><span class="n" aria-hidden="true">12</span><h3>Numerology stones</h3><p>Turn your birth date into a Life Path number and see its six stones.</p><span class="tool-link">Find your stones ↗</span></a>
-</div>
-</div></section>
-
 <section id="atlas" class="atlas" aria-labelledby="number-atlas-heading"><div class="wrap">
 <p class="eyebrow">04 / The number atlas</p>
 <h2 id="number-atlas-heading">Twelve numbers. <em>Twelve ways to reflect.</em></h2>
@@ -482,7 +406,7 @@ footer{padding:72px 0 40px}
 </div></section>
 
 <section id="stones" aria-labelledby="stones-title"><div class="wrap">
-<p class="eyebrow">The stone library</p>
+<p class="eyebrow">05 / The stone library</p>
 <h2 id="stones-title">A stone for <em>every number.</em></h2>
 <p class="sub">Choose your number to meet its stones, with the meaning, origin, hardness, and care of each.</p>
 <ul class="stone-shelf">
@@ -502,8 +426,108 @@ footer{padding:72px 0 40px}
 <p class="stone-shelf-more"><a class="btn" href="/numerology-stones/">Explore all 72 stones <span aria-hidden="true">↗</span></a></p>
 </div></section>
 
+<section id="face-score" class="face-score" aria-labelledby="face-score-title"><div class="wrap face-layout">
+<div class="face-copy">
+<p class="eyebrow">06 / The face reading</p>
+<h2 id="face-score-title">Face scan &amp; <em>numerology score.</em></h2>
+<p class="sub">Open your camera, center your face in the oval, and turn the light, warmth, and balance of the image into a numerology-style score. It’s a playful reading. It doesn’t identify you or measure anything about you.</p>
+<ol class="face-steps">
+<li><span>i</span>Allow camera access and look straight ahead.</li>
+<li><span>ii</span>Fit your face inside the oval in even light.</li>
+<li><span>iii</span>Press scan and read your Face Number.</li>
+</ol>
+<p class="face-privacy"><strong>Stays on your device.</strong> The camera frame is analyzed in your browser. It isn’t uploaded, saved, or used to recognize anyone, and the camera turns off once the scan is done.</p>
+</div>
+<div class="face-panel">
+<div class="face-stage" id="face-stage">
+<video id="face-video" playsinline muted aria-hidden="true"></video>
+<canvas id="face-still" aria-hidden="true"></canvas>
+<div class="face-placeholder" id="face-placeholder"><img src="nine-point-star.svg" width="64" height="64" alt=""><p>Your camera preview appears here.</p></div>
+<div class="face-oval" aria-hidden="true"></div>
+<div class="face-scanline" aria-hidden="true"></div>
+</div>
+<div class="face-actions">
+<button class="btn" id="face-start" type="button">Open camera</button>
+<button class="btn dark" id="face-scan" type="button" hidden>Scan my face</button>
+<button class="face-text-btn" id="face-stop" type="button" hidden>Close camera</button>
+<label class="face-text-btn face-upload">Use a photo instead<input type="file" id="face-file" accept="image/*"></label>
+</div>
+<p class="face-status" id="face-status" role="status"></p>
+<noscript><p class="face-status">The face scan needs JavaScript.</p></noscript>
+<div class="face-result" id="face-result" hidden aria-live="polite">
+<div class="face-number"><span class="ring-label">Face Number</span><span class="face-digit" id="face-number">?</span></div>
+<div class="face-reading">
+<p class="face-score-line"><b id="face-score-value">0</b><span>/ 100 harmony score</span></p>
+<div class="meter" aria-hidden="true"><i id="face-meter"></i></div>
+<h3 id="face-title"></h3>
+<p id="face-meaning"></p>
+</div>
+<dl class="face-traits">
+<div><dt>Light</dt><dd id="face-light">–</dd></div>
+<div><dt>Warmth</dt><dd id="face-warmth">–</dd></div>
+<div><dt>Balance</dt><dd id="face-balance">–</dd></div>
+</dl>
+<p class="face-note">Light, warmth, and balance each reduce to a single digit. Their sum is reduced again to give your Face Number. A new angle or lamp gives a new reading.</p>
+</div>
+</div>
+</div></section>
+
+<form name="face-scan-usage" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
+<input type="hidden" name="form-name" value="face-scan-usage">
+<input type="hidden" name="subject" value="Someone scanned their face on %{siteName} (%{submissionId})">
+<p hidden><label>Leave this empty <input name="bot-field"></label></p>
+<label>Source <input type="text" name="source"></label>
+<label>Face Number <input type="text" name="result"></label>
+<label>Country <input type="text" name="country"></label>
+</form>
+
+<section id="tools"><div class="wrap">
+<p class="eyebrow">07 / The calculator index</p>
+<h2>Explore the <em>calculators.</em></h2>
+<p class="sub">Each one is calculated instantly in your browser. Nothing you enter is stored.</p>
+<div class="tools">
+<a class="tool" href="/life-path-number/"><h3>Life Path calculator</h3><p>Work through your birth date, step by step.</p><span class="tool-link">Open calculator ↗</span></a>
+<a class="tool" href="/name-numerology/"><h3>Name numerology calculator</h3><p>Find Expression, Soul Urge, and Personality from the letters of a name.</p><span class="tool-link">Open calculator ↗</span></a>
+<a class="tool" href="#match"><h3>Compatibility</h3><p>Read two Life Paths side by side as a conversation starter.</p><span class="tool-link">Compare birth dates ↗</span></a>
+<a class="tool" href="/personal-day-number/"><h3>Personal Day calendar</h3><p>Find a date’s number, read the steps, and take a month of reflection prompts into your calendar.</p><span class="tool-link">Explore daily cycles ↗</span></a>
+<a class="tool" href="/personal-numerology-chart/"><h3>Personal Month calendar</h3><p>Follow twelve months of numerology themes and questions for reflection.</p><span class="tool-link">Open your calendar ↗</span></a>
+<a class="tool" href="/personal-numerology-chart/"><h3>Printable personal chart</h3><p>Put your birth-date and optional name numbers on one sheet. Print it or save it as a PDF.</p><span class="tool-link">Build your chart ↗</span></a>
+<a class="tool" href="/lo-shu-grid/#calculator"><h3>Lo Shu grid</h3><p>Place your birth date in nine squares and see which numbers repeat or go missing.</p><span class="tool-link">Build your grid ↗</span></a>
+<a class="tool" href="/karmic-debt-numbers/#calculator"><h3>Karmic debt numbers</h3><p>Look for 13, 14, 16, and 19 in your birth date and name.</p><span class="tool-link">Check your numbers ↗</span></a>
+<a class="tool" href="/pinnacle-and-challenge-numbers/#calculator"><h3>Pinnacles and challenges</h3><p>Map four phases of life, with the ages when each begins.</p><span class="tool-link">Map your phases ↗</span></a>
+<a class="tool" href="/angel-numbers/#calculator"><h3>Angel number decoder</h3><p>Type any number you keep seeing and take its pattern apart.</p><span class="tool-link">Decode a number ↗</span></a>
+<a class="tool" href="/phone-number-numerology/#calculator"><h3>Phone number numerology</h3><p>Add up a mobile or business number and read its tone.</p><span class="tool-link">Check a number ↗</span></a>
+<a class="tool" href="/numerology-stones/#calculator"><h3>Numerology stones</h3><p>Turn your birth date into a Life Path number and see its six stones.</p><span class="tool-link">Find your stones ↗</span></a>
+</div>
+</div></section>
+
+<section id="history" aria-labelledby="history-title"><div class="wrap history-layout">
+<div class="history-intro">
+<p class="eyebrow">08 / A brief history</p>
+<h2 id="history-title">The roots of <em>numerology.</em></h2>
+<p class="sub">Numerology has no single founder or founding date. Different traditions gave numbers symbolic meaning long before the name and birth-date readings we know today.</p>
+</div>
+<div class="history-panel">
+<ol class="history-timeline" role="list">
+<li>
+<p class="history-era">Ancient Greece</p>
+<div><h3>The Pythagoreans</h3><p>Pythagoras lived in the sixth century BCE. Aristotle later described how the Pythagoreans saw number patterns in music and nature.</p></div>
+</li>
+<li>
+<p class="history-era">Jewish tradition</p>
+<div><h3>Letters as numbers</h3><p>In gematria, Hebrew letters have numerical values. Readers compare the totals of words or phrases to explore connections in sacred texts.</p></div>
+</li>
+<li>
+<p class="history-era"><time datetime="1908">1908</time></p>
+<div><h3>Modern numerology takes shape</h3><p>L. Dow Balliett published <cite>The Philosophy of Numbers</cite>, an early example of modern writing on number symbolism.</p></div>
+</li>
+</ol>
+<p class="history-sources"><span>Read the sources</span><a href="https://classics.mit.edu/Aristotle/metaphysics.1.i.html">Aristotle</a><a href="https://www.sefaria.org/topics/gematria">Sefaria</a><a href="https://www.loc.gov/item/08001111/">Library of Congress</a></p>
+</div>
+</div></section>
+
 <section id="articles"><div class="wrap">
-<p class="eyebrow">The journal</p>
+<p class="eyebrow">09 / The journal</p>
 <h2>Behind <em>the numbers.</em></h2>
 <p class="sub">Curious where those meanings come from? Work through the calculations by hand, compare methods, and turn a reading into a question for reflection.</p>
 <div class="arts">
@@ -517,16 +541,16 @@ footer{padding:72px 0 40px}
 <h3 class="journal-topic">Explore the library</h3>
 <div class="journal-grid">
 <a class="journal-feature" href="/what-is-numerology/"><span class="eyebrow">Start here</span><strong>What is numerology? A beginner’s guide</strong><span aria-hidden="true">Learn the basics ↗</span></a>
-<a class="journal-feature" href="/numerology-number-meanings/"><span class="eyebrow">Number meanings</span><strong>Meanings of 1–9, 11, 22 and 33</strong><span aria-hidden="true">Read every number ↗</span></a>
+<a class="journal-feature" href="/numerology-number-meanings/"><span class="eyebrow">Number meanings</span><strong>Meanings of 1–⁠9, 11, 22 and 33</strong><span aria-hidden="true">Read every number ↗</span></a>
 <a class="journal-feature" href="/angel-numbers/"><span class="eyebrow">Repeating numbers</span><strong>Angel numbers, from 000 to 1212</strong><span aria-hidden="true">See the meanings ↗</span></a>
 <a class="journal-feature" href="/numerology-2027/"><span class="eyebrow">The year ahead</span><strong>Numerology 2027: the 11/2 year</strong><span aria-hidden="true">Plan your Personal Year ↗</span></a>
 </div>
 <h3 class="journal-topic">Learn the calculations</h3>
 <div class="journal-grid">
-<a class="journal-feature" href="/life-path-number/"><span class="eyebrow">01 / Birth date</span><strong>Life Path calculator and worked examples</strong><span aria-hidden="true">See the math ↗</span></a>
-<a class="journal-feature" href="/name-numerology/"><span class="eyebrow">02 / Birth name</span><strong>Name numerology and the letter chart</strong><span aria-hidden="true">Read the guide ↗</span></a>
-<a class="journal-feature" href="/personal-year-number/"><span class="eyebrow">03 / Calendar cycles</span><strong>Free Personal Year calculator</strong><span aria-hidden="true">Find your number ↗</span></a>
-<a class="journal-feature" href="/master-numbers/"><span class="eyebrow">04 / Number meanings</span><strong>Master numbers 11, 22, and 33 explained</strong><span aria-hidden="true">Read the guide ↗</span></a>
+<a class="journal-feature" href="/life-path-number/"><span class="eyebrow">Birth date</span><strong>Life Path calculator and worked examples</strong><span aria-hidden="true">See the math ↗</span></a>
+<a class="journal-feature" href="/name-numerology/"><span class="eyebrow">Birth name</span><strong>Name numerology and the letter chart</strong><span aria-hidden="true">Read the guide ↗</span></a>
+<a class="journal-feature" href="/personal-year-number/"><span class="eyebrow">Calendar cycles</span><strong>Free Personal Year calculator</strong><span aria-hidden="true">Find your number ↗</span></a>
+<a class="journal-feature" href="/master-numbers/"><span class="eyebrow">Number meanings</span><strong>Master numbers 11, 22, and 33 explained</strong><span aria-hidden="true">Read the guide ↗</span></a>
 </div>
 <h3 class="journal-topic">Considering a numerology reading?</h3>
 <div class="journal-grid">
@@ -543,7 +567,7 @@ footer{padding:72px 0 40px}
 
 <section id="listen" class="listen-room" aria-labelledby="listen-title"><div class="wrap listen-layout">
 <div class="listen-copy">
-<p class="eyebrow">The listening room · Featured podcast</p>
+<p class="eyebrow">10 / The listening room</p>
 <h2 id="listen-title">Listen with <em>The Numerology Chick.</em></h2>
 <p class="listen-host">Hosted by Natalie Olson</p>
 <p class="sub">Put the kettle on and press play. Natalie’s soft, unhurried voice walks through each month’s numbers and what they can mean for your work, money and the life you want to build.</p>
@@ -577,43 +601,19 @@ footer{padding:72px 0 40px}
 <p class="listen-note">Streams from the show’s own podcast feed. An independent show, not made by Numerologist.org.</p>
 </div>
 </div></section>
-<section id="history" aria-labelledby="history-title"><div class="wrap history-layout">
-<div class="history-intro">
-<p class="eyebrow">A brief history</p>
-<h2 id="history-title">The roots of <em>numerology.</em></h2>
-<p class="sub">Numerology has no single founder or founding date. Different traditions gave numbers symbolic meaning long before the name and birth-date readings we know today.</p>
-</div>
-<div class="history-panel">
-<ol class="history-timeline" role="list">
-<li>
-<p class="history-era">Ancient Greece</p>
-<div><h3>The Pythagoreans</h3><p>Pythagoras lived in the sixth century BCE. Aristotle later described how the Pythagoreans saw number patterns in music and nature.</p></div>
-</li>
-<li>
-<p class="history-era">Jewish tradition</p>
-<div><h3>Letters as numbers</h3><p>In gematria, Hebrew letters have numerical values. Readers compare the totals of words or phrases to explore connections in sacred texts.</p></div>
-</li>
-<li>
-<p class="history-era"><time datetime="1908">1908</time></p>
-<div><h3>Modern numerology takes shape</h3><p>L. Dow Balliett published <cite>The Philosophy of Numbers</cite>, an early example of modern writing on number symbolism.</p></div>
-</li>
-</ol>
-<p class="history-sources"><span>Read the sources</span><a href="https://classics.mit.edu/Aristotle/metaphysics.1.i.html">Aristotle</a><a href="https://www.sefaria.org/topics/gematria">Sefaria</a><a href="https://www.loc.gov/item/08001111/">Library of Congress</a></p>
-</div>
-</div></section>
 
 <section id="story" aria-labelledby="story-title"><div class="wrap"><div class="founder-card">
 <div class="founder-title">
+<p class="eyebrow">11 / The founder</p>
+<h2 id="story-title">Built to give <em>something back.</em></h2>
 <figure class="founder-portrait">
 <picture><source srcset="/images/founder-arshad.webp" type="image/webp"><img src="/images/founder-arshad.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Portrait of Arshad, founder of Numerologist.org, standing on a city street at dusk"></picture>
 </figure>
-<p class="eyebrow">From the founder</p>
-<h2 id="story-title">Built to give <em>something back.</em></h2>
 <img class="founder-seal" src="nine-point-star.svg" width="54" height="54" alt="">
 </div>
 <div class="founder-letter">
-<p class="founder-lead">Arshad started Numerologist.org with a simple idea: a useful tool should be free, and it should give back to the community.</p>
-<p class="founder-note">Every calculator is free. No sign-up, no paywall. Reader donations help cover running costs, and supporting community organisations is a future goal.</p>
+<p class="founder-lead">Curiosity should <em>never</em> come with a price tag.</p>
+<p class="founder-note">Every calculator is free. No sign-up, no paywall. Reader donations help cover running costs, and supporting community organizations is a future goal.</p>
 <div class="founder-signoff">
 <p class="founder-signature"><svg viewBox="0 0 380 90" width="380" height="90" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="B.S.M. Arshad" focusable="false">
 <g transform="skewX(-9) translate(10 0)">
@@ -640,11 +640,51 @@ footer{padding:72px 0 40px}
 <a class="founder-linkedin" href="https://www.linkedin.com/in/arshadsha/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>Connect with Arshad on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
 </div>
 </div>
+<div class="founder-journey">
+<h3>The journey behind <em>Numerologist.org</em></h3>
+<ol class="journey-steps">
+<li><p class="journey-year"><time datetime="2018">2018</time></p><h4>It began with curiosity</h4><p>A growing curiosity about numbers, people, and everyday life became a passion. Arshad started studying numerology’s history, interpretations, and cultural meaning.</p></li>
+<li><p class="journey-year"><time datetime="2019">2019</time></p><h4>Ten countries, many traditions</h4><p>He went to see the world for himself, meeting people from different backgrounds and learning how each culture thinks about numbers.</p></li>
+<li><p class="journey-year"><time datetime="2020">2020</time></p><h4>An idea takes shape</h4><p>He saw a way to join his love of the subject with digital entrepreneurship, and put useful resources within reach of readers everywhere.</p></li>
+<li><p class="journey-year"><time datetime="2021">2021</time></p><h4>Finding the right home</h4><p>Arshad acquired Numerologist.org, a rare name that says exactly what it is, and committed to it for the long term.</p></li>
+<li><p class="journey-year"><time datetime="2022">2022</time></p><h4>Building for everyone</h4><p>With the name in place, the vision grew: one welcoming place to explore numbers and discover their meanings, with no cost standing in the way.</p></li>
+<li class="journey-now">
+<div class="now-story"><p class="journey-year">Today</p><h4>A place the world comes to explore</h4><p>What began as one person’s curiosity now welcomes readers from across the globe. The promise hasn’t changed: open to everyone, honest about how it works, and free.</p></div>
+<div class="now-proof">
+<ul class="now-facts">
+<li><strong id="journey-country-count">25</strong> countries our readers have visited from</li>
+<li><strong>60+</strong> pages of guides and calculators</li>
+<li><strong>$0</strong> to use every calculator</li>
+</ul>
+<div class="now-invite">
+<h5 id="now-invite-title">And <em>your</em> number?</h5>
+<p>Pick it to read its story, or <a href="#life-path">find it by birth date</a>.</p>
+<ul class="now-numbers" aria-labelledby="now-invite-title"><li><a href="/life-path-number-1/" aria-label="Life Path 1">1</a></li><li><a href="/life-path-number-2/" aria-label="Life Path 2">2</a></li><li><a href="/life-path-number-3/" aria-label="Life Path 3">3</a></li><li><a href="/life-path-number-4/" aria-label="Life Path 4">4</a></li><li><a href="/life-path-number-5/" aria-label="Life Path 5">5</a></li><li><a href="/life-path-number-6/" aria-label="Life Path 6">6</a></li><li><a href="/life-path-number-7/" aria-label="Life Path 7">7</a></li><li><a href="/life-path-number-8/" aria-label="Life Path 8">8</a></li><li><a href="/life-path-number-9/" aria-label="Life Path 9">9</a></li><li><a href="/life-path-number-11/" aria-label="Life Path 11">11</a></li><li><a href="/life-path-number-22/" aria-label="Life Path 22">22</a></li><li><a href="/life-path-number-33/" aria-label="Life Path 33">33</a></li></ul>
+</div>
+</div>
+</li>
+</ol>
+<div class="journey-name">
+<div class="name-year">
+<p class="name-since">Since</p>
+<p class="name-big"><time datetime="2002">2002</time></p>
+<p class="name-sum">2 + 0 + 0 + 2 = <strong>4</strong></p>
+<p class="name-builder">In numerology, 4 is <a href="/life-path-number-4/">The Builder</a>. A fitting number for a name waiting to be built on.</p>
+</div>
+<div class="name-story">
+<h4>The one name <em>he had to have</em></h4>
+<p>Numerologist.org was first registered in 2002, long before Arshad discovered numerology. Years later, when he was ready to build a home for his passion, one name said it all.</p>
+<p>But it already belonged to someone else.</p>
+<p>No other name would do, and giving up was never an option. So he traveled halfway across the world to meet the owner face to face, spoke from the heart about why it mattered, and won them over.</p>
+<p class="name-finale">In 2021, the name he had set his heart on was finally his.</p>
+</div>
+</div>
+</div>
 </div></div></section>
 
 <section id="reader-experiences" aria-labelledby="reader-experiences-title"><div class="wrap">
 <header class="reader-heading">
-<p class="eyebrow">From around the world</p>
+<p class="eyebrow">12 / Our readers</p>
 <h2 id="reader-experiences-title">In our readers’ <em>own words.</em></h2>
 </header>
 <div class="reader-carousel">
@@ -695,7 +735,7 @@ footer{padding:72px 0 40px}
 
 <section id="support" aria-labelledby="support-title"><div class="wrap">
 <header class="support-heading">
-<p class="eyebrow"><span aria-hidden="true">✦</span> Reader-supported</p>
+<p class="eyebrow">13 / Reader support</p>
 <h2 id="support-title">Keep the almanac <em>open to everyone.</em></h2>
 <p class="sub">Every calculator and guide here is free, with no accounts and no paywalls. Readers who choose to give keep it that way.</p>
 <div class="support-rule" aria-hidden="true"><span></span><img src="nine-point-star.svg" width="26" height="26" alt=""><span></span></div>
@@ -705,9 +745,9 @@ footer{padding:72px 0 40px}
 <h3 class="support-title">Every reading begins with <em>an open door.</em></h3>
 <p class="support-lead">Somewhere tonight, someone is typing in a birth date. It might be their own, a child’s, or the date of someone they miss, and they’re waiting to see what the numbers say. They won’t meet a sign-up form or a paywall. We built it that way, and readers like you keep it that way.</p>
 <ol class="support-story" aria-label="How a gift travels">
-<li><span class="story-mark" aria-hidden="true">I</span><div><h3>A reader arrives</h3><p>They find calculators that run in their own browser, with nothing to buy and no personal details to give up.</p></div></li>
-<li><span class="story-mark" aria-hidden="true">II</span><div><h3>Your gift keeps the lights on</h3><p>It pays for hosting, keeps the calculators working, and funds the writing behind every guide.</p></div></li>
-<li><span class="story-mark" aria-hidden="true">III</span><div><h3>The next reader finds the door open</h3><p>Tomorrow’s visitor gets the same free almanac you did, because someone chose to give.</p></div></li>
+<li><span class="story-mark" aria-hidden="true">I</span><div><h4>A reader arrives</h4><p>They find calculators that run in their own browser, with nothing to buy and no personal details to give up.</p></div></li>
+<li><span class="story-mark" aria-hidden="true">II</span><div><h4>Your gift keeps the lights on</h4><p>It pays for hosting, keeps the calculators working, and funds the writing behind every guide.</p></div></li>
+<li><span class="story-mark" aria-hidden="true">III</span><div><h4>The next reader finds the door open</h4><p>Tomorrow’s visitor gets the same free almanac you did, because someone chose to give.</p></div></li>
 </ol>
 <p class="support-note"><img src="nine-point-star.svg" width="22" height="22" alt=""><span>Giving is optional. If a gift isn’t right for you, <a href="/publisher-resources/">share a free tool or worksheet</a> with someone who might enjoy it.</span></p>
 </div>
@@ -741,7 +781,7 @@ footer{padding:72px 0 40px}
 </div></div></section>
 
 <section id="faq"><div class="wrap">
-<p class="eyebrow">The practical details</p>
+<p class="eyebrow">14 / The practical details</p>
 <h2>Good <em>questions.</em></h2>
 <div class="arts">
 <details><summary>Is numerology real?</summary><p>Numerology is a belief system. There is no scientific evidence that numbers shape personality or events. Many people enjoy it as a way to reflect on their lives, and that is how we present it.</p></details>
@@ -754,7 +794,7 @@ footer{padding:72px 0 40px}
 
 <section id="contact" aria-labelledby="contact-title"><div class="wrap contact-layout">
 <div class="contact-intro">
-<p class="eyebrow">Correspondence</p>
+<p class="eyebrow">15 / Correspondence</p>
 <h2 id="contact-title">Let’s <em>talk.</em></h2>
 <p class="sub">Have a question, spotted a correction, or want to work together? Send us a note.</p>
 <div class="contact-seal" aria-hidden="true"><img src="nine-point-star.svg" width="54" height="54" alt=""></div>
@@ -785,8 +825,8 @@ footer{padding:72px 0 40px}
 <span class="footer-chart-description">See how a birth date and name become four numerology numbers.</span>
 </a>
 </div>
-<div><h4>Explore</h4><a href="#life-path">Life Path Calculator</a><a href="/life-path-number/">Life Path Guide</a><a href="#names">Name numbers</a><a href="#face-score">Face scan score</a><a href="#atlas">Number Atlas</a><a href="#stones">Stones</a><a href="#digital-universe">Digital Universe</a><a href="#articles">The Journal</a><a href="#history">History of Numerology</a></div>
-<div><h4>Community</h4><a href="#story">Our story</a><a href="/editorial-method/">Editorial standards</a><a href="#reader-experiences">Reader experiences</a><a href="#support">Donate</a><a href="#faq">Questions</a></div>
+<div><h4>Explore</h4><a href="#life-path">Life Path Calculator</a><a href="/life-path-number/">Life Path Guide</a><a href="#names">Name numbers</a><a href="#match">Compatibility</a><a href="#atlas">Number Atlas</a><a href="#digital-universe">Digital Universe</a><a href="#stones">Stones</a><a href="#face-score">Face reading</a><a href="#tools">All calculators</a><a href="#history">History of numerology</a><a href="#articles">The Journal</a><a href="#listen">Listening room</a></div>
+<div><h4>Community</h4><a href="#story">Our story</a><a href="#reader-experiences">Reader experiences</a><a href="/editorial-method/">Editorial standards</a><a href="#support">Donate</a><a href="#faq">Questions</a></div>
 <div><h4>Contact</h4><a href="#contact">Send a message</a><a href="/publisher-resources/">Publisher resources</a><a href="#top">Back to top</a></div>
 </div>
 <section class="visitor-panel" aria-labelledby="visitor-title">
