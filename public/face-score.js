@@ -18,7 +18,17 @@ const status = $('face-status');
 const result = $('face-result');
 const consent = $('face-consent');
 
+const passes = [...$('face-passes').children];
+const PASS_TIME = 800;
+const PASS_MESSAGES = {
+  light: 'Pass 1 of 4: reading the light…',
+  warmth: 'Pass 2 of 4: reading the warmth…',
+  balance: 'Pass 3 of 4: comparing left and right…',
+  number: 'Pass 4 of 4: finding your number…',
+};
+
 let stream = null;
+let scanning = false;
 const detector = 'FaceDetector' in window ? safeDetector() : null;
 
 function safeDetector() {
@@ -40,7 +50,51 @@ function setMode(mode) {
 
 // Without consent the camera, the scan, and the photo picker are all unavailable.
 function applyConsent() {
-  for (const control of [startButton, scanButton, fileInput]) control.disabled = !consent.checked;
+  for (const control of [startButton, scanButton, fileInput]) control.disabled = scanning || !consent.checked;
+}
+
+function resetPasses() {
+  for (const pass of passes) {
+    pass.classList.remove('active', 'done');
+    pass.querySelector('.face-pass-digit')?.remove();
+  }
+}
+
+// Step through the four passes in the story beside the scanner. Returns false if
+// the visitor closes the camera or withdraws consent partway through.
+async function runPasses(canContinue) {
+  const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scanning = true;
+  applyConsent();
+  resetPasses();
+  stage.classList.add('scanning');
+  for (const pass of passes) {
+    stage.dataset.pass = pass.dataset.pass;
+    pass.classList.add('active');
+    say(quick ? 'Scanning…' : PASS_MESSAGES[pass.dataset.pass]);
+    await new Promise(resolve => setTimeout(resolve, quick ? 25 : PASS_TIME));
+    pass.classList.remove('active');
+    if (!canContinue()) break;
+    pass.classList.add('done');
+  }
+  stage.classList.remove('scanning');
+  delete stage.dataset.pass;
+  scanning = false;
+  applyConsent();
+  if (canContinue()) return true;
+  resetPasses();
+  say(consent.checked ? 'Scan stopped.' : 'Tick the consent box to use the face scan.');
+  return false;
+}
+
+function showPassDigits(reading) {
+  const digits = { light: reading.lightDigit, warmth: reading.warmthDigit, balance: reading.balanceDigit, number: reading.number };
+  for (const pass of passes) {
+    const digit = document.createElement('span');
+    digit.className = 'face-pass-digit';
+    digit.textContent = digits[pass.dataset.pass];
+    pass.append(digit);
+  }
 }
 
 function stopCamera() {
@@ -170,6 +224,7 @@ function show(reading) {
   $('face-light').textContent = reading.lightDigit;
   $('face-warmth').textContent = reading.warmthDigit;
   $('face-balance').innerHTML = `${reading.balanceDigit} <small>${reading.balancePct}% mirror match</small>`;
+  showPassDigits(reading);
   result.hidden = false;
   const meter = $('face-meter');
   meter.style.transform = 'scaleX(0)';
@@ -187,7 +242,7 @@ async function sendScan(reading, source) {
     for (const [name, value] of Object.entries(reading)) body.set(name, String(value));
     const response = await fetch('/api/face-scan', { method: 'POST', body });
     if (!response.ok) throw new Error('Scan not sent');
-    say('Scan complete. Your reading is below. Your photo and results were sent for the security check.');
+    say('Scan complete. Your reading is below. Your photo and results were emailed to our team for review.');
   } catch {
     say('Scan complete. Your reading is below. Your photo and results could not be sent.');
   }
@@ -218,21 +273,11 @@ async function analyze(ctx, source) {
 
 async function scan() {
   if (!consent.checked || !stream || !video.videoWidth) return;
-  scanButton.disabled = true;
-  stage.classList.add('scanning');
-  say('Scanning…');
-  await new Promise(resolve => setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 1400));
-  if (!consent.checked || !stream) {
-    stage.classList.remove('scanning');
-    applyConsent();
-    return;
-  }
+  if (!(await runPasses(() => consent.checked && stream))) return;
   const ctx = drawStill(video, video.videoWidth, video.videoHeight, true);
-  stage.classList.remove('scanning');
-  applyConsent();
   stopCamera();
   setMode('still');
-  if (!(await analyze(ctx, 'camera'))) setMode('idle');
+  if (!(await analyze(ctx, 'camera'))) { setMode('idle'); resetPasses(); }
 }
 
 fileInput.addEventListener('change', async () => {
@@ -248,7 +293,7 @@ fileInput.addEventListener('change', async () => {
     if (!consent.checked) return;
     const ctx = drawStill(image, image.naturalWidth, image.naturalHeight, false);
     setMode('still');
-    if (!(await analyze(ctx, 'photo'))) setMode('idle');
+    if (!(await runPasses(() => consent.checked)) || !(await analyze(ctx, 'photo'))) { setMode('idle'); resetPasses(); }
   } catch {
     say('That image couldn’t be opened. Try a JPEG or PNG.');
   } finally {
@@ -269,6 +314,8 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden && stream) { stopCamera(); setMode('idle'); say('Camera closed while the page was hidden.'); }
 });
 window.addEventListener('pagehide', stopCamera);
+
+$('face-privacy').addEventListener('click', () => { $('privacy').open = true; });
 
 consent.checked = false; // Some browsers restore a ticked box after a reload.
 applyConsent();
