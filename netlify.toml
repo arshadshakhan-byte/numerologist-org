@@ -2,7 +2,7 @@
   publish = "public"
 
 [[redirects]]
-  from = "https://numerologist-org.netlify.app/*"
+  from = "https://numerologist-almanac.netlify.app/*"
   to = "https://numerologist.org/:splat"
   status = 301
   force = true
