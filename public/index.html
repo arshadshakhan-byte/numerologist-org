@@ -1006,6 +1006,23 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
  document.querySelectorAll('section h2,section .sub,.tool,.plan,.card').forEach((element,index)=>{
   element.classList.add('rv'); element.style.transitionDelay=(index%3)*65+'ms'; observer.observe(element);
  });
+ // Lists that arrive item by item. Items entering together are staggered within their own list.
+ const staggerSteps=new Map([['.life-reveals',110],['.stone-shelf',75],['.history-timeline',240],['.journey-steps',240],['.now-numbers',55]]);
+ const staggerObserver=new IntersectionObserver(entries=>{
+  const placed=new Map();
+  entries.filter(entry=>entry.isIntersecting).forEach(({target})=>{
+   const list=target.parentElement,position=placed.get(list)??0;
+   placed.set(list,position+1);
+   target.style.setProperty('--arrive-delay',position*Number(list.dataset.stagger)+'ms');
+   target.classList.replace('arrive-wait','arrive');
+   staggerObserver.unobserve(target);
+  });
+ },{rootMargin:'0px 0px -10% 0px'});
+ staggerSteps.forEach((step,selector)=>{
+  const list=document.querySelector(selector);
+  list.dataset.stagger=step;
+  [...list.children].forEach(item=>{item.classList.add('arrive-wait');staggerObserver.observe(item)});
+ });
 }
 const giftAmounts=document.querySelectorAll('#amts button');
 let selectedGift=document.querySelector('#amts [aria-pressed="true"]');
