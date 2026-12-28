@@ -903,3 +903,46 @@ html[data-theme="night"] .listen-player { box-shadow: 0 22px 48px #0007, inset 0
 @media (max-width: 940px) { .face-layout { grid-template-columns: 1fr; } .face-stage { max-width: 440px; } }
 @media (max-width: 520px) { .face-result { grid-template-columns: 1fr; justify-items: start; } .face-number { width: 108px; height: 108px; } .face-digit { font-size: 48px; } .face-traits dd { font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { .face-stage.scanning .face-scanline { animation: none; top: 47%; } }
+
+/* Calculators in the Lo Shu, phone, karmic debt, pinnacle, and angel number guides */
+.life-guide-controls label { flex: 1 1 11rem; margin: 0; }
+.life-guide-controls label input { display: block; width: 100%; margin-top: 5px; }
+.life-guide-controls .btn { align-self: end; }
+.tool-result { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.tool-result:focus { outline: none; }
+.life-guide-calculator .tool-result > p { margin: 8px 0; color: var(--ink); font-size: 16px; }
+.life-guide-calculator .tool-headline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.tool-headline b { color: var(--brass); font: 600 58px/1 "Cormorant Garamond", Georgia, serif; }
+.tool-headline span { font: italic 600 27px/1.15 "Cormorant Garamond", Georgia, serif; }
+.tool-table { margin-top: 16px; overflow-x: auto; }
+.tool-table .guide-table { font-size: 14px; }
+@media (max-width: 560px) { .tool-table .guide-table :is(th, td) { padding: 6px 8px; } }
+.tool-table caption { padding-bottom: 8px; color: var(--muted); text-align: left; }
+.guide-article > .guide-table { display: block; overflow-x: auto; }
+.loshu-grid { display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, 330px); margin: 0 0 18px; border: 1px solid var(--brass); background: var(--brass); gap: 1px; }
+.loshu-grid span { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; background: var(--bg); color: var(--brass); font: 600 clamp(26px, 8vw, 40px)/1 "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
+.loshu-grid .is-missing { color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--muted) 55%, transparent); }
+
+/* Guide library search */
+.library-search { margin-block: 26px 0; }
+.library-search label { display: block; margin-bottom: 6px; font-weight: 600; }
+.library-search input { width: 100%; min-height: 50px; padding: 10px 14px; border: 1px solid var(--brass); border-radius: 4px; background: var(--surface); color: var(--ink); font: inherit; }
+.library-search p { min-height: 1.65em; margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+
+/* Homepage: today's number */
+.daily { padding-block: clamp(26px, 4vw, 44px); border-bottom: 1px solid var(--line); background: var(--parchment); }
+.daily .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px clamp(20px, 4vw, 52px); }
+.daily-numeral { color: var(--brass); font: 600 clamp(92px, 12vw, 148px)/.8 "Cormorant Garamond", Georgia, serif; }
+.daily .eyebrow { margin: 0 0 6px; }
+.daily h2 { margin: 0; font-size: clamp(34px, 4vw, 50px); }
+.daily-prompt { max-width: 48ch; margin: 6px 0 4px; font-size: 18px; }
+.daily-math { margin: 0; color: var(--muted); font-size: 13px; }
+.daily-links { display: grid; justify-items: start; gap: 10px; font-size: 14px; }
+.daily-links a:not(.btn) { color: inherit; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .daily .wrap { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .daily-links { grid-column: 1 / -1; }
+}
+.share-row { display: flex; flex-wrap: wrap; gap: 0 10px; }
+#save-card { margin-top: 14px; background: transparent; color: #f4d6ac; border: 1px solid #cb9a6477; padding: 8px 13px; font-size: 13px; }
+#save-card:hover { background: #dfb47728; }
