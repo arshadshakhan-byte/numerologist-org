@@ -889,6 +889,10 @@ html[data-theme="night"] .listen-player { box-shadow: 0 22px 48px #0007, inset 0
 .face-stage.scanning .face-scanline { opacity: 1; animation: face-sweep 1.4s ease-in-out; }
 .face-stage.scanning .face-oval { border-style: solid; border-color: #f1c78d; }
 @keyframes face-sweep { 0% { top: 14%; } 50% { top: 79%; } 100% { top: 14%; } }
+.face-consent { display: grid; grid-template-columns: 22px 1fr; align-items: start; gap: 12px; margin-top: 20px; color: #fbefdb; font-size: 14px; line-height: 1.5; cursor: pointer; }
+.face-consent input { width: 22px; height: 22px; min-height: 0; margin: 0; padding: 0; accent-color: #d6aa70; cursor: pointer; }
+.face-consent input:focus-visible { outline: 2px solid #f1c78d; outline-offset: 3px; }
+.face-actions .btn:disabled, .face-upload:has(input:disabled) { opacity: .45; cursor: not-allowed; }
 .face-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 20px; }
 .face-text-btn { padding: 8px 0; color: #f1c78d; background: none; border: 0; font: 500 14px "Instrument Sans", sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .face-text-btn:hover { color: #fff1dc; background: none; }

@@ -5,9 +5,10 @@ import { countryVisits } from "../../db/schema.ts";
 import { lifePathReading } from "./life-path-reading.ts";
 import { digitalUniverse } from "./digital-universe.ts";
 import { podcastEpisodes } from "./podcast-episodes.ts";
+import { faceScan } from "./face-scan.ts";
 import { isSameOrigin } from "./same-origin.ts";
 
-export const config: Config = { path: ["/api/visitor-stats", "/api/life-path-reading/:number", "/api/digital-universe", "/api/podcast-episodes", "/api/visitor-country"] };
+export const config: Config = { path: ["/api/visitor-stats", "/api/life-path-reading/:number", "/api/digital-universe", "/api/podcast-episodes", "/api/face-scan"] };
 
 const responseHeaders = { "Cache-Control": "no-store" };
 const unknownCountry = "ZZ";
@@ -16,12 +17,7 @@ const hiddenCountries = [unknownCountry, "LK"];
 
 async function route(request: Request, context: Context) {
   const url = new URL(request.url);
-  if (url.pathname === "/api/visitor-country") {
-    // Country only, derived from the request's IP geolocation. The IP itself is never returned or stored.
-    const name = context.geo?.country?.name ?? "";
-    const code = context.geo?.country?.code ?? "";
-    return Response.json({ country: name || code || "Unknown" }, { headers: responseHeaders });
-  }
+  if (url.pathname === "/api/face-scan") return faceScan(request, url, context);
   if (url.pathname === "/api/podcast-episodes") return podcastEpisodes(request);
   if (url.pathname === "/api/digital-universe") return digitalUniverse(request, url);
   if (url.pathname.startsWith("/api/life-path-reading/")) {

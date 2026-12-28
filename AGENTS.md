@@ -20,3 +20,4 @@
 - When adding a page, also list it in `public/llms.txt`; `npm run check:seo` fails otherwise.
 - The Life Path frequency table on `/life-path-number/` counts every date from 1950 through 2009 with `lifePath()`. Its figures are repeated on the master number, Life Path 4, 6, and 22 pages and in `llms.txt`; recount if the method changes.
 - `scripts/indexnow.mjs` submits recently changed pages to Bing. It sends only with `--send`, after a production publish and with the owner’s go-ahead. Keep its key file in `public/`.
+- The face scan (`public/face-score.js`, `netlify/server/face-scan.ts`) must collect and send nothing until `#face-consent` is ticked; the server also rejects scans without consent. The visitor-facing notes beside the box and in the privacy FAQ describe what is sent, so update them if that changes. Never log photos or results.

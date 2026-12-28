@@ -24,6 +24,16 @@
     window_size = 60
     aggregate_by = ["ip", "domain"]
 
+# Each accepted scan sends the owner an email.
+[[redirects]]
+  from = "/api/face-scan"
+  to = "/api/face-scan"
+  status = 200
+  [redirects.rate_limit]
+    window_limit = 6
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
+
 [[redirects]]
   from = "/api/*"
   to = "/api/:splat"

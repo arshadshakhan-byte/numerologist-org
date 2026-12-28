@@ -1,54 +1,9 @@
 import { reduceNumber } from '/numerology-math.js';
+import { FACE_MEANINGS } from '/face-meanings.js';
 
-// Face scan & numerology score. Everything here runs in the browser: frames are
-// read into an off-screen canvas, reduced to a few averages, and discarded.
-
-const MEANINGS = {
-  1: ['The Initiator', 'A face that leads with intent. Today asks you to take the first step and trust your own direction.'],
-  2: ['The Diplomat', 'Soft focus and quiet attention. Your strength right now is listening and bringing people together.'],
-  3: ['The Storyteller', 'An expressive, bright reading. Share an idea, a joke, or a sketch. Your voice wants out.'],
-  4: ['The Builder', 'Steady lines and grounded light. A good moment to put structure under something you care about.'],
-  5: ['The Wanderer', 'Restless, lively energy. Say yes to something new, even a small detour.'],
-  6: ['The Caretaker', 'Warm and open. Someone close to you would welcome a little of your attention.'],
-  7: ['The Seeker', 'A thoughtful, inward reading. Make time for a question you haven’t answered yet.'],
-  8: ['The Achiever', 'Strong contrast and presence. Ambition is easy to reach today. Point it at one clear goal.'],
-  9: ['The Sage', 'A gentle, complete reading. Let go of something that has run its course.'],
-  11: ['The Intuitive', 'A master-number reading. Pay attention to hunches and the details others miss.'],
-  22: ['The Master Builder', 'A master-number reading. Big plans feel within reach. Sketch the first part.'],
-  33: ['The Master Teacher', 'A master-number reading. Kindness you share now travels further than you expect.'],
-};
-
-// Record an anonymous usage event with Netlify Forms, which emails a
-// notification for each scan. This sends only the input source, the resulting
-// Face Number, and the visitor's country (looked up server-side from the IP) —
-// never the image, the IP address, or anything else that identifies the
-// visitor. It's a best-effort ping; failures are ignored.
-async function lookupCountry() {
-  try {
-    const res = await fetch('/api/visitor-country', { cache: 'no-store' });
-    if (!res.ok) return 'Unknown';
-    const data = await res.json();
-    return typeof data.country === 'string' && data.country ? data.country : 'Unknown';
-  } catch { return 'Unknown'; }
-}
-
-async function logUsage(source, faceNumber) {
-  try {
-    const country = await lookupCountry();
-    const body = new URLSearchParams({
-      'form-name': 'face-scan-usage',
-      source,
-      result: String(faceNumber),
-      country,
-    });
-    await fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: body.toString(),
-      keepalive: true,
-    });
-  } catch { /* ignore */ }
-}
+// Face scan & numerology score. The reading is calculated in the browser. The
+// scanner stays locked until the visitor ticks the consent box, and a completed
+// scan is then sent to /api/face-scan, which emails it to the site owner.
 
 const $ = id => document.getElementById(id);
 const stage = $('face-stage');
@@ -61,6 +16,7 @@ const stopButton = $('face-stop');
 const fileInput = $('face-file');
 const status = $('face-status');
 const result = $('face-result');
+const consent = $('face-consent');
 
 let stream = null;
 const detector = 'FaceDetector' in window ? safeDetector() : null;
@@ -82,6 +38,11 @@ function setMode(mode) {
   startButton.textContent = mode === 'still' ? 'Scan again' : 'Open camera';
 }
 
+// Without consent the camera, the scan, and the photo picker are all unavailable.
+function applyConsent() {
+  for (const control of [startButton, scanButton, fileInput]) control.disabled = !consent.checked;
+}
+
 function stopCamera() {
   if (stream) stream.getTracks().forEach(track => track.stop());
   stream = null;
@@ -89,6 +50,7 @@ function stopCamera() {
 }
 
 async function startCamera() {
+  if (!consent.checked) return;
   if (!navigator.mediaDevices?.getUserMedia) {
     say('This browser can’t open a camera here. Try “Use a photo instead”.');
     return;
@@ -100,18 +62,21 @@ async function startCamera() {
       video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 } },
       audio: false,
     });
+    if (!consent.checked) { stopCamera(); say(''); return; }
     video.srcObject = stream;
     await video.play();
+    if (!stream) return;
     setMode('live');
     say('Center your face in the oval, then press “Scan my face”.');
     scanButton.focus();
   } catch (error) {
     stopCamera();
+    if (!consent.checked) { say(''); return; }
     say(error?.name === 'NotAllowedError'
       ? 'Camera access was blocked. Allow it in your browser settings, or use a photo instead.'
       : 'No camera could be opened. You can use a photo instead.');
   } finally {
-    startButton.disabled = false;
+    applyConsent();
   }
 }
 
@@ -197,7 +162,7 @@ function score(features) {
 }
 
 function show(reading) {
-  const [title, meaning] = MEANINGS[reading.number];
+  const [title, meaning] = FACE_MEANINGS[reading.number];
   $('face-number').textContent = reading.number;
   $('face-score-value').textContent = reading.harmony;
   $('face-title').textContent = title;
@@ -211,8 +176,26 @@ function show(reading) {
   requestAnimationFrame(() => requestAnimationFrame(() => { meter.style.transform = `scaleX(${reading.harmony / 100})`; }));
 }
 
+async function sendScan(reading, source) {
+  try {
+    const photo = await new Promise(resolve => still.toBlob(resolve, 'image/jpeg', .9));
+    if (!photo || !consent.checked) return;
+    const body = new FormData();
+    body.set('consent', 'yes');
+    body.set('photo', photo, 'face-scan.jpg');
+    body.set('source', source);
+    for (const [name, value] of Object.entries(reading)) body.set(name, String(value));
+    const response = await fetch('/api/face-scan', { method: 'POST', body });
+    if (!response.ok) throw new Error('Scan not sent');
+    say('Scan complete. Your reading is below. Your photo and results were sent for the security check.');
+  } catch {
+    say('Scan complete. Your reading is below. Your photo and results could not be sent.');
+  }
+}
+
 async function analyze(ctx, source) {
   const box = await findFace();
+  if (!consent.checked) return false;
   if (box === false) {
     say('No face was found in that frame. Move closer to the oval and try again.');
     return false;
@@ -228,20 +211,25 @@ async function analyze(ctx, source) {
   }
   const reading = score(features);
   show(reading);
-  logUsage(source, reading.number);
-  say('Scan complete. Your reading is below. Nothing was saved.');
+  say('Scan complete. Your reading is below. Sending your photo and results…');
+  void sendScan(reading, source);
   return true;
 }
 
 async function scan() {
-  if (!stream || !video.videoWidth) return;
+  if (!consent.checked || !stream || !video.videoWidth) return;
   scanButton.disabled = true;
   stage.classList.add('scanning');
   say('Scanning…');
   await new Promise(resolve => setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 1400));
+  if (!consent.checked || !stream) {
+    stage.classList.remove('scanning');
+    applyConsent();
+    return;
+  }
   const ctx = drawStill(video, video.videoWidth, video.videoHeight, true);
   stage.classList.remove('scanning');
-  scanButton.disabled = false;
+  applyConsent();
   stopCamera();
   setMode('still');
   if (!(await analyze(ctx, 'camera'))) setMode('idle');
@@ -250,13 +238,14 @@ async function scan() {
 fileInput.addEventListener('change', async () => {
   const file = fileInput.files?.[0];
   fileInput.value = '';
-  if (!file || !file.type.startsWith('image/')) return;
+  if (!consent.checked || !file || !file.type.startsWith('image/')) return;
   stopCamera();
   const url = URL.createObjectURL(file);
   try {
     const image = new Image();
     image.src = url;
     await image.decode();
+    if (!consent.checked) return;
     const ctx = drawStill(image, image.naturalWidth, image.naturalHeight, false);
     setMode('still');
     if (!(await analyze(ctx, 'photo'))) setMode('idle');
@@ -267,6 +256,12 @@ fileInput.addEventListener('change', async () => {
   }
 });
 
+consent.addEventListener('change', () => {
+  applyConsent();
+  if (consent.checked) { say(''); return; }
+  if (stream) { stopCamera(); setMode('idle'); }
+  say('Tick the consent box to use the face scan.');
+});
 startButton.addEventListener('click', startCamera);
 scanButton.addEventListener('click', scan);
 stopButton.addEventListener('click', () => { stopCamera(); setMode('idle'); say('Camera closed.'); });
@@ -275,4 +270,6 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', stopCamera);
 
+consent.checked = false; // Some browsers restore a ticked box after a reload.
+applyConsent();
 setMode('idle');
