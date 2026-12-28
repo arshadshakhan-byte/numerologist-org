@@ -1,0 +1,96 @@
+# Numerologist.org
+
+> Numerologist.org is a free, independent numerology reference: calculators that show their arithmetic, and guides to Life Path, Expression (Destiny), Soul Urge, and Personality numbers, name numerology, master numbers, and angel numbers. No account is needed.
+
+- The site is founded by Arshad and funded by optional reader donations. It does not sell readings and is not connected with Numerologist.com.
+- Method: Pythagorean letter values. Life Path reduces the birth month, day, and year separately, then adds and reduces them, keeping 11, 22, and 33.
+- Numerology is presented as a symbolic tradition for reflection. There is no scientific evidence that it predicts events or measures personality.
+- Original data: of all 21,915 birth dates from 1950 through 2009, 0.9% give Life Path 33, 3.1% give 22, and 6.5% give 11 with this method. Full table: https://numerologist.org/life-path-number/#meanings
+- To cite a page, use its title, “Numerologist.org”, and its canonical URL.
+
+## Calculators
+
+- [Life Path number calculator](https://numerologist.org/life-path-number/): Find your Life Path number from your birth date. See the calculation, learn when to keep master numbers 11, 22, and 33, and check two worked examples. No account needed.
+- [Name numerology calculator](https://numerologist.org/name-numerology/): Calculate your Expression (Destiny), Soul Urge, and Personality numbers from your birth name. Free, no account needed, with a Pythagorean chart and worked example.
+- [Personal Year calculator](https://numerologist.org/personal-year-number/): Calculate your Personal Year number for 2027 or any calendar year. Use only your birth month and day, see the math, and explore what your number means.
+- [Personal Day calculator](https://numerologist.org/personal-day-number/): Calculate your Personal Day for any date and see a full month of numerology reflection prompts. Check the math and download an optional calendar. No birth year or account needed.
+- [Personal numerology chart](https://numerologist.org/personal-numerology-chart/): Build a printable numerology chart with Life Path, Birthday, and name numbers. See twelve Personal Months with reflection prompts. No signup or account needed.
+- [Lo Shu grid calculator](https://numerologist.org/lo-shu-grid/): Free Lo Shu grid calculator. Enter your birth date to see your 3×3 grid, repeated and missing numbers, complete lines, and Driver and Conductor numbers.
+- [Karmic debt number calculator](https://numerologist.org/karmic-debt-numbers/): Check your birth date and name for karmic debt numbers 13, 14, 16, and 19. See how each is calculated, what it means, and how common karmic debt really is.
+- [Pinnacle and challenge number calculator](https://numerologist.org/pinnacle-and-challenge-numbers/): Calculate your four pinnacle numbers and four challenge numbers, with the ages and years each phase begins, plus formulas and a worked example.
+- [Angel number decoder and guide](https://numerologist.org/angel-numbers/): Angel numbers explained: what repeating numbers like 111, 444, and 1111 mean, where the idea comes from, why they stand out, and how to reflect on them.
+- [Phone number numerology calculator](https://numerologist.org/phone-number-numerology/): Find the numerology total of your phone or mobile number, see what 1 to 9 mean for a personal or business line, and learn whether to include the country code.
+- [Numerology stone finder](https://numerologist.org/numerology-stones/): Find the stones for your Life Path number. 72 gemstones for 1–9, 11, 22, and 33, with meaning, hardness, origin, chakra, zodiac, and care for each.
+- [Wedding date numerology calculator](https://numerologist.org/wedding-date-numerology/): Find the numerology number of your wedding date, compare it with both partners’ Personal Days, and see every 2027 Saturday by number, plus the dates trending now.
+- [Birth Time Finder](https://numerologist.org/birth-time-finder/): Compare family memories, hospital records, and other clues to narrow your birth time. See where sources agree and explore clock numerology separately.
+
+## About
+
+- [About, editorial standards, and calculator methods](https://numerologist.org/editorial-method/): See who publishes Numerologist.org, how we calculate Life Path and name numbers, what our tools can’t tell you, and how to report an error.
+- [Publisher resources and citation format](https://numerologist.org/publisher-resources/): Find free numerology calculators and references to cite in an article, newsletter, or podcast, plus a printable Life Path worksheet with a worked example.
+- [Complete guide library](https://numerologist.org/numerology-guides/): Every Numerologist.org guide in one place: Life Path meanings, angel numbers, core numbers, cycles, Chaldean and Pythagorean methods, and numerology history.
+
+## Foundations
+
+- [What is numerology? A beginner’s guide](https://numerologist.org/what-is-numerology/): What is numerology? A clear beginner’s guide to how it works, the core numbers, the main systems, and how to read your own chart in about 15 minutes.
+- [Number meanings 1–9, 11, 22 & 33](https://numerologist.org/numerology-number-meanings/): Numerology number meanings for 1–9 and master numbers 11, 22 and 33: keywords, light and shadow, love, work, and a reflection prompt for each number.
+- [The history of numerology](https://numerologist.org/history-of-numerology/): The history of numerology, told carefully: Pythagorean number philosophy, gematria, isopsephy, abjad, the 1900s American revival, and angel numbers.
+- [Pythagorean vs Chaldean numerology](https://numerologist.org/pythagorean-vs-chaldean-numerology/): Pythagorean vs Chaldean numerology compared: both letter charts, one name calculated both ways, a table of differences, and help choosing your system.
+- [Master numbers 11, 22 & 33](https://numerologist.org/master-numbers/): Learn what 11, 22, and 33 mean in numerology, when to stop reducing them, and how all three can appear in a Life Path calculation.
+
+## Life Path meanings
+
+- [Life Path 1 meaning](https://numerologist.org/life-path-number-1/): Life Path number 1 meaning explained: how to confirm a 1 from your birth date, its strengths and challenges, plus love, career, and compatibility prompts.
+- [Life Path 2 meaning](https://numerologist.org/life-path-number-2/): Life Path number 2 meaning: why only one total leads to 2, the Peacemaker’s strengths and challenges, and prompts for love, work, and compatibility.
+- [Life Path 3 meaning](https://numerologist.org/life-path-number-3/): Life Path number 3 meaning: how to confirm a 3, the Communicator’s creative strengths and growth edges, plus prompts for love, work, and compatibility.
+- [Life Path 4 meaning](https://numerologist.org/life-path-number-4/): Life Path 4 is numerology’s number of structure, steady effort, and keeping promises. See its strengths, blind spots, love and work themes, and how common it is.
+- [Life Path 5 meaning](https://numerologist.org/life-path-number-5/): Life Path number 5 meaning in numerology: worked birth-date examples, the Explorer’s traits, love, career and money themes, 5 as a Personal Year, and prompts.
+- [Life Path 6 meaning](https://numerologist.org/life-path-number-6/): Life Path 6 is numerology’s number of care, home, and responsibility. See its strengths, blind spots, love and work themes, and how common it is.
+- [Life Path 7 meaning](https://numerologist.org/life-path-number-7/): Life Path number 7 meaning in numerology: how to confirm you’re a 7, the Seeker’s core traits, love, career, money themes, and prompts for reflection.
+- [Life Path 8 meaning](https://numerologist.org/life-path-number-8/): Life Path number 8 meaning in numerology: worked birth-date examples, the Achiever’s traits, power and money themes, love, career, and honest prompts.
+- [Life Path 9 meaning](https://numerologist.org/life-path-number-9/): Life Path number 9 meaning in numerology: worked examples, the Humanist’s compassion and idealism, letting go, love, career, money, and reflection prompts.
+- [Life Path 11 meaning](https://numerologist.org/life-path-number-11/): Life Path number 11 meaning in numerology: the 11/2 master number, why some calculators show 2, worked examples, love, career, money, and reflection prompts.
+- [Life Path 22 meaning](https://numerologist.org/life-path-number-22/): Life Path 22 is the master number called the Master Builder. See how it differs from Life Path 4, how rare it is, and its strengths, blind spots, and love themes.
+- [Life Path 33 meaning](https://numerologist.org/life-path-number-33/): Life Path number 33 meaning: how 33/6 is calculated, why it’s rare, the Master Teacher’s traits, love, career, compatibility, and journaling prompts.
+
+## Core numbers
+
+- [Expression (Destiny) number](https://numerologist.org/expression-number/): Calculate your Expression (Destiny) number from your full birth name, with a letter-by-letter worked example and meanings for 1–9, 11, 22, and 33.
+- [Soul Urge (Heart’s Desire) number](https://numerologist.org/soul-urge-number/): Find your Soul Urge (Heart’s Desire) number from the vowels in your birth name, learn how the Y rule changes it, and read meanings for 1–9, 11, 22, and 33.
+- [Personality number](https://numerologist.org/personality-number/): Find your Personality number from the consonants in your birth name, follow a letter-by-letter example, learn the Y rule, and read meanings for 1–9 and 11–33.
+- [Maturity number](https://numerologist.org/maturity-number/): Find your Maturity number by adding your Life Path and Expression numbers. Includes a worked example, meanings for 1–9, 11, 22, 33, and how to read it.
+- [Birthday Number: birth days 1–31](https://numerologist.org/birthday-number/): Find your Birthday Number from the day you were born. Look up all 31 birth days, see how root numbers work, and learn how Birthday and Life Path differ.
+- [How to read a numerology chart](https://numerologist.org/numerology-chart/): Read a beginner numerology chart with a worked example for Life Path, Expression, Soul Urge, and Personality. Learn why the numbers can point to different themes.
+
+## Cycles & timing
+
+- [Numerology 2027: the 11/2 year](https://numerologist.org/numerology-2027/): Numerology 2027 explained: why 2027 is an 11/2 Universal Year, how to calculate your 2027 Personal Year, and reflective prompts for each Personal Year 1–9.
+- [Universal Year number](https://numerologist.org/universal-year-number/): What is a Universal Year number? Learn how to calculate it, see every Universal Year from 2020 to 2035, and how it differs from your Personal Year.
+- [January 2027 numerology forecast](https://numerologist.org/january-2027-numerology/): January 2027 is a Universal Month 3 inside an 11/2 year. Find your Personal Month, a theme for every Personal Year, and the number of each day in January.
+- [Lunar New Year 2027: Fire Goat & numerology](https://numerologist.org/lunar-new-year-2027-numerology/): Lunar New Year 2027 falls on February 6 and opens the Year of the Fire Goat. See who is a Goat, which numbers are considered lucky, and what numerology adds.
+
+## Angel numbers
+
+- [Angel number 111 meaning](https://numerologist.org/angel-number-111/): Angel number 111 meaning in numerology: new beginnings and self-trust. What 111 means for love, twin flames, career, and when you think of someone.
+- [Angel number 222 meaning](https://numerologist.org/angel-number-222/): Angel number 222 meaning in numerology: balance, partnership, and patience. What 222 means in love, for twin flames, career, and when someone is on your mind.
+- [Angel number 333 meaning](https://numerologist.org/angel-number-333/): Angel number 333 meaning in numerology: creativity, self-expression, and joy. What 333 means in love, twin flames, career, and when you think of someone.
+- [Angel number 555 meaning](https://numerologist.org/angel-number-555/): Angel number 555 meaning in numerology: the Explorer’s number tripled, why 555 reduces to 6, and what it suggests for love, work, money, and big changes.
+- [Angel number 666 meaning](https://numerologist.org/angel-number-666/): Angel number 666 meaning in numerology: why 6 is the number of care and home, what Revelation 13:18 says, and how to reflect calmly when you keep seeing 666.
+- [Angel number 777 meaning](https://numerologist.org/angel-number-777/): Angel number 777 meaning in numerology: the Seeker’s number tripled, why 777 reduces to 3, and what it suggests for love, work, and quiet reflection.
+- [Angel number 888 meaning](https://numerologist.org/angel-number-888/): Angel number 888 meaning: why the Achiever’s number reduces to 6, its link to prosperity in Chinese culture, and what it means for money and love.
+- [Angel number 999 meaning](https://numerologist.org/angel-number-999/): Angel number 999 meaning in numerology: the Humanist’s number tripled, why 999 reduces back to 9, and what it suggests for love, work, and letting go.
+- [Angel number 1111 meaning](https://numerologist.org/angel-number-1111/): Angel number 1111 meaning in numerology: awareness, alignment, and master number 11. What 11:11 means for love, twin flames, career, and making a wish.
+- [Angel number 444 meaning](https://numerologist.org/angel-number-444/): What angel number 444 means in numerology: why 4 stands for foundations, how 444 reduces to 3, what it says about love and work, and why 4 is feared in East Asia.
+- [Angel number 1212 meaning](https://numerologist.org/angel-number-1212/): Angel number 1212 alternates 1 and 2: acting alone, then together. See why 12:12 reduces to 6, what it means in love, and how to respond when you notice it.
+- [Angel number 1010 meaning](https://numerologist.org/angel-number-1010/): Angel number 1010 pairs 1 with 0: a start, then open space. Learn why it reduces to 2, what 10:10 means in love and work, and why watch ads show it.
+- [Angel number 000 meaning](https://numerologist.org/angel-number-000/): Angel number 000 has no digit meaning in classic numerology, which is the point. Here is how zero is read, what 00:00 suggests, and what to do with a blank page.
+
+## Love, names & everyday life
+
+- [Numerology compatibility](https://numerologist.org/numerology-compatibility/): Compare Life Path numbers for numerology compatibility with a worked 4 and 5 example, a free calculator, and conversation prompts for any pairing.
+- [Baby name numerology](https://numerologist.org/baby-name-numerology/): Baby name numerology made simple: calculate a name’s Expression, Soul Urge, and Personality numbers and compare a shortlist with every letter value shown.
+- [House number numerology](https://numerologist.org/house-number-numerology/): House number numerology made simple: calculate your address number, including apartments and letters like 12B, and read meanings for 1–9, 11, and 22.
+- [What is a numerology reading?](https://numerologist.org/numerology-reading/): Find out what a numerology reading includes, how free tools differ from paid reports and live sessions, and what to prepare before your first reading.
+- [Numerology Digital Universe: explore the free preview](https://numerologist.org/digital-universe/): Explore six numerology-inspired planets, claim a free preview plot, and create a personalized digital ownership certificate.
+- [How to choose a numerologist](https://numerologist.org/choose-a-numerologist/): Compare numerologists before booking. Ask about calculation methods, the total cost, written reports, privacy, and red flags in paid numerology services.
+- [Numerology podcasts to listen to](https://numerologist.org/numerology-podcasts/): Listen to 19 numerology podcasts on one page, covering Life Path forecasts, angel numbers, Chinese numerology and beginner shows. Play here or open in Apple Podcasts or Spotify.
