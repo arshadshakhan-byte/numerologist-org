@@ -1,4 +1,4 @@
-// Calculators for the Lo Shu, phone number, karmic debt, pinnacle, and angel number guides.
+// Calculators for the Lo Shu, phone number, karmic debt, pinnacle, angel number, and stones guides.
 // Each form names its tool in data-number-tool. Nothing entered here leaves the browser.
 import { karmicDebt, lifePath, loShuGrid, localDateValue, nameNumbers, pinnacles, reduceNumber, reductionChain } from '/numerology-math.js';
 
@@ -77,6 +77,29 @@ const chainText = number => reductionChain(number).join(' → ');
 const list = numbers => new Intl.ListFormat('en').format(numbers.map(String));
 
 const tools = {
+  stones({ date }) {
+    const { number, parts, total } = lifePath(date);
+    const section = document.getElementById(`number-${number}`);
+    const picks = element('ul', undefined, 'stone-picks');
+    for (const stone of section.querySelectorAll('.stone')) {
+      const link = element('a');
+      link.href = `#${stone.id}`;
+      link.append(stone.querySelector('.stone-art').cloneNode(true), element('span', stone.querySelector('h3').textContent));
+      const item = element('li');
+      item.append(link);
+      picks.append(item);
+    }
+    const more = element('a', `Read why these stones match ${number}`);
+    more.href = `#${section.id}`;
+    const end = element('p');
+    end.append(more);
+    return [
+      headline(number, themes[number][0]),
+      element('p', `Month, day, and year reduce to ${parts.join(' + ')} = ${total}${total === number ? '' : `, then ${number}`}.`),
+      picks,
+      end,
+    ];
+  },
   'lo-shu'({ date }) {
     const grid = loShuGrid(date);
     const square = element('div', undefined, 'loshu-grid');
