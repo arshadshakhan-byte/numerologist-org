@@ -1,0 +1,75 @@
+@import url("nora.css");
+/* The consultant's avatar and small chat on the homepage. Every rule is scoped to .oracle-*, and
+   the panel is dark in both themes, like the site's other dark cards. */
+.oracle-launch, .oracle-bubble, .oracle-panel { position: fixed; z-index: 48; right: max(20px, env(safe-area-inset-right)); }
+.oracle-launch { bottom: max(20px, env(safe-area-inset-bottom)); width: 104px; height: 104px; border-radius: 50%; box-shadow: 0 10px 28px #1a100a66; transition: transform .25s; }
+.oracle-launch:hover { transform: translateY(-3px) scale(1.04); }
+.oracle-launch:focus-visible { outline: 3px solid #895724; outline-offset: 3px; }
+.oracle-launch .nora { width: 100%; height: 100%; border: 2px solid #dfb477; }
+.oracle-orbit { position: absolute; inset: -9px; width: calc(100% + 18px); height: calc(100% + 18px); fill: none; stroke: #b98448; stroke-width: .8; pointer-events: none; }
+.oracle-orbit .oracle-star { fill: #dfb477; stroke: #7a4d1f; stroke-width: .5; }
+
+.oracle-bubble { bottom: calc(max(20px, env(safe-area-inset-bottom)) + 24px); margin-right: 124px; display: flex; align-items: center; max-width: min(290px, calc(100vw - 150px)); background: #2b1e16; border: 1px solid #a57340; border-radius: 16px 16px 3px 16px; box-shadow: 0 10px 28px #1a100a55; }
+.oracle-bubble button { min-height: 48px; background: none; border: 0; color: #fbefdb; cursor: pointer; }
+.oracle-bubble .oracle-invite { padding: 11px 2px 11px 16px; font: 500 15px/1.35 "Instrument Sans", sans-serif; letter-spacing: normal; text-transform: none; text-align: left; }
+.oracle-bubble .oracle-invite:hover { color: #f1c78d; }
+.oracle-bubble .oracle-hush { min-width: 42px; padding: 0; color: #d5bfa8; font: 400 21px/1 "Instrument Sans", sans-serif; }
+
+.oracle-panel { bottom: calc(max(20px, env(safe-area-inset-bottom)) + 122px); display: flex; flex-direction: column; width: min(390px, calc(100vw - 40px)); height: min(620px, calc(100dvh - 226px)); padding: 0; overflow: hidden; background: #211812; color: #fbefdb; border: 1px solid #8d6640; border-radius: 12px; box-shadow: 0 24px 60px #1a100a80; font: 400 15px/1.55 "Instrument Sans", sans-serif; color-scheme: dark; }
+.oracle-panel p { margin: 0; }
+.oracle-panel :focus-visible { outline: 2px solid #f1c78d; outline-offset: 2px; }
+.oracle-panel button { min-height: 42px; border-radius: 6px; font: 600 15px/1.3 "Instrument Sans", sans-serif; letter-spacing: normal; text-transform: none; cursor: pointer; }
+.oracle-top { display: flex; align-items: center; gap: 12px; padding: 12px 8px 12px 16px; background: #2d2018; border-bottom: 1px solid #634833; }
+.oracle-face { flex: none; width: 56px; height: 56px; border: 1px solid #dfb477; }
+.oracle-portrait { height: clamp(120px, 21vh, 176px); margin: -18px -16px 16px; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.oracle-portrait .nora-figure img { object-position: 50% 24%; }
+.oracle-answer a { color: #f1c78d; text-underline-offset: 3px; }
+.oracle-top div { flex: 1; min-width: 0; }
+.oracle-top strong { display: block; font: 600 26px/1.1 "Cormorant Garamond", Georgia, serif; }
+.oracle-top div span { color: #d5bfa8; font-size: 13px; }
+.oracle-panel .oracle-close { width: 44px; padding: 0; background: none; border: 0; color: #d5bfa8; font-size: 25px; font-weight: 400; }
+.oracle-panel .oracle-close:hover { color: #fff2da; }
+.oracle-log { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px; scrollbar-width: thin; scrollbar-color: #634833 transparent; }
+.oracle-log:focus-visible { outline-offset: -3px; }
+.oracle-answer { margin-bottom: 18px; overflow-wrap: anywhere; }
+.oracle-answer:last-child:not(:first-child) { min-height: calc(100% - 80px); }
+.oracle-answer > * + * { margin-top: 10px !important; }
+.oracle-answer h3 { margin: 0; color: #f1c78d; font: 600 21px/1.2 "Cormorant Garamond", Georgia, serif; }
+.oracle-answer :is(ul, ol) { margin: 0; padding-left: 20px; }
+.oracle-answer strong { font-weight: 600; }
+.oracle-panel .oracle-question { width: fit-content; max-width: 88%; margin: 0 0 14px auto; padding: 9px 13px; background: #493122; border-radius: 12px 12px 3px 12px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.oracle-starters { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.oracle-starters button { padding: 9px 14px; background: none; border: 1px solid #a57340; color: #f7e4ca; font-weight: 500; text-align: left; }
+.oracle-starters button:hover { background: #493122; color: #fff2da; }
+.oracle-waiting { color: #f1c78d; }
+.oracle-problem { padding: 12px 14px; border: 1px solid #a5624e; border-radius: 8px; color: #f7b8a4; }
+.oracle-problem button { display: block; margin-top: 10px; padding: 8px 14px; background: none; border: 1px solid #a57340; color: #fbefdb; }
+.oracle-form { display: flex; align-items: end; gap: 6px; margin: 0 12px; padding: 5px; background: #2d2018; border: 1px solid #a57340; border-radius: 9px; }
+.oracle-form:focus-within { border-color: #f1c78d; }
+.oracle-form textarea { flex: 1; min-width: 0; min-height: 42px; max-height: 110px; padding: 9px; background: none; border: 0; outline: 0 !important; resize: none; color: #fbefdb; font: 400 16px/1.5 "Instrument Sans", sans-serif; }
+.oracle-form textarea::placeholder { color: #c4ad95; opacity: 1; }
+.oracle-form button { padding: 8px 15px; background: #dfb477; border: 0; color: #291b13; }
+.oracle-form button:hover { background: #f1c78d; }
+.oracle-panel .oracle-foot { padding: 9px 16px 12px; color: #d5bfa8; font-size: 12.5px; line-height: 1.45; }
+.oracle-foot a { color: #f1c78d; text-underline-offset: 3px; }
+
+@media (max-width: 560px) {
+  .oracle-launch { width: 84px; height: 84px; }
+  .oracle-bubble { bottom: calc(max(20px, env(safe-area-inset-bottom)) + 12px); margin-right: 102px; max-width: calc(100vw - 136px); }
+  .oracle-panel { z-index: 55; right: 0; bottom: 0; width: 100%; height: min(680px, 88dvh); border-width: 1px 0 0; border-radius: 16px 16px 0 0; }
+  .oracle-foot { padding-bottom: max(12px, env(safe-area-inset-bottom)) !important; }
+  .oracle-open .oracle-launch { visibility: hidden; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oracle-launch { animation: oracle-arrive .7s cubic-bezier(.2, 1.3, .4, 1) both; }
+  .oracle-bubble { animation: oracle-speak .45s .55s cubic-bezier(.2, .8, .3, 1) both; }
+  .oracle-panel { transform-origin: 90% 100%; animation: oracle-speak .28s cubic-bezier(.2, .8, .3, 1) both; }
+  .oracle-orbit { animation: oracle-turn 36s linear infinite; }
+  .oracle-thinking .oracle-orbit { animation-duration: 4s; }
+  .oracle-waiting { animation: oracle-glint 1.6s ease-in-out infinite; }
+}
+@media print { .oracle-launch, .oracle-bubble, .oracle-panel { display: none !important; } }
+@keyframes oracle-arrive { from { opacity: 0; transform: translateY(60px) scale(.5); } }
+@keyframes oracle-speak { from { opacity: 0; transform: translateY(12px) scale(.95); } }
+@keyframes oracle-turn { to { transform: rotate(360deg); } }
+@keyframes oracle-glint { 50% { opacity: .5; } }

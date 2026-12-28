@@ -1,0 +1,21 @@
+/* Nora's portrait, used by the homepage avatar and the consultant page. */
+.nora { position: relative; display: block; overflow: hidden; background: #2b1e16; }
+.nora-figure, .nora-figure img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.nora-figure img { max-width: none; object-fit: cover; object-position: 50% 28%; opacity: 0; }
+.nora-figure .nora-rest { opacity: 1; }
+.nora[data-mood=smile] .nora-smile, .nora[data-mood=wink] .nora-wink, .nora[data-mood=wave] .nora-wave { opacity: 1; }
+/* Small round portraits rest close on her face and draw back to show the wave. */
+.nora-round { border-radius: 50%; }
+.nora-round .nora-figure { transform: scale(1.75); transform-origin: 43% 32%; }
+.nora-round[data-mood=wave] .nora-figure { transform: scale(1.12) translateX(6%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nora-figure { transition: transform .8s cubic-bezier(.3, .8, .3, 1); }
+  .nora-smile, .nora-wave { transition: opacity .18s; }
+  .nora[data-mood=rest] .nora-blink { animation: nora-blink 4.6s infinite; }
+  .nora[data-mood=wave] .nora-wave-out { animation: nora-wave .62s steps(1) infinite; }
+  .nora-wide .nora-figure { animation: nora-breathe 6s ease-in-out infinite; transform-origin: 50% 100%; }
+}
+@keyframes nora-blink { 0%, 95.5% { opacity: 0; } 96.5%, 98.5% { opacity: 1; } 99.5%, 100% { opacity: 0; } }
+@keyframes nora-wave { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes nora-breathe { 50% { transform: scale(1.018); } }

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>AI Numerology Consultant: Chat About Your Numbers | Numerologist.org</title>
+<meta name="description" content="Chat with an AI numerology consultant about your Life Path, Destiny, Soul Urge, and more. Every number is calculated for you in the Pythagorean and Chaldean systems.">
+<link rel="canonical" href="https://numerologist.org/ai-numerology-consultant/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#14110f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Numerologist.org">
+<meta property="og:title" content="AI Numerology Consultant">
+<meta property="og:description" content="A private chat about your numbers, calculated in the Pythagorean and Chaldean systems.">
+<meta property="og:url" content="https://numerologist.org/ai-numerology-consultant/">
+<meta property="og:image" content="https://numerologist.org/images/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Numerologist.org: free numerology calculators and guides">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/nine-point-star.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"AI Numerology Consultant","url":"https://numerologist.org/ai-numerology-consultant/","description":"Chat with an AI numerology consultant about numbers calculated in the Pythagorean and Chaldean systems.","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":"en","isPartOf":{"@id":"https://numerologist.org/#website"},"publisher":{"@id":"https://numerologist.org/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://numerologist.org/"},{"@type":"ListItem","position":2,"name":"AI Numerology Consultant","item":"https://numerologist.org/ai-numerology-consultant/"}]}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/ai-numerology-consultant/consultant.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <a class="brand" href="/"><img src="/nine-point-star.svg" width="32" height="32" alt=""><span>NUMEROLOGIST<i>.ORG</i></span></a>
+  <nav class="tabs" id="tabs" aria-label="Consultant views" hidden>
+    <button type="button" data-view="history">History</button>
+    <button type="button" data-view="chat" aria-current="true">Chat</button>
+    <button type="button" data-view="profile">Profile</button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="intro" id="intro">
+    <div class="intro-copy">
+      <h1>Your numbers, <em>in conversation.</em></h1>
+      <p class="lede">Hi! I’m Nora, your personal Numerology Consultant. I’m an AI: the site calculates your chart first, then I talk it through with you, in both the Pythagorean and Chaldean systems.</p>
+      <form id="intake" novalidate>
+        <div class="field">
+          <label for="name">Full name at birth</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="name-error" required>
+          <p class="error" id="name-error" hidden></p>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="birth">Date of birth</label>
+            <input id="birth" name="birthDate" type="date" min="1900-01-01" autocomplete="bday" aria-describedby="birth-error" required>
+            <p class="error" id="birth-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="used">Name you go by <span>optional</span></label>
+            <input id="used" name="usedName" type="text" maxlength="100" aria-describedby="used-error">
+            <p class="error" id="used-error" hidden></p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">Meet Nora</button>
+          <button class="quiet" type="button" id="intake-cancel" hidden>Cancel</button>
+        </div>
+      </form>
+      <p class="fine">When you chat, your name, birth date, and messages go through our server to OpenAI to write each reply. We don’t keep them. Your conversations are saved only in this browser, and you can delete them at any time. For adults, as reflection and entertainment.</p>
+      <noscript><p class="fine">The consultant needs JavaScript. You can use the <a href="/life-path-number/">Life Path guide</a> without it.</p></noscript>
+    </div>
+    <figure class="intro-dial">
+      <svg class="dial" id="intro-dial" viewBox="0 0 400 400" aria-hidden="true"></svg>
+      <figcaption id="dial-caption">Type your name and watch its letters land on the dial.</figcaption>
+    </figure>
+  </section>
+
+  <div class="desk" id="desk" data-view="chat" hidden>
+    <aside class="history" id="history" aria-label="Conversation history">
+      <button class="primary" type="button" id="new-chat">New conversation</button>
+      <ul id="chat-list"></ul>
+      <button class="quiet" type="button" id="clear-all">Delete everything</button>
+    </aside>
+
+    <section class="chat" aria-label="Chat">
+      <h1 class="sr">AI Numerology Consultant</h1>
+      <div class="log" id="log" tabindex="0" role="region" aria-label="Conversation"></div>
+      <p class="sr" id="status" role="status"></p>
+      <div class="dock">
+        <div class="chips" id="chips" role="group" aria-label="Suggested questions"></div>
+        <form class="composer" id="composer">
+          <label class="sr" for="question">Your question</label>
+          <textarea id="question" rows="1" maxlength="1000" placeholder="Ask about your numbers"></textarea>
+          <button class="send" type="submit" id="send">Send</button>
+          <button class="send stop" type="button" id="stop" hidden>Stop</button>
+        </form>
+        <p class="fine">AI can be wrong about meanings. Numerology is a symbolic tradition, not advice.</p>
+      </div>
+    </section>
+
+    <aside class="profile" id="profile" aria-label="Your numerology profile"></aside>
+  </div>
+</main>
+
+<dialog id="compare" aria-labelledby="compare-title">
+  <form id="compare-form" novalidate>
+    <h2 id="compare-title">Compare two charts</h2>
+    <p>Who would you like to compare with? Only share someone’s details if they’d be comfortable with it.</p>
+    <div class="field"><label for="other-name">Their name <span>optional</span></label><input id="other-name" type="text" maxlength="100" autocomplete="off" aria-describedby="other-name-error"><p class="error" id="other-name-error" hidden></p></div>
+    <div class="field"><label for="other-birth">Their date of birth</label><input id="other-birth" type="date" min="1900-01-01" autocomplete="off" aria-describedby="other-birth-error" required><p class="error" id="other-birth-error" hidden></p></div>
+    <div class="actions"><button class="primary" type="submit">Compare</button><button class="quiet" type="button" id="compare-cancel">Cancel</button></div>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Delete everything?</h2>
+  <p>This removes your profile and every conversation from this browser. It can’t be undone.</p>
+  <div class="actions"><button class="primary" type="button" id="confirm-yes">Delete everything</button><button class="quiet" type="button" id="confirm-no">Keep them</button></div>
+</dialog>
+<script type="module" src="/ai-numerology-consultant/consultant.js"></script>
+<script src="/visitor-stats.js" defer></script>
+</body>
+</html>
