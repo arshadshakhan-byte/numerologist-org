@@ -22,7 +22,7 @@ The Numerology Digital Universe is a free preview marketplace at `/digital-unive
 
 The homepage shows a shared Universal Day number from the reader’s local date (`public/daily-number.js`) and can save a Life Path result as an image without the birth date (`public/result-card.js`). The guide library is filtered in the browser by `public/library-search.js`.
 
-`/january-2027-numerology/` and `/lunar-new-year-2027-numerology/` are dated guides. The homepage’s “New in the almanac” cards and daily-number link point to them, so replace those links when the dates pass.
+`/january-2027-numerology/`, `/february-2027-numerology/`, `/march-2027-numerology/`, and `/lunar-new-year-2027-numerology/` are dated guides, and `/personal-year-1/` to `/personal-year-9/` list the birthdays for 2027. The homepage’s “New in the almanac” cards and daily-number link point to them, so replace those links when the dates pass.
 
 Google Tag Manager loads Google Analytics on every page except `/phone-number-numerology/`. Its Google tag has automatic detection of emails, phone numbers, and addresses turned on, which would conflict with that calculator’s privacy promise.
 
