@@ -1,6 +1,6 @@
-// Calculators for the Lo Shu, phone number, karmic debt, pinnacle, angel number, and stones guides.
+// Calculators for the Lo Shu, phone number, karmic debt, pinnacle, angel number, stones, and wedding date guides.
 // Each form names its tool in data-number-tool. Nothing entered here leaves the browser.
-import { karmicDebt, lifePath, loShuGrid, localDateValue, nameNumbers, pinnacles, reduceNumber, reductionChain } from '/numerology-math.js';
+import { dayCalendar, daysInMonth, karmicDebt, lifePath, loShuGrid, localDateValue, nameNumbers, pinnacles, reduceNumber, reductionChain } from '/numerology-math.js';
 
 const themes = {
   1: ['Initiative', 'What am I ready to begin?'],
@@ -77,6 +77,42 @@ const chainText = number => reductionChain(number).join(' → ');
 const list = numbers => new Intl.ListFormat('en').format(numbers.map(String));
 
 const tools = {
+  wedding({ wedding, first, second }) {
+    const [year, month, day] = wedding.split('-').map(Number);
+    const show = (date, options) => new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
+    const read = date => {
+      const total = [...date.replace(/\D/g, '')].reduce((sum, digit) => sum + Number(digit), 0);
+      const last = reductionChain(total).at(-1);
+      const root = reduceNumber(total);
+      // The theme and wedding note come from the meanings table on the page.
+      const [theme, note] = [...document.getElementById(`day-${root}`).querySelectorAll('td')].map(cell => cell.textContent);
+      return { root, theme, note, label: last === root ? String(root) : `${last}/${root}`, chain: `${chainText(total)}${last === root ? '' : ` → ${root}`}` };
+    };
+    const reading = read(wedding);
+    const short = `${month}/${day}/${String(year).slice(-2)}`;
+    const digits = short.replaceAll('/', '');
+    const patterns = [];
+    if (month === day) patterns.push('the month and day repeat');
+    if (digits === [...digits].reverse().join('')) patterns.push('the digits read the same in both directions');
+    const people = [['You', first], ['Your partner', second]].filter(([, birthday]) => birthday).map(([who, birthday]) => {
+      const [, birthMonth, birthDay] = birthday.split('-').map(Number);
+      const number = dayCalendar(birthMonth, birthDay, year, month).days[day - 1];
+      return [who, `${number} · ${themes[number][0]}`, themes[number][1]];
+    });
+    const saturdays = Array.from({ length: daysInMonth(year, month) }, (_, index) => `${wedding.slice(0, 8)}${String(index + 1).padStart(2, '0')}`)
+      .filter(date => new Date(`${date}T00:00:00Z`).getUTCDay() === 6);
+    return [
+      headline(reading.label, reading.theme),
+      element('p', reading.note),
+      element('p', `${show(wedding, { dateStyle: 'full' })}: the digits add up to ${reading.chain}.`),
+      ...(patterns.length ? [element('p', `Pattern: written ${short}, ${patterns.join(', and ')}.`)] : []),
+      ...(people.length ? [table('Your Personal Days on this date', ['Person', 'Personal Day', 'A question for the day'], people)] : []),
+      table(`Saturdays in ${show(wedding, { month: 'long', year: 'numeric' })}`, ['Date', 'Number', 'Theme'], saturdays.map(date => {
+        const { label, theme } = read(date);
+        return [`${show(date, { month: 'short', day: 'numeric' })}${date === wedding ? ' (your date)' : ''}`, label, theme];
+      })),
+    ];
+  },
   stones({ date }) {
     const { number, parts, total } = lifePath(date);
     const section = document.getElementById(`number-${number}`);
