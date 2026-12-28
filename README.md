@@ -18,6 +18,12 @@ Contact messages are collected in the Netlify project’s Forms dashboard after 
 
 The Numerology Digital Universe is a free preview marketplace at `/digital-universe/`. The registry at `/api/digital-universe` records one claim per plot and stores only the plot ID, reference, and issue date. Territory and certificate-holder names are used only in the browser to generate a printable or downloadable certificate. Claims are symbolic and do not involve checkout or payment.
 
+The homepage shows a shared Universal Day number from the reader’s local date (`public/daily-number.js`) and can save a Life Path result as an image without the birth date (`public/result-card.js`). The guide library is filtered in the browser by `public/library-search.js`.
+
+`/january-2027-numerology/` and `/lunar-new-year-2027-numerology/` are dated guides. The homepage’s “New in the almanac” cards and daily-number link point to them, so replace those links when the dates pass.
+
+Google Tag Manager loads Google Analytics on every page except `/phone-number-numerology/`. Its Google tag has automatic detection of emails, phone numbers, and addresses turned on, which would conflict with that calculator’s privacy promise.
+
 ## Search visibility
 
 `https://numerologist.org/` is the intended production origin. Before requesting indexing, make sure the custom domain resolves to the published Netlify site and that signed-out visitors can access it. Then verify the domain in Google Search Console, submit `https://numerologist.org/sitemap.xml`, and request indexing for the homepage and `/life-path-number/` through URL Inspection. If the production domain changes, update the HTML canonical URLs, social metadata, `public/robots.txt`, and `public/sitemap.xml` together.

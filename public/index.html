@@ -11,6 +11,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="nine-point-star.svg">
 <link rel="canonical" href="https://numerologist.org/">
+<meta property="og:image" content="https://numerologist.org/images/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Numerologist.org: free numerology calculators and guides">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#201712">
 <title>Numerologist.org | Free Life Path &amp; Name Numerology Calculators</title>
 <meta name="description" content="Calculate your Life Path, Expression, Soul Urge, and Personality numbers for free on Numerologist.org. No email or account needed. See how each result is calculated.">
@@ -218,6 +223,16 @@ footer{padding:72px 0 40px}
 <a class="index-link" href="/personal-day-number/"><span class="index-number" aria-hidden="true">05</span><span class="index-label">Personal Day</span><span class="index-arrow" aria-hidden="true">↗</span></a>
 <a class="index-link" href="/personal-numerology-chart/"><span class="index-number" aria-hidden="true">06</span><span class="index-label">Personal Chart</span><span class="index-arrow" aria-hidden="true">↗</span></a>
 </div></div></nav>
+<section class="daily" id="today-number" aria-labelledby="daily-title" hidden><div class="wrap">
+<span class="daily-numeral" id="daily-numeral"></span>
+<div>
+<p class="eyebrow">Today’s number · <span id="daily-date"></span></p>
+<h2 id="daily-title"></h2>
+<p class="daily-prompt" id="daily-prompt"></p>
+<p class="daily-math" id="daily-math"></p>
+</div>
+<div class="daily-links"><a class="btn dark" href="/personal-day-number/">Get your own daily number <span aria-hidden="true">↗</span></a><a href="/january-2027-numerology/">See January 2027, day by day</a></div>
+</div></section>
 <section id="life-path" tabindex="-1"><div class="wrap life-layout">
 <div class="life-intro">
 <p class="eyebrow">01 / The birth date</p>
@@ -249,7 +264,7 @@ footer{padding:72px 0 40px}
 <div class="today" id="today" hidden></div>
 <a class="cycle-link" href="/personal-numerology-chart/">See your next 12 Personal Months <span aria-hidden="true">↗</span></a>
 <a class="cycle-link" href="/personal-day-number/">Explore your Personal Day calendar <span aria-hidden="true">↗</span></a>
-<button id="share" hidden>Share my number</button>
+<div class="share-row"><button id="share" hidden>Share my number</button><button id="save-card" type="button" hidden>Save as an image</button></div>
 <div class="share-status" id="share-status" role="status"></div>
 <p class="reading-support" id="reading-support" hidden>Found this useful? <a href="#donate">Help keep it free</a>.</p>
 </div>
@@ -407,6 +422,11 @@ footer{padding:72px 0 40px}
 <a class="tool" href="/personal-numerology-chart/"><span class="n" aria-hidden="true">04</span><h3>Personal Month calendar</h3><p>Follow twelve months of numerology themes and questions for reflection.</p><span class="tool-link">Open your calendar ↗</span></a>
 <a class="tool" href="/personal-numerology-chart/"><span class="n" aria-hidden="true">05</span><h3>Printable personal chart</h3><p>Put your birth-date and optional name numbers on one sheet. Print it or save it as a PDF.</p><span class="tool-link">Build your chart ↗</span></a>
 <a class="tool" href="/personal-day-number/"><span class="n" aria-hidden="true">06</span><h3>Personal Day calendar</h3><p>Find a date’s number, read the steps, and take a month of reflection prompts into your calendar.</p><span class="tool-link">Explore daily cycles ↗</span></a>
+<a class="tool" href="/lo-shu-grid/#calculator"><span class="n" aria-hidden="true">07</span><h3>Lo Shu grid</h3><p>Place your birth date in nine squares and see which numbers repeat or go missing.</p><span class="tool-link">Build your grid ↗</span></a>
+<a class="tool" href="/phone-number-numerology/#calculator"><span class="n" aria-hidden="true">08</span><h3>Phone number numerology</h3><p>Add up a mobile or business number and read its tone.</p><span class="tool-link">Check a number ↗</span></a>
+<a class="tool" href="/karmic-debt-numbers/#calculator"><span class="n" aria-hidden="true">09</span><h3>Karmic debt numbers</h3><p>Look for 13, 14, 16, and 19 in your birth date and name.</p><span class="tool-link">Check your numbers ↗</span></a>
+<a class="tool" href="/pinnacle-and-challenge-numbers/#calculator"><span class="n" aria-hidden="true">10</span><h3>Pinnacles and challenges</h3><p>Map four phases of life, with the ages when each begins.</p><span class="tool-link">Map your phases ↗</span></a>
+<a class="tool" href="/angel-numbers/#calculator"><span class="n" aria-hidden="true">11</span><h3>Angel number decoder</h3><p>Type any number you keep seeing and take its pattern apart.</p><span class="tool-link">Decode a number ↗</span></a>
 </div>
 </div></section>
 
@@ -465,11 +485,18 @@ footer{padding:72px 0 40px}
 <h2>Behind <em>the numbers.</em></h2>
 <p class="sub">Curious where those meanings come from? Work through the calculations by hand, compare methods, and turn a reading into a question for reflection.</p>
 <div class="arts">
+<h3 class="journal-topic">New in the almanac</h3>
+<div class="journal-grid">
+<a class="journal-feature" href="/january-2027-numerology/"><span class="eyebrow">New year</span><strong>January 2027: your month and key dates</strong><span aria-hidden="true">Plan the month ↗</span></a>
+<a class="journal-feature" href="/lunar-new-year-2027-numerology/"><span class="eyebrow">February 6</span><strong>Lunar New Year and the Fire Goat</strong><span aria-hidden="true">Read the numbers ↗</span></a>
+<a class="journal-feature" href="/angel-number-444/"><span class="eyebrow">Angel numbers</span><strong>What 444 means, and why some avoid it</strong><span aria-hidden="true">Read the guide ↗</span></a>
+<a class="journal-feature" href="/karmic-debt-numbers/"><span class="eyebrow">We counted</span><strong>How common is karmic debt, really?</strong><span aria-hidden="true">See the figures ↗</span></a>
+</div>
 <h3 class="journal-topic">Explore the library</h3>
 <div class="journal-grid">
 <a class="journal-feature" href="/what-is-numerology/"><span class="eyebrow">Start here</span><strong>What is numerology? A beginner’s guide</strong><span aria-hidden="true">Learn the basics ↗</span></a>
 <a class="journal-feature" href="/numerology-number-meanings/"><span class="eyebrow">Number meanings</span><strong>Meanings of 1–9, 11, 22 and 33</strong><span aria-hidden="true">Read every number ↗</span></a>
-<a class="journal-feature" href="/angel-numbers/"><span class="eyebrow">Repeating numbers</span><strong>Angel numbers, from 111 to 1212</strong><span aria-hidden="true">See the meanings ↗</span></a>
+<a class="journal-feature" href="/angel-numbers/"><span class="eyebrow">Repeating numbers</span><strong>Angel numbers, from 000 to 1212</strong><span aria-hidden="true">See the meanings ↗</span></a>
 <a class="journal-feature" href="/numerology-2027/"><span class="eyebrow">The year ahead</span><strong>Numerology 2027: the 11/2 year</strong><span aria-hidden="true">Plan your Personal Year ↗</span></a>
 </div>
 <h3 class="journal-topic">Learn the calculations</h3>
@@ -699,7 +726,7 @@ footer{padding:72px 0 40px}
 <details><summary>Is Numerologist.org really free?</summary><p>Yes. Every calculator and article is free, with no sign-up. Donations from readers pay for running the site.</p></details>
 <details><summary>What is the difference between Life Path and Expression?</summary><p>Your Life Path number comes from your birth date and describes your main life theme. Your Expression number comes from the letters of your full birth name and describes your talents and style.</p></details>
 <details><summary>Which numerology system do you use?</summary><p>The Pythagorean system, where the letters A to I count as 1 to 9 and the pattern repeats through the alphabet. Master numbers 11, 22 and 33 are kept when they appear.</p></details>
-<details id="privacy"><summary>What information does the site use?</summary><p>Calculator inputs stay in your browser. If you request an AI explanation, only the calculated Life Path number is sent, not your birth date or name. In the Digital Universe, the registry stores the claimed plot, its reference, and the issue date. Names entered for the certificate stay in your browser. The site counts page visits by approximate country without setting cookies or storing IP addresses in the counter. It skips recording when your browser signals Global Privacy Control or Do Not Track. If you send a contact message, the form collects the details you submit so we can reply. PayPal handles donations on its own site.</p></details>
+<details id="privacy"><summary>What information does the site use?</summary><p>Calculator inputs stay in your browser. If you request an AI explanation, only the calculated Life Path number is sent, not your birth date or name. In the Digital Universe, the registry stores the claimed plot, its reference, and the issue date. Names entered for the certificate stay in your browser. The site counts page visits by approximate country without setting cookies or storing IP addresses in the counter. It skips recording when your browser signals Global Privacy Control or Do Not Track. Google Analytics also measures traffic on most pages and sets its own cookies. The phone number calculator page doesn’t load it. If you send a contact message, the form collects the details you submit so we can reply. PayPal handles donations on its own site.</p></details>
 </div>
 </div></section>
 
@@ -781,11 +808,13 @@ footer{padding:72px 0 40px}
 </div>
 </div></footer>
 
+<script src="/daily-number.js" type="module"></script>
 <script src="/visitor-stats.js" type="module"></script>
 <script src="/reading-studio.js" type="module"></script>
 <script src="/reader-experiences.js" type="module"></script>
 <script src="/face-score.js" type="module"></script>
 <script type="module">
+import { resultCard } from '/result-card.js';
 import { lifePath, localDateValue, nameNumbers, personalDay, personalMonth, personalYear, reduceNumber as redP } from '/numerology-math.js';
 
 const M={1:["The Initiator","You begin things. Independence is your strength, and learning to ask for help is your growth."],2:["The Peacemaker","You read rooms and hold people together. Your gift is partnership; your task is trusting your own voice."],3:["The Communicator","Expression comes naturally to you. You lift others when you stay focused and finish what you start."],4:["The Builder","You make things last. Discipline and reliability are your edge, flexibility is your lesson."],5:["The Explorer","You need change and freedom. Your skill is adapting; your challenge is committing to one thing long enough to deepen it."],6:["The Caregiver","People lean on you, and you carry it well. Your work is caring for yourself with the same attention."],7:["The Seeker","You look beneath the surface. Solitude recharges you, and sharing what you find makes it matter."],8:["The Achiever","You are drawn to results, authority, and money. Your growth is in using power fairly and resting without guilt."],9:["The Humanist","You think big and feel widely. You are here to give, and to learn when to let things end."],11:["The Illuminator","A master number. You are intuitive and inspiring, and your nerves need as much care as your ideas."],22:["The Master Builder","A master number. You can turn large visions into real structures, if you accept the pressure that comes with them."],33:["The Master Teacher","A master number. You heal through service, and you have to guard against giving more than you have."]};
@@ -794,6 +823,7 @@ const reading=document.getElementById('reading');
 const steps=document.getElementById('steps');
 const today=document.getElementById('today');
 const share=document.getElementById('share');
+const saveCard=document.getElementById('save-card');
 const shareStatus=document.getElementById('share-status');
 const readingSupport=document.getElementById('reading-support');
 const traits=document.getElementById('traits');
@@ -806,7 +836,7 @@ function life(){
  refreshDateLimits();
  shareStatus.textContent='';
  if(!dob.validity.valid){
-  lifeResult=null; share.hidden=true; readingSupport.hidden=true; today.hidden=true; steps.textContent='';
+  lifeResult=null; share.hidden=true; saveCard.hidden=true; readingSupport.hidden=true; today.hidden=true; steps.textContent='';
   document.getElementById('num').textContent='–'; document.getElementById('num-title').textContent='Your number'; traits.hidden=true; traits.replaceChildren();
   document.getElementById('tr').replaceChildren(); hl(0);
   reading.textContent='Enter a valid birth date that is not in the future.';
@@ -814,7 +844,7 @@ function life(){
   return;
  }
  const {year:y,month:m,day:d,parts:[a,b,c],total:s,number:r}=lifePath(dob.value);
- lifeResult=r; share.hidden=false; readingSupport.hidden=false; today.hidden=false;
+ lifeResult=r; share.hidden=false; saveCard.hidden=false; readingSupport.hidden=false; today.hidden=false;
  roll(r);trace(dob.value);daily(m,d);
  const t=M[r];
  steps.setAttribute('aria-label',`Month ${m} → ${a} · Day ${d} → ${b} · Year ${y} → ${c}. ${a} + ${b} + ${c} = ${s}${s!==r?' → '+r:''}`);
@@ -942,6 +972,16 @@ giftForm.addEventListener('submit',event=>{
 const PP='arshadsha.khan@gmail.com';
 updateGift();
 giftForm.hidden=false;
+saveCard.onclick=async()=>{
+ if(lifeResult===null)return;
+ const number=lifeResult;
+ try{
+  const url=URL.createObjectURL(await resultCard(number,M[number][0],TR[number]));
+  Object.assign(document.createElement('a'),{href:url,download:`life-path-${number}.png`}).click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  shareStatus.textContent='Image created. It shows your number, not your birth date.';
+ }catch{shareStatus.textContent='Couldn’t create the image in this browser.'}
+};
 share.onclick=async()=>{
  if(lifeResult===null)return;
  const text=`My Life Path number is ${lifeResult}. Find yours:`;
