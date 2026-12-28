@@ -1,30 +1,47 @@
+// Records the reader's approximate country on every content page. On the
+// homepage, it also lists the countries and keeps that list current.
 const countries = document.getElementById('visitor-countries');
 const countryList = document.getElementById('visitor-country-list');
+const refreshInterval = 30_000;
+const optedOut = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+const names = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['en'], { type: 'region' }) : null;
+let shownCountries = '';
 
-async function showVisitorStats() {
+function showCountries(codes) {
+  const key = codes.join();
+  if (codes.length === 0 || key === shownCountries) return;
+  shownCountries = key;
+  const labels = codes.map(code => names?.of(code) ?? code).sort((first, second) => first.localeCompare(second, 'en'));
+  countryList.replaceChildren(...labels.map(label => {
+    const entry = document.createElement('li');
+    entry.textContent = label;
+    return entry;
+  }));
+  countries.hidden = false;
+}
+
+async function updateVisitorStats(method) {
   try {
-    const optedOut = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-    const response = await fetch('/api/visitor-stats', { method: optedOut ? 'GET' : 'POST' });
-    if (!response.ok) throw new Error('Visit stats unavailable');
-    const data = await response.json();
+    const response = await fetch('/api/visitor-stats', { method, keepalive: method === 'POST' });
+    if (!response.ok || !countryList) return;
+    showCountries((await response.json()).countries);
+  } catch { /* Keep whatever is already shown; the next refresh tries again. */ }
+}
 
-    if (data.countries.length > 0) {
-      const names = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['en'], { type: 'region' }) : null;
-      const labels = data.countries.map(country => names?.of(country) ?? country).sort((first, second) => first.localeCompare(second, 'en'));
-      labels.forEach(label => {
-        const entry = document.createElement('li');
-        entry.textContent = label;
-        countryList.append(entry);
-      });
-      countries.hidden = false;
-    }
-  } catch {
-    countries.hidden = true;
-  }
+async function start() {
+  if (!optedOut) await updateVisitorStats('POST');
+  else if (countryList) await updateVisitorStats('GET');
+  if (!countryList) return;
+
+  const refresh = () => {
+    if (document.visibilityState === 'visible') updateVisitorStats('GET');
+  };
+  setInterval(refresh, refreshInterval);
+  document.addEventListener('visibilitychange', refresh);
 }
 
 if (document.prerendering) {
-  document.addEventListener('prerenderingchange', showVisitorStats, { once: true });
+  document.addEventListener('prerenderingchange', start, { once: true });
 } else {
-  showVisitorStats();
+  start();
 }
