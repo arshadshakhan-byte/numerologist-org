@@ -1,5 +1,5 @@
 import type { Config, Context } from "@netlify/server";
-import { asc, desc, ne, sql } from "drizzle-orm";
+import { asc, notInArray, sql } from "drizzle-orm";
 import { db } from "../../db/index.ts";
 import { countryVisits } from "../../db/schema.ts";
 import { lifePathReading } from "./life-path-reading.ts";
@@ -10,6 +10,8 @@ export const config: Config = { path: ["/api/visitor-stats", "/api/life-path-rea
 
 const responseHeaders = { "Cache-Control": "no-store" };
 const unknownCountry = "ZZ";
+// Still counted, but left out of the public list.
+const hiddenCountries = [unknownCountry, "LK"];
 
 export default async (request: Request, context: Context) => {
   const url = new URL(request.url);
@@ -48,9 +50,9 @@ export default async (request: Request, context: Context) => {
     }
 
     const locations = await db.select({ country: countryVisits.country }).from(countryVisits)
-      .where(ne(countryVisits.country, unknownCountry))
-      .orderBy(desc(countryVisits.visits), asc(countryVisits.country)).limit(5);
-    const countries = locations.map((location) => location.country).sort();
+      .where(notInArray(countryVisits.country, hiddenCountries))
+      .orderBy(asc(countryVisits.country));
+    const countries = locations.map((location) => location.country);
     return Response.json({ countries }, { headers: responseHeaders });
   } catch {
     return Response.json({ error: "Visitor statistics are temporarily unavailable." }, { status: 503, headers: responseHeaders });
