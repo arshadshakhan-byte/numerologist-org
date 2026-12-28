@@ -14,6 +14,8 @@ The Life Path calculator includes an optional AI explanation, read-aloud, and a 
 
 To regenerate the guided MP3s on Linux, install `kokoro-js@1.2.1` and `@ffmpeg-installer/linux-x64@4.1.0` in a separate directory with `npm install --ignore-scripts`, then run `VOICE_TOOLS_DIR=/path/to/tools node scripts/make-life-path-audio.mjs`. The script uses the open-weight Kokoro model with the `af_bella` voice, adds pauses between sections, and softens the audio mix. The wording matches the on-site transcripts. The model, generation dependencies, and original WAVs are not deployed.
 
+The homepage face scan stays locked until the visitor ticks the consent box. A completed scan posts the photo and results to `/api/face-scan`, which emails them, with the photo attached, through the owner’s own mailbox. The server keeps no copy, so a scan whose email fails is not recoverable. It needs `SMTP_HOST`, `SMTP_USER`, and `SMTP_PASSWORD` (port 587 with TLS, unless `SMTP_PORT` is set). Emails go to `SMTP_USER`.
+
 Contact messages are collected in the Netlify project’s Forms dashboard after deployment. The homepage confirms successful submissions in place and preserves the draft if a submission fails. The static site does not send its own email notifications.
 
 The Numerology Digital Universe is a free preview marketplace at `/digital-universe/`. The registry at `/api/digital-universe` records one claim per plot and stores only the plot ID, reference, and issue date. Territory and certificate-holder names are used only in the browser to generate a printable or downloadable certificate. Claims are symbolic and do not involve checkout or payment.
