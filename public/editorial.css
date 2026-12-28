@@ -1104,3 +1104,58 @@ html[data-theme="night"] .founder-journey { border-top-color: var(--line); }
 html[data-theme="night"] .face-privacy { background: #1f1711; }
 @media (max-width: 520px) { html { scroll-padding-top: calc(126px + env(safe-area-inset-top, 0px)); } }
 @media (max-width: 350px) { .masthead > .logo img { display: none; } }
+
+/* ---------- Motion ----------
+   The homepage script marks list items .arrive-wait, then .arrive once they scroll into view.
+   Without JavaScript, in print, or with reduced motion, everything simply shows. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Calculator: the arithmetic appears in reading order, then the traits. */
+  .stage-controls .steps > *, .traits li { animation: editorial-enter .45s cubic-bezier(.2,.7,.2,1) backwards; }
+  .stage-controls .steps > :nth-child(2) { animation-delay: .12s; }
+  .stage-controls .steps > :nth-child(3) { animation-delay: .24s; }
+  .stage-controls .steps > :nth-child(4) { animation-delay: .36s; }
+  .stage-controls .steps > :nth-child(5) { animation-delay: .48s; }
+  .stage-controls .steps > :nth-child(6) { animation-delay: .6s; }
+  .stage-controls .steps > :nth-child(n+7) { animation-delay: .72s; }
+  .traits li:nth-child(2) { animation-delay: .08s; }
+  .traits li:nth-child(n+3) { animation-delay: .16s; }
+
+  .atlas-reading.is-new .atlas-number { animation: numeral-rise .7s cubic-bezier(.2,.7,.2,1) backwards; }
+
+  .arrive-wait :is(.reveal-mark, .stone-art),
+  .now-numbers .arrive-wait:not(:focus-within) a,
+  .history-timeline .arrive-wait > *,
+  .journey-steps .arrive-wait > .journey-year { opacity: 0; }
+  :is(.history-timeline, .journey-steps) > .arrive-wait::before { opacity: 0; }
+
+  .arrive .reveal-mark, .now-numbers .arrive a { animation: mark-pop .5s var(--arrive-delay) cubic-bezier(.3,1.4,.5,1) backwards; }
+  .arrive .stone-art { animation: stone-settle .85s var(--arrive-delay) cubic-bezier(.2,.8,.2,1) backwards; }
+  .stone-shelf a:is(:hover, :focus-visible) .stone-art { transform: translateY(-4px) rotate(-9deg) scale(1.06); }
+
+  /* Timelines: each segment of the line is drawn, its diamond turns into place, the entry follows. */
+  :is(.history-timeline, .journey-steps) > .arrive::before { z-index: 1; animation: diamond-turn .5s var(--arrive-delay) cubic-bezier(.3,1.4,.5,1) backwards; }
+  .history-timeline > .arrive > *, .journey-steps > .arrive > .journey-year { animation: editorial-enter .6s calc(var(--arrive-delay) + .1s) cubic-bezier(.2,.7,.2,1) backwards; }
+  .history-timeline > :is(.arrive-wait, .arrive) { border-left-color: transparent; }
+  .history-timeline > .arrive::after { content: ""; position: absolute; inset: 0 auto 0 -1px; width: 1px; background: #bf9968; transform-origin: top; animation: line-down .6s var(--arrive-delay) ease-in-out backwards; }
+
+  .guide-faq details[open] > :not(summary) { animation: editorial-enter .3s both; }
+  .guide-related a { transition: transform .2s, border-color .2s; }
+  .guide-related a:is(:hover, :focus-visible) { transform: translateY(-3px); border-color: var(--brass); }
+
+  @supports (animation-timeline: scroll()) {
+    /* Reading progress along the top of every guide. */
+    .guide-page::before { content: ""; position: fixed; z-index: 60; inset: 0 0 auto; height: 3px; background: var(--gold); transform-origin: left; pointer-events: none; animation: line-across linear both; animation-timeline: scroll(root); }
+    .guide-themes > div, .guide-related li { animation: guide-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 941px) {
+  .journey-steps > :is(.arrive-wait, .arrive) { border-top-color: transparent; }
+  .journey-steps > .arrive::after { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--brass); transform-origin: left; animation: line-across .5s var(--arrive-delay) ease-in-out backwards; }
+}
+@keyframes numeral-rise { from { opacity: 0; transform: translateY(34px) scale(.92); } }
+@keyframes mark-pop { from { opacity: 0; transform: scale(.4); } }
+@keyframes stone-settle { from { opacity: 0; transform: translateY(-18px) rotate(-50deg) scale(.6); } }
+@keyframes diamond-turn { from { opacity: 0; transform: rotate(-135deg) scale(0); } }
+@keyframes line-down { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes line-across { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes guide-rise { from { opacity: .4; transform: translateY(16px); } }
