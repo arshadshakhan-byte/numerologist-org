@@ -1,7 +1,7 @@
 # Project Guide
 
 - Netlify serves `public/` directly without a frontend build command. `netlify/server/index.ts` handles only `/api/visitor-stats`.
-- `public/index.html` contains the page, inline chart artwork, and client-side calculator logic. `public/editorial.css` defines the almanac theme and responsive layouts.
+- `public/index.html` contains the page and inline chart artwork; `public/home.js` holds its client-side calculator logic. `public/editorial.css` defines the almanac theme and responsive layouts.
 - `public/robots.txt` and `public/sitemap.xml` come from the supplied deployment ZIP. Keep their canonical URLs aligned with the public domain.
 - Birth dates and names stay in the browser. The PayPal link is an external handoff, not a payment integration managed by the site.
 - The contact form is a static Netlify Form that submits natively to `/message-sent`. Netlify handles submissions and confirmation without JavaScript.
@@ -15,6 +15,8 @@
 - The founder section (`#story`) is one dark `.founder-card` holding four `.founder-chapter` blocks in story order: founder, journey, the domain name, today. They share `--chapter-title`, a 2fr/3fr column grid, and star dividers; it looks the same in both themes.
 - Scroll-in motion: the homepage script marks list items `.arrive-wait`, then `.arrive`; the effects live in the Motion block at the end of `public/editorial.css`. Keep new motion inside its `prefers-reduced-motion: no-preference` query, and only hide content that the script has marked.
 - Structured data: the homepage defines the Organization (`/#organization`), its founder, and the WebSite (`/#website`). Every other page repeats those `@id`s, has a `BreadcrumbList`, and, if it runs a tool, a `WebApplication`. FAQ markup must match the visible answers; `npm run check:seo` enforces this. Do not add review or rating markup for the homepage testimonials.
+- `public/_headers` sets a strict Content-Security-Policy. Put scripts in `.js` files, never inline or in `on…` attributes; `npm run check:security` enforces this. A new external script, embed, font, or API needs its host added to the policy, then a browser check for violations. API responses get their headers in `netlify/server/index.ts`.
+- API rate limits are the `/api` rewrites in `netlify.toml`. Do not move them to edge functions: POST requests failed behind one in local testing.
 - When adding a page, also list it in `public/llms.txt`; `npm run check:seo` fails otherwise.
 - The Life Path frequency table on `/life-path-number/` counts every date from 1950 through 2009 with `lifePath()`. Its figures are repeated on the master number, Life Path 4, 6, and 22 pages and in `llms.txt`; recount if the method changes.
 - `scripts/indexnow.mjs` submits recently changed pages to Bing. It sends only with `--send`, after a production publish and with the owner’s go-ahead. Keep its key file in `public/`.

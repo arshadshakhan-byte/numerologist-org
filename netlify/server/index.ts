@@ -5,6 +5,7 @@ import { countryVisits } from "../../db/schema.ts";
 import { lifePathReading } from "./life-path-reading.ts";
 import { digitalUniverse } from "./digital-universe.ts";
 import { podcastEpisodes } from "./podcast-episodes.ts";
+import { isSameOrigin } from "./same-origin.ts";
 
 export const config: Config = { path: ["/api/visitor-stats", "/api/life-path-reading/:number", "/api/digital-universe", "/api/podcast-episodes", "/api/visitor-country"] };
 
@@ -13,7 +14,7 @@ const unknownCountry = "ZZ";
 // Still counted, but left out of the public list.
 const hiddenCountries = [unknownCountry, "LK"];
 
-export default async (request: Request, context: Context) => {
+async function route(request: Request, context: Context) {
   const url = new URL(request.url);
   if (url.pathname === "/api/visitor-country") {
     // Country only, derived from the request's IP geolocation. The IP itself is never returned or stored.
@@ -34,7 +35,7 @@ export default async (request: Request, context: Context) => {
     return new Response(null, { status: 405, headers: { ...responseHeaders, Allow: "GET, POST" } });
   }
 
-  if (request.method === "POST" && request.headers.get("Origin") !== url.origin) {
+  if (request.method === "POST" && !isSameOrigin(request, url)) {
     return new Response(null, { status: 403, headers: responseHeaders });
   }
 
@@ -57,4 +58,13 @@ export default async (request: Request, context: Context) => {
   } catch {
     return Response.json({ error: "Visitor statistics are temporarily unavailable." }, { status: 503, headers: responseHeaders });
   }
+}
+
+// public/_headers covers static files only, so API responses set their own.
+export default async (request: Request, context: Context) => {
+  const response = await route(request, context);
+  response.headers.set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'");
+  response.headers.set("X-Content-Type-Options", "nosniff");
+  response.headers.set("Referrer-Policy", "no-referrer");
+  return response;
 };

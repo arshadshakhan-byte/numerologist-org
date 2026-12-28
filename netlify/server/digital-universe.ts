@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { db } from "../../db/index.ts";
 import { universeClaims } from "../../db/schema.ts";
 import { plotExists } from "../../public/digital-universe/catalog.js";
+import { isSameOrigin } from "./same-origin.ts";
 
 const headers = { "Cache-Control": "no-store" };
 const referencePattern = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i;
@@ -38,9 +39,7 @@ export async function digitalUniverse(request: Request, url: URL) {
     return new Response(null, { status: 405, headers: { ...headers, Allow: "GET, POST" } });
   }
 
-  const fetchSite = request.headers.get("Sec-Fetch-Site");
-  const sameOrigin = fetchSite ? fetchSite === "same-origin" : request.headers.get("Origin") === url.origin;
-  if (request.method === "POST" && !sameOrigin) {
+  if (request.method === "POST" && !isSameOrigin(request, url)) {
     return reply({ error: "Open the atlas on Numerologist.org to claim a plot." }, 403);
   }
 

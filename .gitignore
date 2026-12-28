@@ -1,2 +1,9 @@
 # Local Netlify folder
 .netlify
+
+# Secrets: this repository is public
+.env
+.env.*
+!.env.example
+*.pem
+*.key

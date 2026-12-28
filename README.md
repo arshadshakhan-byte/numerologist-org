@@ -28,6 +28,8 @@ Google Tag Manager loads Google Analytics on every page except `/phone-number-nu
 
 `https://numerologist.org/` is the intended production origin. Before requesting indexing, make sure the custom domain resolves to the published Netlify site and that signed-out visitors can access it. Then verify the domain in Google Search Console, submit `https://numerologist.org/sitemap.xml`, and request indexing for the homepage and `/life-path-number/` through URL Inspection. If the production domain changes, update the HTML canonical URLs, social metadata, `public/robots.txt`, and `public/sitemap.xml` together.
 
+Run `npm run check:security` after changing scripts or `public/_headers`; it finds inline code that the Content-Security-Policy would block.
+
 Run `npm run check:seo` before publishing changes to public pages. It checks canonicals, sitemap coverage, unique titles and descriptions, JSON-LD syntax, and internal links, including whether every indexable page is reachable from the homepage. It does not check Google’s index or predict rankings.
 
 After a production publish, `npm run indexnow` lists pages changed in the past seven days, and `npm run indexnow -- --send` submits them to Bing and other IndexNow search engines. `public/robots.txt` allows all search and AI crawlers. `public/llms.txt` is a plain-text index for AI tools that choose to read it; Google says it doesn’t use the file.

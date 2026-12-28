@@ -11,3 +11,24 @@
   from = "/message-sent"
   to = "/message-sent.html"
   status = 200
+
+# Request limits per visitor IP; Netlify answers 429 above them. Netlify Server
+# has no limit setting of its own. The first matching rule applies.
+# Loading the plot map counts too, so this leaves room for page reloads.
+[[redirects]]
+  from = "/api/digital-universe"
+  to = "/api/digital-universe"
+  status = 200
+  [redirects.rate_limit]
+    window_limit = 20
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/api/:splat"
+  status = 200
+  [redirects.rate_limit]
+    window_limit = 100
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
