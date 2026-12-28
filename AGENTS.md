@@ -6,7 +6,8 @@
 - Birth dates and names stay in the browser. The PayPal link is an external handoff, not a payment integration managed by the site.
 - The contact form is a static Netlify Form that submits natively to `/message-sent`. Netlify handles submissions and confirmation without JavaScript.
 - `db/schema.ts` defines the country-level counters in Netlify Database. Generate matching Drizzle migrations in `netlify/database/migrations/` for schema changes. The counter does not store raw IPs or visitor identifiers.
-- `public/number-tools.js` runs the calculators in the Lo Shu, phone number, karmic debt, pinnacle, and angel number guides; the arithmetic lives in `public/numerology-math.js`. A form selects its tool with `data-number-tool`.
+- `public/number-tools.js` runs the calculators in the Lo Shu, phone number, karmic debt, pinnacle, angel number, and stones guides; the arithmetic lives in `public/numerology-math.js`. A form selects its tool with `data-number-tool`.
 - `/phone-number-numerology/` deliberately omits Google Tag Manager, because its Google tag auto-detects typed phone numbers. Keep it off that page.
 - Every indexable page uses `public/images/share-card.jpg` for its social preview image.
 - Long-form guides live in `public/<slug>/index.html` and share the `.guide-*` styles in `public/editorial.css`. `/numerology-guides/` is the library hub. When you add a guide, include `/visitor-stats.js` before `</body>` so its readers’ countries are recorded, list it on the hub and in `public/sitemap.xml`, and link to it only after the page exists.
+- `/numerology-stones/` holds the stone library, six stones per number with the lead stone first. Its artwork comes from the symbols in `public/stones.svg`, colored per stone with `--a`, `--b`, and `--c`. The homepage stone shelf repeats each lead stone, so change both together.
