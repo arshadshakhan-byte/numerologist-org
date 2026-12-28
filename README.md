@@ -30,6 +30,8 @@ Google Tag Manager loads Google Analytics on every page except `/phone-number-nu
 
 Run `npm run check:seo` before publishing changes to public pages. It checks canonicals, sitemap coverage, unique titles and descriptions, JSON-LD syntax, and internal links, including whether every indexable page is reachable from the homepage. It does not check Google’s index or predict rankings.
 
+After a production publish, `npm run indexnow` lists pages changed in the past seven days, and `npm run indexnow -- --send` submits them to Bing and other IndexNow search engines. `public/robots.txt` allows all search and AI crawlers. `public/llms.txt` is a plain-text index for AI tools that choose to read it; Google says it doesn’t use the file.
+
 **First 90 days after publication**
 
 - **Days 1–30: Establish a baseline.** In Search Console, inspect the guide library, Life Path calculator, name calculator, and Birthday Number guide, and check the selected canonical and indexing status. Record a 28-day baseline for clicks, impressions, and CTR by landing page, query, and country; separate brand queries from topic queries. Treat average position as a diagnostic, not the success metric.

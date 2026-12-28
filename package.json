@@ -6,7 +6,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "check:seo": "node scripts/check-seo.mjs"
+    "check:seo": "node scripts/check-seo.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@netlify/database": "^2.0.4",

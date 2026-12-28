@@ -23,6 +23,12 @@ if (!read('robots.txt').split(/\r?\n/).includes(`Sitemap: ${origin}/sitemap.xml`
   issues.push('robots.txt does not name the production sitemap');
 }
 
+const squash = (text) => text.replace(/\s+/g, '');
+const plainText = (html) => squash(html
+  .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '')
+  .replace(/<[^>]+>/g, '')
+  .replaceAll('&nbsp;', ' ').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&'));
+
 function uniqueValue(seen, value, label, path) {
   if (!value) issues.push(`${path}: missing ${label}`);
   else if (seen.has(value)) issues.push(`${path}: duplicate ${label} with ${seen.get(value)}`);
@@ -57,13 +63,26 @@ for (const file of readdirSync(root, { recursive: true }).filter((name) => name.
     uniqueValue(descriptions, html.match(/<meta\s+name="description"\s+content="([^"]+)"/)?.[1].trim(), 'description', path);
     indexPages.set(path, page);
   }
+  const visible = plainText(html);
+  const types = new Set();
   for (const [, data] of html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
-      JSON.parse(data);
+      const parsed = JSON.parse(data);
+      for (const node of parsed['@graph'] ?? [parsed]) {
+        types.add(node['@type']);
+        if (node['@type'] !== 'FAQPage') continue;
+        for (const { name, acceptedAnswer } of node.mainEntity) {
+          if (!visible.includes(squash(name)) || !visible.includes(squash(acceptedAnswer.text))) {
+            issues.push(`${path}: FAQ markup differs from the visible answer to "${name}"`);
+          }
+        }
+      }
     } catch {
       issues.push(`${path}: invalid JSON-LD`);
     }
   }
+  if (!utilityPage && path !== '/' && !types.has('BreadcrumbList')) issues.push(`${path}: missing breadcrumb markup`);
+  if (path === '/' && !types.has('Organization')) issues.push('/: missing Organization markup');
 }
 
 for (const location of listed) {
@@ -92,6 +111,15 @@ for (const page of new Set(htmlFiles.values())) {
       issues.push(`${page.path}: invalid link ${href}`);
     }
   }
+}
+
+for (const [url] of read('llms.txt').matchAll(/https:\/\/numerologist\.org\/[^\s)]*/g)) {
+  const { pathname, hash } = new URL(url);
+  const page = indexPages.get(pathname);
+  if (!page || (hash && !page.ids.has(hash.slice(1)))) issues.push(`llms.txt: missing page ${url}`);
+}
+for (const path of indexPages.keys()) {
+  if (path !== '/' && !read('llms.txt').includes(`${origin}${path})`)) issues.push(`${path}: missing from llms.txt`);
 }
 
 const reachable = new Set(['/']);

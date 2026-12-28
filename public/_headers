@@ -6,6 +6,14 @@
 
 /life-path-models/*
   Content-Type: model/gltf-binary
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /life-path-audio/*
   Content-Type: audio/mpeg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/reader-flags/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
