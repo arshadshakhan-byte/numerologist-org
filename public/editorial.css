@@ -633,6 +633,7 @@ footer .netlify-credit:is(:hover, :focus-visible) { color: var(--ink); text-deco
 
 @media (max-width: 940px) {
   .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools > .tool:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .index-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .life-layout { grid-template-columns: 1fr; }
   .stage { max-width: 740px; }
@@ -951,6 +952,24 @@ html[data-theme="night"] .listen-player { box-shadow: 0 22px 48px #0007, inset 0
 @media (max-width: 560px) { .tool-table .guide-table :is(th, td) { padding: 6px 8px; } }
 .tool-table caption { padding-bottom: 8px; color: var(--muted); text-align: left; }
 :is(.guide-article, .stone-notes) > .guide-table { display: block; overflow-x: auto; }
+.life-guide-controls label select { display: block; width: 100%; min-height: 44px; margin-top: 5px; padding: 8px 2px 8px 4px; border: 1px solid var(--brass); border-radius: 4px; background: var(--bg); color: var(--ink); font: 400 16px/1.5 "Instrument Sans", sans-serif; }
+.life-guide-calculator .tool-result h3 { margin: 1.1em 0 .2em; font-size: 26px; }
+.timeline-reading { min-height: 13.5rem; }
+.timeline-reading p { color: var(--ink); font-size: 16px; }
+.timeline-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; }
+.timeline-heading { padding-bottom: 4px; color: var(--brass); font: 600 24px/1 "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums; text-align: center; }
+.timeline-heading span { display: block; margin-top: 3px; color: var(--muted); font: 400 10px/1.2 "Instrument Sans", sans-serif; }
+.timeline-grid button { position: relative; min-width: 0; min-height: 46px; padding: 4px 0; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); font: 600 13px/1.25 "Instrument Sans", sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; }
+.timeline-grid small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+.timeline-grid .is-past { background: var(--parchment); }
+.timeline-grid .is-turning { border-color: var(--brass); }
+.timeline-grid .is-turning::after { content: "✦"; position: absolute; bottom: 6px; right: 4%; color: var(--brass); font-size: 10px; line-height: 1; }
+.timeline-grid button:hover, .timeline-grid [aria-current] { border-color: var(--brass); }
+.timeline-grid [aria-current] { box-shadow: inset 0 -3px var(--brass); }
+.timeline-grid [aria-pressed="true"] { background: #5a3b27; color: #fff1dc; }
+.timeline-grid [aria-pressed="true"]:is(button)::after, .timeline-grid [aria-pressed="true"] small { color: #f1c78d; }
+.timeline-grid button:focus-visible { z-index: 1; outline-offset: 2px; }
+@media (max-width: 560px) { .timeline-heading span { display: none; } .timeline-grid { gap: 2px; margin-inline: -8px; } .timeline-grid button { font-size: 11px; } }
 .loshu-grid { display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, 330px); margin: 0 0 18px; border: 1px solid var(--brass); background: var(--brass); gap: 1px; }
 .loshu-grid span { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; background: var(--bg); color: var(--brass); font: 600 clamp(26px, 8vw, 40px)/1 "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
 .loshu-grid .is-missing { color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--muted) 55%, transparent); }

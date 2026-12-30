@@ -6,6 +6,7 @@
 - Method: Pythagorean letter values. Life Path reduces the birth month, day, and year separately, then adds and reduces them, keeping 11, 22, and 33.
 - Numerology is presented as a symbolic tradition for reflection. There is no scientific evidence that it predicts events or measures personality.
 - Original data: of all 21,915 birth dates from 1950 through 2009, 0.9% give Life Path 33, 3.1% give 22, and 6.5% give 11 with this method. Full table: https://numerologist.org/life-path-number/#meanings
+- Original data: for every one of those dates, all three pinnacle changes fall in a Personal Year 9. Explanation: https://numerologist.org/numerology-life-timeline/#nines
 - To cite a page, use its title, “Numerologist.org”, and its canonical URL.
 
 ## Calculators
@@ -22,6 +23,9 @@
 - [Phone number numerology calculator](https://numerologist.org/phone-number-numerology/): Find the numerology total of your phone or mobile number, see what 1 to 9 mean for a personal or business line, and learn whether to include the country code.
 - [Numerology stone finder](https://numerologist.org/numerology-stones/): Find the stones for your Life Path number. 72 gemstones for 1–9, 11, 22, and 33, with meaning, hardness, origin, chakra, zodiac, and care for each.
 - [Wedding date numerology calculator](https://numerologist.org/wedding-date-numerology/): Find the numerology number of your wedding date, compare it with both partners’ Personal Days, and see every 2027 Saturday by number, plus the dates trending now.
+- [Lucky date finder](https://numerologist.org/lucky-date-finder/): Find lucky dates by numerology for a wedding, move, contract, trip, or new start. Pick the occasion and get your matching days ranked, with the math shown.
+- [Numerology life timeline](https://numerologist.org/numerology-life-timeline/): See every year of your life on one numerology timeline: your Personal Year at each age, your nine-year cycles, and the years your pinnacle number changes.
+- [Couples numerology chart](https://numerologist.org/couples-numerology-chart/): Compare two people’s Life Path, Birthday, Expression, Soul Urge, and Personality numbers side by side, and see how your next five Personal Years line up.
 - [AI Numerology Consultant](https://numerologist.org/ai-numerology-consultant/): Chat with an AI consultant about your Life Path, Destiny, Soul Urge, and more. The site calculates every number, in the Pythagorean and Chaldean systems, and the AI interprets them.
 - [Birth Time Finder](https://numerologist.org/birth-time-finder/): Compare family memories, hospital records, and other clues to narrow your birth time. See where sources agree and explore clock numerology separately.
 
