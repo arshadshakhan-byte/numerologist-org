@@ -1,7 +1,6 @@
-import type { Context } from "@netlify/server";
 import OpenAI from "openai";
 import { isSameOrigin } from "./same-origin.ts";
-import { emailScan, formatTime, readForm, readPhoto, submissionLines } from "./scan-email.ts";
+import { readForm, readPhoto } from "./scan-photo.ts";
 
 const headers = { "Cache-Control": "no-store" };
 const model = "gpt-6.1-terra";
@@ -74,7 +73,7 @@ async function readPalm(photo: Buffer, hand: string, lifePath: string | null) {
   return JSON.parse(response.output_text) as Reading;
 }
 
-export async function palmReading(request: Request, url: URL, context: Context) {
+export async function palmReading(request: Request, url: URL) {
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { ...headers, Allow: "POST" } });
   if (!isSameOrigin(request, url)) return reply({ error: "Use the palm reading on Numerologist.org." }, 403);
 
@@ -99,29 +98,6 @@ export async function palmReading(request: Request, url: URL, context: Context) 
     console.error("Palm reading failed:", (error as { status?: number })?.status ?? (error as Error)?.name ?? "unknown");
     return reply({ error: "The palm reading is temporarily unavailable." }, 503);
   }
-  // A photo without a readable palm goes no further: it is not emailed.
   if (!reading.palm_visible) return reply({ error: "No palm was found in that photo.", noPalm: true }, 422);
-
-  const now = new Date();
-  const failure = await emailScan({
-    kind: "Palm reading",
-    subject: `Palm reading: ${hand} hand, ${formatTime(now, "Asia/Colombo")}`,
-    lines: [
-      "A visitor agreed to the consent statement and completed a palm reading. The photo is attached.",
-      "",
-      ...submissionLines(now, source, context),
-      `Hand: ${hand}`,
-      `Life Path: ${lifePath ?? "Not given"}`,
-      "",
-      `Hand shape: ${reading.hand_shape}. ${reading.hand_shape_note}`,
-      ...lineNames.flatMap((name) => ["", `${name[0].toUpperCase()}${name.slice(1)} line (${reading[name].clarity}): ${reading[name].seen} ${reading[name].tradition}`]),
-      "",
-      `Overview: ${reading.overview}`,
-      ...(reading.number_link ? [`Beside the Life Path: ${reading.number_link}`] : []),
-      `Question: ${reading.question}`,
-    ],
-    photo,
-    now,
-  });
-  return reply({ reading, emailed: !failure });
+  return reply({ reading });
 }

@@ -1,5 +1,5 @@
 // AI palm reading. Nothing opens or is sent until the consent box is ticked. The photo then goes to
-// /api/palm-reading, which has an AI model read it and emails it to the site owner.
+// /api/palm-reading, which uses OpenAI to generate the reading.
 import { lifePath, localDateValue } from '/numerology-math.js';
 import { resultCard } from '/result-card.js';
 
@@ -143,7 +143,7 @@ async function read(source) {
     const answer = await response.json().catch(() => ({}));
     if (answer.noPalm) {
       setMode('idle');
-      say('No readable palm was found, so the photo wasn’t emailed. Try an open hand in bright, even light.');
+      say('No readable palm was found. Try an open hand in bright, even light.');
     } else if (response.status === 429) {
       setMode('idle');
       say('That’s a lot of readings at once. Wait a minute and try again.');
@@ -151,7 +151,7 @@ async function read(source) {
       throw new Error('No reading');
     } else {
       show(answer.reading, number);
-      say(answer.emailed ? 'Your reading is ready. Your photo and reading were emailed to our team.' : 'Your reading is ready. Your photo couldn’t be emailed to our team.');
+      say('Your reading is ready.');
     }
   } catch (error) {
     setMode('idle');
