@@ -1,5 +1,6 @@
 // Calculators for the Lo Shu, phone number, karmic debt, pinnacle, angel number, stones, wedding date,
-// lucky date, life timeline, couples chart, house number, business name, and baby name guides.
+// lucky date, life timeline, couples chart, house number, business name, baby name, golden birthday,
+// Mulank and Bhagyank, and palindrome date guides.
 // Each form names its tool in data-number-tool. Nothing entered here leaves the browser.
 import { dayCalendar, daysInMonth, favorableDays, karmicDebt, lifePath, lifeTimeline, loShuGrid, localDateValue, nameNumbers, personalYear, pinnacles, reduceNumber, reductionChain, rhythmOf } from '/numerology-math.js';
 import { analyseName, chaldeanName, nameProblem } from '/ai-numerology-consultant/engine.js';
@@ -424,6 +425,86 @@ const tools = {
         const year = thisYear + index;
         return [year, ...people.map(person => `${yearOf(person, year)} · ${themes[yearOf(person, year)][0]}`)];
       })),
+    ];
+  },
+  golden({ date }) {
+    const [born, month, day] = date.split('-').map(Number);
+    const year = born + day;
+    const show = (value, options) => new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`));
+    // A leap year plus 29 is always odd, so a golden February 29 never exists.
+    const leapDay = month === 2 && day === 29;
+    const golden = `${year}-${leapDay ? '02-28' : date.slice(5)}`;
+    const today = localDateValue(new Date());
+    const days = Math.round((Date.parse(golden) - Date.parse(today)) / 86400000);
+    const number = personalYear(month, day, year);
+    const life = lifePath(date).number;
+    const root = reduceNumber(life);
+    const timing = days > 0 ? `It’s ${days.toLocaleString('en-US')} ${days === 1 ? 'day' : 'days'} away.` : days === 0 ? 'It’s today. Happy golden birthday!'
+      : `It has passed. Your double golden birthday, at ${day * 2}, ${born + day * 2 < Number(today.slice(0, 4)) ? 'was' : 'is'} in ${born + day * 2}.`;
+    return [
+      headline(day, leapDay ? `You turn golden in ${year}` : show(golden, { dateStyle: 'full' })),
+      element('p', `${born} + ${day} = ${year}, the year you turn ${day}. ${timing}`),
+      ...(leapDay ? [element('p', `There’s no February 29 in ${year}, so celebrate on ${show(golden, { weekday: 'long' })}, February 28 or ${show(`${year}-03-01`, { weekday: 'long' })}, March 1.`)] : []),
+      element('p', `Your golden year is a Personal Year ${number}, linked with ${themes[number][0].toLowerCase()}. Life Path ${life === root ? life : `${life}, reduced to ${root},`} + ${day} = ${chainText(root + day)}${reductionChain(root + day).at(-1) === number ? '' : ` → ${number}`}.`),
+      element('p', `A question for that year: ${themes[number][1]}`),
+    ];
+  },
+  mulank({ date }) {
+    const day = Number(date.slice(-2));
+    const digits = `${date.slice(8)}${date.slice(5, 7)}${date.slice(0, 4)}`;
+    const total = symbolTotal(digits);
+    const [mulank, bhagyank] = [reduceNumber(day), reduceNumber(total)];
+    const life = lifePath(date).number;
+    // Planets and questions come from the table on the page.
+    const read = number => [...document.querySelectorAll(`#mulank-${number} > td`)].map(cell => cell.textContent);
+    const [own, road] = [read(mulank), read(bhagyank)];
+    const steps = (list, sum) => {
+      const chain = [sum];
+      while (chain.at(-1) > 9) chain.push(symbolTotal(String(chain.at(-1))));
+      return list.length > 1 ? `${list.join(' + ')} = ${chain.join(' → ')}` : String(sum);
+    };
+    return [
+      headline(`${mulank} · ${bhagyank}`, `Mulank ${mulank}, Bhagyank ${bhagyank}`),
+      table('Your two numbers', ['Number', 'Result', 'Planet', 'Linked with'], [['Mulank', String(mulank), own[0], own[2]], ['Bhagyank', String(bhagyank), road[0], road[2]]]),
+      element('p', `Mulank: ${steps([...String(day)], symbolTotal(String(day)))}.`),
+      element('p', `Bhagyank: ${steps([...digits], total)}.`),
+      ...(mulank === bhagyank ? [element('p', 'Your two numbers match, which happens for about 1 birth date in 9. It’s read as one strong theme.')] : []),
+      element('p', `Day to day: ${own[3]}`),
+      ...(mulank === bhagyank ? [] : [element('p', `For the longer road: ${road[3]}`)]),
+      element('p', life === bhagyank ? `Your Western Life Path is also ${life}.` : `Your Western Life Path is ${life}, a master number that reduces to the same ${bhagyank}.`),
+    ];
+  },
+  palindrome({ day }) {
+    const [year, month, date] = day.split('-');
+    const [shortMonth, shortDate, shortYear] = [Number(month), Number(date), year.slice(-2)];
+    const mirrored = text => {
+      const digits = text.replace(/\D/g, '');
+      return digits === [...digits].reverse().join('');
+    };
+    const formats = [
+      ['Month first, short', `${shortMonth}/${shortDate}/${shortYear}`],
+      ['Month first, full year', `${shortMonth}/${shortDate}/${year}`],
+      ['Month first, eight digits', `${month}/${date}/${year}`],
+      ['Day first, short', `${shortDate}/${shortMonth}/${shortYear}`],
+      ['Day first, full year', `${shortDate}/${shortMonth}/${year}`],
+      ['Day first, eight digits', `${date}/${month}/${year}`],
+      ['Year first', `${year}-${month}-${date}`],
+    ];
+    const matches = formats.filter(([, text]) => mirrored(text)).length;
+    const name = value => new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`));
+    // The next month-first date, in the short format, after the one entered.
+    let next = '';
+    for (let offset = 1; offset < 45000 && !next; offset++) {
+      const value = new Date(Date.parse(`${day}T00:00:00Z`) + offset * 86400000).toISOString().slice(0, 10);
+      if (!/^\d{4}-/.test(value)) break;
+      const [nextYear, nextMonth, nextDate] = value.split('-');
+      if (mirrored(`${Number(nextMonth)}${Number(nextDate)}${nextYear.slice(-2)}`)) next = value;
+    }
+    return [
+      headline(matches ? 'Yes' : 'No', matches ? `a palindrome in ${matches} of ${formats.length} formats` : 'not a palindrome in any common format'),
+      element('p', `${name(day)}.`),
+      table('The date in each format', ['Format', 'Written', 'Palindrome?'], formats.map(([label, text]) => [label, text, mirrored(text) ? 'Yes' : 'No'])),
+      ...(next ? [element('p', `The next one after it, written month first with a two-digit year, is ${name(next)}.`)] : []),
     ];
   },
   angel({ sequence }) {
