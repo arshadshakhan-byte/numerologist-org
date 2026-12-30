@@ -8,6 +8,9 @@
 - Original data: of all 21,915 birth dates from 1950 through 2009, 0.9% give Life Path 33, 3.1% give 22, and 6.5% give 11 with this method. Full table: https://numerologist.org/life-path-number/#meanings
 - Original data: for every one of those dates, all three pinnacle changes fall in a Personal Year 9. Explanation: https://numerologist.org/numerology-life-timeline/#nines
 - Original data: across the same dates, the center of a Destiny Matrix chart is never 1, 2, 15, 17, 19, or 21. Counts: https://numerologist.org/destiny-matrix-chart/#common
+- Original data: 8 of the 45 people who have been US president have Life Path 8, about what chance produces: https://numerologist.org/famous-life-path-numbers/#test
+- Original data: “seven” appears 463 times in the King James Version, “forty” 158, and “eight” 80: https://numerologist.org/biblical-numbers/#chart
+- Original data: 24 of the 1,440 minutes in a day are mirror hours, or 1 in 60: https://numerologist.org/mirror-hours/#odds
 - To cite a page, use its title, “Numerologist.org”, and its canonical URL.
 
 ## Calculators
@@ -31,6 +34,9 @@
 - [AI palm reading](https://numerologist.org/palm-reading/): Get a free AI palm reading from a photo. See your heart, head, life, and fate lines described, with their meanings in palmistry beside your Life Path number.
 - [AI Numerology Consultant](https://numerologist.org/ai-numerology-consultant/): Chat with an AI consultant about your Life Path, Destiny, Soul Urge, and more. The site calculates every number, in the Pythagorean and Chaldean systems, and the AI interprets them.
 - [Birth Time Finder](https://numerologist.org/birth-time-finder/): Compare family memories, hospital records, and other clues to narrow your birth time. See where sources agree and explore clock numerology separately.
+- [Golden birthday calculator](https://numerologist.org/golden-birthday/): Find your golden birthday, the year you turn the same age as your birth date. See the date, the weekday, its numerology, and who turns golden in 2027.
+- [Mulank & Bhagyank calculator](https://numerologist.org/mulank-bhagyank-calculator/): Calculate your Mulank (Moolank) and Bhagyank from your date of birth. See each number’s ruling planet, the steps, and how they compare with your Life Path.
+- [Palindrome dates in 2027](https://numerologist.org/palindrome-dates-2027/): July 20 to 29, 2027 is a run of ten palindrome dates. See every one with its weekday and number, check any date, and find the next palindromes after 2027.
 
 ## About
 
@@ -53,6 +59,7 @@
 - [Numerology vs astrology](https://numerologist.org/numerology-vs-astrology/): Numerology works from names and dates, and astrology from the sky at birth. Compare what each needs, how readings differ, and how to use both sensibly.
 - [Is numerology real?](https://numerologist.org/is-numerology-real/): Is numerology real or accurate? A numerology site’s straight answer: what the evidence shows, why readings feel true, and a fair test you can run at home.
 - [Numerology glossary: 45 terms](https://numerologist.org/numerology-glossary/): What do mulank, capstone, pinnacle, and Hidden Passion mean? Look up 45 numerology terms in plain English, grouped by topic and linked to full guides.
+- [Biblical numbers and their meanings](https://numerologist.org/biblical-numbers/): What numbers mean in the Bible, with verses for each and a count of how often every number appears in the King James Version. Includes 7, 12, 40, 153, and 666.
 
 ## Life Path meanings
 
@@ -69,6 +76,7 @@
 - [Life Path 22 meaning](https://numerologist.org/life-path-number-22/): Life Path 22 is the master number called the Master Builder. See how it differs from Life Path 4, how rare it is, and its strengths, blind spots, and love themes.
 - [Life Path 33 meaning](https://numerologist.org/life-path-number-33/): Life Path number 33 meaning: how 33/6 is calculated, why it’s rare, the Master Teacher’s traits, love, career, compatibility, and journaling prompts.
 - [Why calculators give different Life Paths](https://numerologist.org/why-numerology-calculators-disagree/): Two sites, two Life Path numbers? We compared both common methods on 21,915 birth dates. See how often they disagree, why, and which result to use.
+- [Famous people by Life Path number](https://numerologist.org/famous-life-path-numbers/): Find famous people who share your Life Path number, with the arithmetic for each birth date. Includes every US president and a test of whether leaders share a number.
 
 ## Core numbers
 
@@ -126,6 +134,7 @@
 - [Angel number 4444 meaning](https://numerologist.org/angel-number-4444/): Angel number 4444 is structure repeated four times, and it reduces to 7. Learn why it’s linked with protection, when it hints at overwork, and what to do.
 - [Angel number 5555 meaning](https://numerologist.org/angel-number-5555/): Angel number 5555 is linked with major change, yet it reduces to 2, the number of support. See what that means for love, work, and staying steady.
 - [Angel number 911 meaning](https://numerologist.org/angel-number-911/): Seeing 911 or 9:11 can be unsettling. Learn its calmer numerology meaning, an ending followed by two beginnings, and why it’s so easy to notice.
+- [Mirror hours: all 24 meanings](https://numerologist.org/mirror-hours/): Look up any mirror hour, from 01:01 to 23:23, with its number, theme, and a question to ask. Plus the math on how often you should expect to see one.
 
 ## Love, names & everyday life
 
