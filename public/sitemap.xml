@@ -139,7 +139,7 @@
   </url>
   <url>
        <loc>https://numerologist.org/numerology-guides/</loc>
-       <lastmod>2026-12-28T04:10:35+00:00</lastmod>
+       <lastmod>2026-12-30T00:00:00+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
@@ -309,7 +309,7 @@
   </url>
   <url>
        <loc>https://numerologist.org/house-number-numerology/</loc>
-       <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+       <lastmod>2026-12-30T00:00:00+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
@@ -319,7 +319,7 @@
   </url>
   <url>
        <loc>https://numerologist.org/baby-name-numerology/</loc>
-       <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+       <lastmod>2026-12-30T00:00:00+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
@@ -499,7 +499,7 @@
   </url>
   <url>
        <loc>https://numerologist.org/business-name-numerology/</loc>
-       <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+       <lastmod>2026-12-30T00:00:00+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
@@ -534,6 +534,16 @@
   </url>
   <url>
        <loc>https://numerologist.org/couples-numerology-chart/</loc>
+       <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://numerologist.org/destiny-matrix-chart/</loc>
+       <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://numerologist.org/palm-reading/</loc>
        <lastmod>2026-12-30T00:00:00+00:00</lastmod>
        <priority>0.8000</priority>
   </url>

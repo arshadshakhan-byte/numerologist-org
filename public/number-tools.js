@@ -1,7 +1,8 @@
 // Calculators for the Lo Shu, phone number, karmic debt, pinnacle, angel number, stones, wedding date,
-// lucky date, life timeline, and couples chart guides.
+// lucky date, life timeline, couples chart, house number, business name, and baby name guides.
 // Each form names its tool in data-number-tool. Nothing entered here leaves the browser.
 import { dayCalendar, daysInMonth, favorableDays, karmicDebt, lifePath, lifeTimeline, loShuGrid, localDateValue, nameNumbers, personalYear, pinnacles, reduceNumber, reductionChain, rhythmOf } from '/numerology-math.js';
+import { analyseName, chaldeanName, nameProblem } from '/ai-numerology-consultant/engine.js';
 
 const themes = {
   1: ['Initiative', 'What am I ready to begin?'],
@@ -98,7 +99,99 @@ const chainText = number => reductionChain(number).join(' → ');
 const ordinal = number => ({ one: 'st', two: 'nd', few: 'rd', other: 'th' })[new Intl.PluralRules('en', { type: 'ordinal' }).select(number)];
 const list = numbers => new Intl.ListFormat('en').format(numbers.map(String));
 
+// Shows a problem on one field, and stops the calculation.
+const reject = (input, message) => {
+  input.setCustomValidity(message);
+  input.reportValidity();
+  return null;
+};
+const letterValue = letter => (letter.charCodeAt(0) - 65) % 9 + 1;
+const symbolTotal = text => [...text].reduce((sum, symbol) => sum + (/\d/.test(symbol) ? Number(symbol) : letterValue(symbol)), 0);
+const withRoot = number => number > 9 ? `${number}/${reduceNumber(number)}` : String(number);
+
 const tools = {
+  house({ address, date }, form) {
+    const door = address.toUpperCase().replace(/\b(?:APARTMENT|APT|UNIT|FLAT|SUITE|HOUSE|NO)\b\.?/g, '').replace(/[^A-Z0-9]+/g, ' ').trim();
+    if (!/[A-Z1-9]/.test(door)) return reject(form.elements.address, 'Enter a house or apartment number, such as 1427 or 12B.');
+    if (/\d/.test(door) && /[A-Z]{3}/.test(door)) return reject(form.elements.address, 'Leave out the street name. Enter only what is on the door, such as 1427 or 12B.');
+    const symbols = door.replaceAll(' ', '');
+    const total = symbolTotal(symbols);
+    const number = reduceNumber(total, true);
+    // The tone comes from the meanings table on the page. It has no 33, which is read as a stronger 6.
+    const [title, tone, suits, friction] = [...document.querySelectorAll(`#house-${number === 33 ? 6 : number} > :is(th, td)`)].map(cell => cell.textContent);
+    const content = [
+      headline(withRoot(number), title.split(' · ')[1]),
+      element('p', `${tone}. Often said to suit: ${suits.toLowerCase()}. Possible friction: ${friction.toLowerCase()}.`),
+      element('p', `${[...symbols].map(symbol => /\d/.test(symbol) ? symbol : `${symbol} (${letterValue(symbol)})`).join(' + ')} = ${chainText(total)}.`),
+    ];
+    if (number === 33) content.push(element('p', 'A total of 33 is rare for an address. It’s read as a more intense version of a 6 home.'));
+    if (/^(11|22|33)$/.test(symbols)) content.push(element('p', `The door itself says ${symbols}, so some numerologists would keep it as a master number instead of adding its digits.`));
+    if (date) {
+      const life = lifePath(date).number;
+      const [home, you] = [rhythmOf(number), rhythmOf(life)];
+      const fit = reduceNumber(number) === reduceNumber(life) ? 'The home and your Life Path share a root number. That’s read as comfortable, with a risk of falling into ruts.'
+        : home === you ? `Both numbers belong to the same rhythm, ${home.toLowerCase()}. That’s read as an easy fit.`
+          : `Your home belongs with the ${home.toLowerCase().replace('heart-led', 'heart-led numbers')} and your Life Path with the ${you.toLowerCase().replace('heart-led', 'heart-led numbers')}. That’s read as a stretch: the home may invite a side of you that gets less use.`;
+      content.push(element('h3', `Beside your Life Path ${life}`), element('p', fit), element('p', `A question for your home: ${themes[reduceNumber(number)][1]}`));
+    }
+    return content;
+  },
+  business({ name, second }, form) {
+    const names = [];
+    for (const [key, value] of [['name', name], ['second', second]]) {
+      if (key === 'second' && !value.trim()) continue;
+      const letters = value.replace(/['’]/g, '').replace(/[\d&+!,:/@#()"-]/g, ' ').trim();
+      const digits = value.replace(/\D/g, '');
+      const problem = letters ? nameProblem(letters) : digits ? null : 'Enter a business name.';
+      if (problem) return reject(form.elements[key], letters ? 'Use Latin letters (A to Z). Digits and & are fine.' : problem);
+      const digitTotal = symbolTotal(digits);
+      const total = (letters ? analyseName(letters).destiny.total : 0) + digitTotal;
+      if (!total) return reject(form.elements[key], 'Enter a business name.');
+      const number = reduceNumber(total, true);
+      const chaldean = reduceNumber((letters ? chaldeanName(letters).total : 0) + digitTotal);
+      const words = (letters.match(/\S+/g) ?? []).map(word => [word, analyseName(word).destiny?.total ?? 0]).filter(([, value]) => value);
+      if (digits) words.push([digits, digitTotal]);
+      const ending = /\b(LLC|Ltd|Co|Inc|PLC|GmbH)\.?\s*$/i.exec(value.trim());
+      names.push({ value: value.trim(), total, number, root: reduceNumber(number), chaldean, words, ending });
+    }
+    const [first, other] = names;
+    const tone = ({ root }) => document.getElementById(`brand-${root}`).querySelector('dd').textContent;
+    return [
+      headline(withRoot(first.number), first.value),
+      element('p', tone(first)),
+      element('p', `${first.words.map(([word, total]) => `${word} (${total})`).join(' + ')} = ${chainText(first.total)}${first.number > 9 ? ` → ${first.root}` : ''}.`),
+      ...(first.ending ? [element('p', `This includes the ending “${first.ending[1]}”. Try the name your customers say as well.`)] : []),
+      ...(other ? [element('h3', other.value), element('p', `${withRoot(other.number)}: ${tone(other)}`)] : []),
+      table(other ? 'Your two names compared' : 'The same name in two systems', ['Name', 'Pythagorean', 'Chaldean'], names.map(({ value, number, chaldean }) => [value, withRoot(number), String(chaldean)])),
+      element('p', 'The two systems give letters different values, so they often disagree. Choose one before you compare names.'),
+    ];
+  },
+  baby(values, form) {
+    const surname = values.surname.trim();
+    const surnameProblem = surname && nameProblem(surname);
+    if (surnameProblem) return reject(form.elements.surname, surnameProblem);
+    const life = values.date ? lifePath(values.date).number : null;
+    const rows = [];
+    for (const key of ['first', 'second', 'third', 'fourth']) {
+      const given = values[key].trim();
+      if (!given) continue;
+      const problem = nameProblem(given);
+      if (problem) return reject(form.elements[key], problem);
+      const { destiny, soulUrge, personality } = analyseName(`${given} ${surname}`);
+      rows.push({ given, destiny, soulUrge, personality });
+    }
+    const cell = part => part ? `${part.number} · ${themes[part.number][0]}` : '–';
+    const shared = [...new Set(rows.map(({ destiny }) => destiny.number))];
+    return [
+      headline(rows.length, rows.length === 1 ? 'name on your list' : 'names, side by side'),
+      table(surname ? `Each name with ${surname}` : 'First and middle names only', ['Name', 'Expression', 'Soul Urge', 'Personality', ...(life ? ['Maturity'] : [])],
+        rows.map(({ given, destiny, soulUrge, personality }) => [given, cell(destiny), cell(soulUrge), cell(personality), ...(life ? [cell({ number: reduceNumber(destiny.number + life, true) })] : [])])),
+      ...(life ? [element('p', `Maturity adds the baby’s Life Path, ${life}, to each Expression number.`)] : []),
+      element('h3', 'A question for each name'),
+      ...rows.map(({ given, destiny }) => element('p', `${given} (${destiny.working}): ${themes[destiny.number][1]}`)),
+      element('p', rows.length > 1 && shared.length === 1 ? 'Every name here has the same Expression number, so let the sound decide.' : 'No number is better than another. Notice which question you’d enjoy asking.'),
+    ];
+  },
   wedding({ wedding, first, second }) {
     const [year, month, day] = wedding.split('-').map(Number);
     const show = (date, options) => new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));

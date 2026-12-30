@@ -129,7 +129,7 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   element.classList.add('rv'); element.style.transitionDelay=(index%3)*65+'ms'; observer.observe(element);
  });
  // Lists that arrive item by item. Items entering together are staggered within their own list.
- const staggerSteps=new Map([['.life-reveals',110],['.stone-shelf',75],['.history-timeline',240],['.journey-steps',240],['.founder-opening',140],['.journey-name',140],['.journey-now',140],['.now-numbers',55]]);
+ const staggerSteps=new Map([['.signature-cards',150],['.life-reveals',110],['.stone-shelf',75],['.history-timeline',240],['.journey-steps',240],['.founder-opening',140],['.journey-name',140],['.journey-now',140],['.now-numbers',55]]);
  const staggerObserver=new IntersectionObserver(entries=>{
   const placed=new Map();
   entries.filter(entry=>entry.isIntersecting).forEach(({target})=>{
