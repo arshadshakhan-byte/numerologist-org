@@ -124,3 +124,45 @@ export function pinnacles(date) {
 export function universalDay(year, month, day) {
   return reduceNumber(reduceNumber(year) + reduceNumber(month) + reduceNumber(day));
 }
+
+const addDays = (date, days) => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10);
+
+// Dates whose Personal Day is one of two chosen numbers. "strong" also needs the Personal Month to match.
+export function favorableDays(birthday, [lead, second], from, length, week = 'any') {
+  const [, birthMonth, birthDay] = birthday.split('-').map(Number);
+  const found = [];
+  for (let offset = 0; offset < length; offset++) {
+    const date = addDays(from, offset);
+    const [year, month, day] = date.split('-').map(Number);
+    const weekend = [0, 6].includes(new Date(`${date}T00:00:00Z`).getUTCDay());
+    if ((week === 'weekend' && !weekend) || (week === 'weekday' && weekend)) continue;
+    const monthNumber = personalMonth(personalYear(birthMonth, birthDay, year), month);
+    const number = personalDay(monthNumber, day);
+    if (number !== lead && number !== second) continue;
+    const monthFits = monthNumber === lead || monthNumber === second;
+    found.push({ date, number, monthNumber, strength: number === second ? 1 : monthFits ? 3 : 2 });
+  }
+  return found;
+}
+
+// One entry per calendar year from birth, with its Personal Year and the pinnacle in force after that year's birthday.
+export function lifeTimeline(date, lastAge = 90) {
+  const chart = pinnacles(date);
+  const [born, month, day] = date.split('-').map(Number);
+  return Array.from({ length: lastAge + 1 }, (_, age) => {
+    const phase = chart.turningAges.filter(turn => age >= turn).length;
+    return {
+      year: born + age,
+      age,
+      number: personalYear(month, day, born + age),
+      phase,
+      pinnacle: chart.pinnacles[phase],
+      challenge: chart.challenges[phase],
+      turning: chart.turningAges.includes(age),
+    };
+  });
+}
+
+// The three rhythms used by the compatibility calculator. Master numbers follow 2, 4, and 6.
+const rhythms = { 1: 'Free spirits', 5: 'Free spirits', 7: 'Free spirits', 2: 'Builders', 4: 'Builders', 8: 'Builders', 3: 'Heart-led', 6: 'Heart-led', 9: 'Heart-led' };
+export const rhythmOf = number => rhythms[reduceNumber(number)];

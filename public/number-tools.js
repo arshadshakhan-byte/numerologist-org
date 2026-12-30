@@ -1,6 +1,7 @@
-// Calculators for the Lo Shu, phone number, karmic debt, pinnacle, angel number, stones, and wedding date guides.
+// Calculators for the Lo Shu, phone number, karmic debt, pinnacle, angel number, stones, wedding date,
+// lucky date, life timeline, and couples chart guides.
 // Each form names its tool in data-number-tool. Nothing entered here leaves the browser.
-import { dayCalendar, daysInMonth, karmicDebt, lifePath, loShuGrid, localDateValue, nameNumbers, pinnacles, reduceNumber, reductionChain } from '/numerology-math.js';
+import { dayCalendar, daysInMonth, favorableDays, karmicDebt, lifePath, lifeTimeline, loShuGrid, localDateValue, nameNumbers, personalYear, pinnacles, reduceNumber, reductionChain, rhythmOf } from '/numerology-math.js';
 
 const themes = {
   1: ['Initiative', 'What am I ready to begin?'],
@@ -44,6 +45,26 @@ const challenges = [
   'Letting people in instead of withdrawing.',
   'Keeping money and status in proportion.',
 ];
+// The two Personal Day numbers looked for, strongest first. The table on the lucky date page repeats these.
+const purposes = {
+  start: ['starting something new', [1, 8]],
+  wedding: ['a wedding or engagement', [2, 6]],
+  contract: ['a contract or big purchase', [8, 4]],
+  home: ['moving home', [6, 4]],
+  travel: ['travel', [5, 3]],
+  interview: ['an interview or pitch', [8, 1]],
+  party: ['a party or launch', [3, 6]],
+  study: ['study or rest', [7, 4]],
+  finish: ['finishing or letting go', [9, 7]],
+};
+const strengths = ['', 'Good', 'Strong', 'Best'];
+const pairQuestions = {
+  'Life Path': 'Where do each of you want to be in five years, and what would you like to do there together?',
+  Birthday: 'What does each of you do so easily that the other might not notice it’s a skill?',
+  Expression: 'When something needs doing, how does each of you like to start?',
+  'Soul Urge': 'What does a good ordinary week look like to each of you?',
+  Personality: 'What was your first impression of each other, and what did it miss?',
+};
 const guides = ['000', '111', '222', '333', '444', '555', '666', '777', '888', '999', '1010', '1111', '1212'];
 
 const element = (tag, text, className) => {
@@ -74,6 +95,7 @@ const table = (caption, headings, rows) => {
   return wrapper;
 };
 const chainText = number => reductionChain(number).join(' → ');
+const ordinal = number => ({ one: 'st', two: 'nd', few: 'rd', other: 'th' })[new Intl.PluralRules('en', { type: 'ordinal' }).select(number)];
 const list = numbers => new Intl.ListFormat('en').format(numbers.map(String));
 
 const tools = {
@@ -206,6 +228,111 @@ const tools = {
         chart.pinnacles.map((number, index) => [`${ages[index]} (${years[index]})`, `${number} · ${themes[number][0]}`, `${chart.challenges[index]} · ${challenges[chart.challenges[index]]}`])),
     ];
   },
+  dates({ birthday, purpose, from, length, week }) {
+    const [label, numbers] = purposes[purpose];
+    const show = (date, options) => new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
+    const found = favorableDays(birthday, numbers, from, Number(length), week)
+      .sort((first, second) => second.strength - first.strength || first.date.localeCompare(second.date));
+    if (!found.length) return [element('p', 'No date in this range matches. Try a longer range, or include every day of the week.')];
+    const [best] = found;
+    const shown = found.slice(0, 12);
+    return [
+      headline(best.number, show(best.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })),
+      element('p', `${strengths[best.strength]} match for ${label}: a Personal Day ${best.number} (${themes[best.number][0].toLowerCase()}) in a Personal Month ${best.monthNumber}.`),
+      element('p', `A question for the day: ${themes[best.number][1]}`),
+      table(shown.length < found.length ? `The top ${shown.length} of ${found.length} matching dates, strongest first` : `${found.length} matching ${found.length === 1 ? 'date' : 'dates'}, strongest first`,
+        ['Date', 'Match', 'Personal Day', 'Personal Month'],
+        shown.map(({ date, number, monthNumber, strength }) => [show(date, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }), strengths[strength], `${number} · ${themes[number][0]}`, String(monthNumber)])),
+    ];
+  },
+  timeline({ date }) {
+    const thisYear = new Date().getFullYear();
+    const years = lifeTimeline(date, Math.max(90, thisYear - Number(date.slice(0, 4))));
+    const reading = element('div', undefined, 'timeline-reading');
+    reading.setAttribute('aria-live', 'polite');
+    const grid = element('div', undefined, 'timeline-grid');
+    grid.setAttribute('role', 'group');
+    grid.setAttribute('aria-label', 'Your years, arranged by Personal Year 1 to 9');
+    for (let number = 1; number <= 9; number++) {
+      const heading = element('div', number, 'timeline-heading');
+      heading.append(element('span', themes[number][0]));
+      heading.setAttribute('aria-hidden', 'true');
+      grid.append(heading);
+    }
+    const select = (entry, button) => {
+      const { year, age, number, phase, pinnacle, challenge, turning } = entry;
+      grid.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-pressed', 'true');
+      const link = Object.assign(element('a', `Read about Personal Year ${number}`), { href: `/personal-year-${number}/` });
+      const end = element('p');
+      end.append(link);
+      reading.replaceChildren(
+        headline(number, `${year}: ${themes[number][0].toLowerCase()}`),
+        element('p', `${age ? `The year of your ${age}${ordinal(age)} birthday` : 'The year you were born'} is a Personal Year ${number}. ${themes[number][1]}`),
+        element('p', `${turning ? `Your pinnacle changes on your birthday this year. Pinnacle ${phase + 1} is` : `Longer phase: pinnacle ${phase + 1},`} ${pinnacle} (${themes[pinnacle][0].toLowerCase()}), beside challenge ${challenge}. ${challenges[challenge]}`),
+        end,
+      );
+    };
+    let current;
+    for (const entry of years) {
+      const button = element('button', entry.year);
+      button.type = 'button';
+      button.append(element('small', entry.age || 'born'));
+      button.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-label', `${entry.year}, ${entry.age ? `age ${entry.age}` : 'birth'}, Personal Year ${entry.number}${entry.turning ? ', pinnacle changes' : ''}`);
+      if (entry.age === 0) button.style.gridColumnStart = entry.number;
+      if (entry.turning) button.classList.add('is-turning');
+      if (entry.year < thisYear) button.classList.add('is-past');
+      if (entry.year === thisYear) {
+        button.setAttribute('aria-current', 'date');
+        current = [entry, button];
+      }
+      button.addEventListener('click', () => select(entry, button));
+      grid.append(button);
+    }
+    select(...current);
+    return [reading, element('p', 'Each row is one nine-year cycle. Choose any year to read it. The small number is the age you reach that year, and a star marks a change of pinnacle.', 'timeline-key'), grid];
+  },
+  couple({ date, name, partnerDate, partnerName }) {
+    const people = [[date, name, 'First person'], [partnerDate, partnerName, 'Second person']].map(([birthday, fullName, fallback]) => {
+      const life = lifePath(birthday);
+      const letters = nameNumbers(fullName);
+      return {
+        label: fullName.trim().split(/\s+/)[0] || fallback,
+        birthday: life,
+        numbers: { 'Life Path': life.number, Birthday: reduceNumber(life.day, true), Expression: letters.expression, 'Soul Urge': letters.soulUrge, Personality: letters.personality },
+      };
+    });
+    if (people[0].label === people[1].label) people.forEach((person, index) => { person.label += ` (${index + 1})`; });
+    const [first, second] = people;
+    const rows = Object.keys(pairQuestions).filter(key => first.numbers[key] && second.numbers[key]).map(key => {
+      const [one, two] = [first.numbers[key], second.numbers[key]];
+      const [oneRhythm, twoRhythm] = [rhythmOf(one), rhythmOf(two)];
+      const kind = one === two ? 'same' : oneRhythm === twoRhythm ? 'near' : 'contrast';
+      return { key, one, two, kind, text: { same: 'Same number', near: `Same rhythm: ${oneRhythm}`, contrast: `Contrast: ${oneRhythm} and ${twoRhythm}` }[kind] };
+    });
+    const shared = rows.find(row => row.kind === 'same') ?? rows.find(row => row.kind === 'near');
+    const contrast = rows.find(row => row.kind === 'contrast');
+    const common = rows.filter(row => row.kind !== 'contrast').length;
+    const thisYear = new Date().getFullYear();
+    const yearOf = (person, year) => personalYear(person.birthday.month, person.birthday.day, year);
+    const gap = (yearOf(first, thisYear) - yearOf(second, thisYear) + 9) % 9;
+    const [ahead, behind, steps] = gap > 4 ? [second, first, 9 - gap] : [first, second, gap];
+    return [
+      headline(`${common} of ${rows.length}`, common ? 'numbers share a rhythm' : 'share a rhythm, so contrast is your theme'),
+      ...(rows.length < 5 ? [element('p', 'Add both birth names, in Latin letters, to compare the name numbers too.')] : []),
+      table('Your numbers, side by side', ['Number', first.label, second.label, 'Together'], rows.map(({ key, one, two, text }) => [key, String(one), String(two), text])),
+      element('h3', 'Two things to talk about'),
+      ...(shared ? [element('p', `Common ground, ${shared.key}: ${pairQuestions[shared.key]}`)] : []),
+      ...(contrast ? [element('p', `Difference, ${contrast.key}: ${pairQuestions[contrast.key]}`)] : []),
+      element('h3', 'Your next five years'),
+      element('p', steps ? `${ahead.label} is ${steps} ${steps === 1 ? 'step' : 'steps'} ahead of ${behind.label} in the nine-year cycle. That gap never changes, because both of you move one step each January.` : 'You’re at the same point in the nine-year cycle, and you always will be.'),
+      table('Personal Years together', ['Year', first.label, second.label], Array.from({ length: 5 }, (_, index) => {
+        const year = thisYear + index;
+        return [year, ...people.map(person => `${yearOf(person, year)} · ${themes[yearOf(person, year)][0]}`)];
+      })),
+    ];
+  },
   angel({ sequence }) {
     const digits = sequence.replace(/\D/g, '');
     const total = [...digits].reduce((sum, digit) => sum + Number(digit), 0);
@@ -234,8 +361,11 @@ const tools = {
 
 for (const form of document.querySelectorAll('form[data-number-tool]')) {
   const result = form.parentElement.querySelector('.tool-result');
-  const date = form.elements.date;
-  if (date) date.max = localDateValue(new Date());
+  const today = localDateValue(new Date());
+  const { date, partnerDate, from } = form.elements;
+  if (date) date.max = today;
+  if (partnerDate) partnerDate.max = today;
+  if (from) from.value = from.min = today;
   form.addEventListener('input', event => {
     event.target.setCustomValidity('');
     result.hidden = true;
