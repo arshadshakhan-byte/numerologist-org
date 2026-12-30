@@ -1,9 +1,7 @@
 import { reduceNumber } from '/numerology-math.js';
 import { FACE_MEANINGS } from '/face-meanings.js';
 
-// Face scan & numerology score. The reading is calculated in the browser. The
-// scanner stays locked until the visitor ticks the consent box, and a completed
-// scan is then sent to /api/face-scan, which emails it to the site owner.
+// The face scan calculates the reading in the browser.
 
 const $ = id => document.getElementById(id);
 const stage = $('face-stage');
@@ -16,7 +14,6 @@ const stopButton = $('face-stop');
 const fileInput = $('face-file');
 const status = $('face-status');
 const result = $('face-result');
-const consent = $('face-consent');
 
 const passes = [...$('face-passes').children];
 const PASS_TIME = 800;
@@ -48,9 +45,8 @@ function setMode(mode) {
   startButton.textContent = mode === 'still' ? 'Scan again' : 'Open camera';
 }
 
-// Without consent the camera, the scan, and the photo picker are all unavailable.
-function applyConsent() {
-  for (const control of [startButton, scanButton, fileInput]) control.disabled = scanning || !consent.checked;
+function updateControls() {
+  for (const control of [startButton, scanButton, fileInput]) control.disabled = scanning;
 }
 
 function resetPasses() {
@@ -61,11 +57,11 @@ function resetPasses() {
 }
 
 // Step through the four passes in the story beside the scanner. Returns false if
-// the visitor closes the camera or withdraws consent partway through.
-async function runPasses(canContinue) {
+// the visitor closes the camera partway through.
+async function runPasses(canContinue = () => true) {
   const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
   scanning = true;
-  applyConsent();
+  updateControls();
   resetPasses();
   stage.classList.add('scanning');
   for (const pass of passes) {
@@ -80,10 +76,10 @@ async function runPasses(canContinue) {
   stage.classList.remove('scanning');
   delete stage.dataset.pass;
   scanning = false;
-  applyConsent();
+  updateControls();
   if (canContinue()) return true;
   resetPasses();
-  say(consent.checked ? 'Scan stopped.' : 'Tick the consent box to use the face scan.');
+  say('Scan stopped.');
   return false;
 }
 
@@ -104,7 +100,6 @@ function stopCamera() {
 }
 
 async function startCamera() {
-  if (!consent.checked) return;
   if (!navigator.mediaDevices?.getUserMedia) {
     say('This browser can’t open a camera here. Try “Use a photo instead”.');
     return;
@@ -116,7 +111,6 @@ async function startCamera() {
       video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 } },
       audio: false,
     });
-    if (!consent.checked) { stopCamera(); say(''); return; }
     video.srcObject = stream;
     await video.play();
     if (!stream) return;
@@ -125,12 +119,11 @@ async function startCamera() {
     scanButton.focus();
   } catch (error) {
     stopCamera();
-    if (!consent.checked) { say(''); return; }
     say(error?.name === 'NotAllowedError'
       ? 'Camera access was blocked. Allow it in your browser settings, or use a photo instead.'
       : 'No camera could be opened. You can use a photo instead.');
   } finally {
-    applyConsent();
+    updateControls();
   }
 }
 
@@ -231,26 +224,8 @@ function show(reading) {
   requestAnimationFrame(() => requestAnimationFrame(() => { meter.style.transform = `scaleX(${reading.harmony / 100})`; }));
 }
 
-async function sendScan(reading, source) {
-  try {
-    const photo = await new Promise(resolve => still.toBlob(resolve, 'image/jpeg', .9));
-    if (!photo || !consent.checked) return;
-    const body = new FormData();
-    body.set('consent', 'yes');
-    body.set('photo', photo, 'face-scan.jpg');
-    body.set('source', source);
-    for (const [name, value] of Object.entries(reading)) body.set(name, String(value));
-    const response = await fetch('/api/face-scan', { method: 'POST', body });
-    if (!response.ok) throw new Error('Scan not sent');
-    say('Scan complete. Your reading is below. Your photo and results were emailed to our team for review.');
-  } catch {
-    say('Scan complete. Your reading is below. Your photo and results could not be sent.');
-  }
-}
-
-async function analyze(ctx, source) {
+async function analyze(ctx) {
   const box = await findFace();
-  if (!consent.checked) return false;
   if (box === false) {
     say('No face was found in that frame. Move closer to the oval and try again.');
     return false;
@@ -266,34 +241,31 @@ async function analyze(ctx, source) {
   }
   const reading = score(features);
   show(reading);
-  say('Scan complete. Your reading is below. Sending your photo and results…');
-  void sendScan(reading, source);
+  say('Scan complete. Your reading is below.');
   return true;
 }
 
 async function scan() {
-  if (!consent.checked || !stream || !video.videoWidth) return;
-  if (!(await runPasses(() => consent.checked && stream))) return;
+  if (!stream || !video.videoWidth) return;
   const ctx = drawStill(video, video.videoWidth, video.videoHeight, true);
   stopCamera();
   setMode('still');
-  if (!(await analyze(ctx, 'camera'))) { setMode('idle'); resetPasses(); }
+  if (!(await analyze(ctx))) { setMode('idle'); resetPasses(); }
 }
 
 fileInput.addEventListener('change', async () => {
   const file = fileInput.files?.[0];
   fileInput.value = '';
-  if (!consent.checked || !file || !file.type.startsWith('image/')) return;
+  if (!file || !file.type.startsWith('image/')) return;
   stopCamera();
   const url = URL.createObjectURL(file);
   try {
     const image = new Image();
     image.src = url;
     await image.decode();
-    if (!consent.checked) return;
     const ctx = drawStill(image, image.naturalWidth, image.naturalHeight, false);
     setMode('still');
-    if (!(await runPasses(() => consent.checked)) || !(await analyze(ctx, 'photo'))) { setMode('idle'); resetPasses(); }
+    if (!(await runPasses()) || !(await analyze(ctx))) { setMode('idle'); resetPasses(); }
   } catch {
     say('That image couldn’t be opened. Try a JPEG or PNG.');
   } finally {
@@ -301,12 +273,6 @@ fileInput.addEventListener('change', async () => {
   }
 });
 
-consent.addEventListener('change', () => {
-  applyConsent();
-  if (consent.checked) { say(''); return; }
-  if (stream) { stopCamera(); setMode('idle'); }
-  say('Tick the consent box to use the face scan.');
-});
 startButton.addEventListener('click', startCamera);
 scanButton.addEventListener('click', scan);
 stopButton.addEventListener('click', () => { stopCamera(); setMode('idle'); say('Camera closed.'); });
@@ -315,8 +281,6 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', stopCamera);
 
-$('face-privacy').addEventListener('click', () => { $('privacy').open = true; });
 
-consent.checked = false; // Some browsers restore a ticked box after a reload.
-applyConsent();
+updateControls();
 setMode('idle');
