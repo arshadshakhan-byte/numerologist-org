@@ -21,9 +21,10 @@ const orbit = `<svg class="oracle-orbit" viewBox="0 0 120 120" aria-hidden="true
 
 // Private browsing can refuse storage; the chat then lasts until the page closes.
 const read = (store, key) => { try { return JSON.parse(window[store].getItem(key)); } catch { return null; } };
-const write = (key, value) => { try { sessionStorage.setItem(key, JSON.stringify(value)); } catch { /* Not saved. */ } };
+const write = (key, value, store = 'sessionStorage') => { try { window[store].setItem(key, JSON.stringify(value)); } catch { /* Not saved. */ } };
 const threadKey = 'numerologist-oracle-thread';
 const quietKey = 'numerologist-oracle-quiet';
+const dismissedKey = 'numerologist-oracle-dismissed';
 const saved = read('sessionStorage', threadKey);
 const thread = Array.isArray(saved) ? saved : [];
 // A profile made on the full page is used here too. It is read again for every question.
@@ -62,6 +63,21 @@ hush.setAttribute('aria-label', 'Dismiss this message');
 bubble.append(invite, hush);
 launch.before(bubble);
 
+const dismiss = el('button', 'oracle-dismiss');
+dismiss.type = 'button';
+dismiss.title = 'Hide chat';
+dismiss.setAttribute('aria-label', 'Hide the chat with Nora');
+dismiss.innerHTML = '<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="13"/><path d="m9.5 9.5 9 9m0-9-9 9"/></svg>';
+dismiss.hidden = true;
+launch.after(dismiss);
+// Hidden for good in this browser. The footer still links to the full page.
+dismiss.addEventListener('click', () => {
+  write(dismissedKey, true, 'localStorage');
+  removeEventListener('scroll', follow);
+  reply?.abort();
+  launch.hidden = bubble.hidden = dismiss.hidden = true;
+});
+
 function quiet() {
   bubble.hidden = true;
   write(quietKey, true);
@@ -70,15 +86,17 @@ const isOpen = () => Boolean(panel && !panel.hidden);
 function follow() {
   const past = scrollY > Math.min(innerHeight * .7, 600);
   if (past && launch.hidden) {
-    launch.hidden = false;
+    launch.hidden = dismiss.hidden = false;
     arrive();
     bubble.hidden = Boolean(read('sessionStorage', quietKey));
-  } else if (!past && !launch.hidden && !isOpen() && !launch.contains(document.activeElement)) {
-    launch.hidden = bubble.hidden = true;
+  } else if (!past && !launch.hidden && !isOpen() && !launch.contains(document.activeElement) && document.activeElement !== dismiss) {
+    launch.hidden = bubble.hidden = dismiss.hidden = true;
   }
 }
-addEventListener('scroll', follow, { passive: true });
-follow();
+if (!read('localStorage', dismissedKey)) {
+  addEventListener('scroll', follow, { passive: true });
+  follow();
+}
 
 function build() {
   panel = el('section', 'oracle-panel');
