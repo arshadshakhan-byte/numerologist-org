@@ -7,6 +7,7 @@
 - Numerology is presented as a symbolic tradition for reflection. There is no scientific evidence that it predicts events or measures personality.
 - Original data: of all 21,915 birth dates from 1950 through 2009, 0.9% give Life Path 33, 3.1% give 22, and 6.5% give 11 with this method. Full table: https://numerologist.org/life-path-number/#meanings
 - Original data: for every one of those dates, all three pinnacle changes fall in a Personal Year 9. Explanation: https://numerologist.org/numerology-life-timeline/#nines
+- Original data: across the same dates, the center of a Destiny Matrix chart is never 1, 2, 15, 17, 19, or 21. Counts: https://numerologist.org/destiny-matrix-chart/#common
 - To cite a page, use its title, “Numerologist.org”, and its canonical URL.
 
 ## Calculators
@@ -26,6 +27,8 @@
 - [Lucky date finder](https://numerologist.org/lucky-date-finder/): Find lucky dates by numerology for a wedding, move, contract, trip, or new start. Pick the occasion and get your matching days ranked, with the math shown.
 - [Numerology life timeline](https://numerologist.org/numerology-life-timeline/): See every year of your life on one numerology timeline: your Personal Year at each age, your nine-year cycles, and the years your pinnacle number changes.
 - [Couples numerology chart](https://numerologist.org/couples-numerology-chart/): Compare two people’s Life Path, Birthday, Expression, Soul Urge, and Personality numbers side by side, and see how your next five Personal Years line up.
+- [Destiny Matrix chart](https://numerologist.org/destiny-matrix-chart/): Draw your free Destiny Matrix chart from your birth date. Tap all 20 points to read the 22 arcana, love and money lines, karmic tail, and life purposes.
+- [AI palm reading](https://numerologist.org/palm-reading/): Get a free AI palm reading from a photo. See your heart, head, life, and fate lines described, with their meanings in palmistry beside your Life Path number.
 - [AI Numerology Consultant](https://numerologist.org/ai-numerology-consultant/): Chat with an AI consultant about your Life Path, Destiny, Soul Urge, and more. The site calculates every number, in the Pythagorean and Chaldean systems, and the AI interprets them.
 - [Birth Time Finder](https://numerologist.org/birth-time-finder/): Compare family memories, hospital records, and other clues to narrow your birth time. See where sources agree and explore clock numerology separately.
 

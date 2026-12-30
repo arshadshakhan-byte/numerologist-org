@@ -1,7 +1,7 @@
-// Draws the Life Path result as a portrait PNG in the browser. The birth date is never included.
+// Draws a result built around a Life Path number as a portrait PNG in the browser. The birth date is never included.
 const size = { width: 1080, height: 1350 };
 
-export async function resultCard(number, title, traits) {
+export async function resultCard(number, title, traits, heading = 'MY LIFE PATH NUMBER') {
   await Promise.all(['600 400px "Cormorant Garamond"', 'italic 400 80px "Cormorant Garamond"', '600 30px "Instrument Sans"'].map(font => document.fonts.load(font))).catch(() => {});
   const canvas = Object.assign(document.createElement('canvas'), size);
   const context = canvas.getContext('2d');
@@ -41,7 +41,7 @@ export async function resultCard(number, title, traits) {
     context.fillText(digit, center + Math.cos(angle) * 406, wheel + Math.sin(angle) * 406);
   }
   text(number, wheel + 4, '600 270px "Cormorant Garamond", Georgia, serif', '#f1c78d');
-  text('MY LIFE PATH NUMBER', 70, '600 28px "Instrument Sans", sans-serif', '#e2b87d');
+  text(heading, 70, '600 28px "Instrument Sans", sans-serif', '#e2b87d');
   text(title, 1100, 'italic 400 104px "Cormorant Garamond", Georgia, serif', '#fbefdb');
   text(traits.join('  ·  '), 1190, '600 32px "Instrument Sans", sans-serif', '#d5bfa8');
   text('Find yours free at numerologist.org', 1282, '600 28px "Instrument Sans", sans-serif', '#e2b87d');

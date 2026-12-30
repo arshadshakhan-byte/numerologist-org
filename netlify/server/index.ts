@@ -6,9 +6,10 @@ import { lifePathReading } from "./life-path-reading.ts";
 import { digitalUniverse } from "./digital-universe.ts";
 import { podcastEpisodes } from "./podcast-episodes.ts";
 import { faceScan } from "./face-scan.ts";
+import { palmReading } from "./palm-reading.ts";
 import { isSameOrigin } from "./same-origin.ts";
 
-export const config: Config = { path: ["/api/visitor-stats", "/api/life-path-reading/:number", "/api/digital-universe", "/api/podcast-episodes", "/api/face-scan"] };
+export const config: Config = { path: ["/api/visitor-stats", "/api/life-path-reading/:number", "/api/digital-universe", "/api/podcast-episodes", "/api/face-scan", "/api/palm-reading"] };
 
 const responseHeaders = { "Cache-Control": "no-store" };
 const unknownCountry = "ZZ";
@@ -18,6 +19,7 @@ const hiddenCountries = [unknownCountry, "LK"];
 async function route(request: Request, context: Context) {
   const url = new URL(request.url);
   if (url.pathname === "/api/face-scan") return faceScan(request, url, context);
+  if (url.pathname === "/api/palm-reading") return palmReading(request, url, context);
   if (url.pathname === "/api/podcast-episodes") return podcastEpisodes(request);
   if (url.pathname === "/api/digital-universe") return digitalUniverse(request, url);
   if (url.pathname.startsWith("/api/life-path-reading/")) {
